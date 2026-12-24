@@ -1,0 +1,231 @@
+# opencode-gang
+
+[![GitHub stars](https://img.shields.io/github/stars/adikpb/opencode-gang?style=flat)](https://github.com/adikpb/opencode-gang/stargazers)
+![Bun](https://img.shields.io/badge/runtime-Bun-1.4-000000?logo=bun&logoColor=white)
+![TypeScript](https://img.shields.io/badge/language-TypeScript-3178C6?logo=typescript&logoColor=white)
+
+Share **one** OpenCode session with friends who are far away, so you can gang-prompt
+the same agent — without giving them your OpenCode server, your password, or any
+other project.
+
+```text
+ friend A ─┐  invite link /j/<token>                              ┌─ OpenCode API ─┐
+ friend B ─┼──────────────────────▶  gang gateway (127.0.0.1) ─────┤  PATCH lock    │──▶ the one
+   you   ─┘  owner link /o/<key>       small Bun HTTP server       │  GET messages  │    shared
+                                      only knows one session id   └─ prompt/perms ─┘    session
+```
+
+## Why this exists
+
+OpenCode V2 (2.6.7 at the time of writing) does **not** support session-scoped sharing.
+Its server auth is all-or-nothing: one server password, HTTP Basic user `opencode`,
+single-use pairing links (5 min), and session tokens that unlock every route. Pairing
+with `--remote` exposes the whole server through OpenTunnel. Related upstream requests
+for scoped sharing (#73506, #75352) and multi-user accounts (#65873 / PR #64637) are
+closed, not implemented.
+
+Anomalyco projects reviewed:
+
+- **opentunnel** — blind TLS tunnel for any local port; gives an unguessable HTTPS URL,
+  but it is a pipe, not authentication. Used here only to expose the gateway.
+- **opencode**, **opencode-mobile**, **opencode-rune**, **opencode-pty** — clients/tools
+  that connect to a whole server.
+- **opencode-console-cli / OpenCode Console** — hosted team, budgets, provider gateway
+  and policies. Not session sharing.
+- **rune**, **blood** — a native Rust UI framework and a fast language. Interesting for
+  scaling this up; not needed for v1.
+- **@antimeme/opencode-multiplayer** — party/chat MCP for one shared OpenCode process;
+  not a scoped-access boundary.
+
+So `opencode-gang` sits in front of OpenCode as a capability-token gateway. It holds the
+OpenCode credentials; friends only hold a token that reaches a tiny allow-listed API
+which is hard-wired to one session id.
+
+## What friends can and cannot do
+
+Friends can:
+
+- read a sanitized transcript of the shared session (text, reasoning, tool input/output);
+- send plain-text prompts into that session;
+- see pending permission requests (and, only if you enable the toggle, answer them with
+  **Allow once** or **Deny** — never "always");
+- see who else is in the room.
+
+Friends cannot (enforced by the gateway):
+
+- choose a session id, directory, agent, model, files, skills or metadata — all request
+  fields other than `text` are ignored, and calls always target the stored session id;
+- call any OpenCode API route directly (`/api/info`, session list, config, etc. are not
+  proxied);
+- approve permissions unless you turn on `gang approvals on`, and even then cannot save
+  permanent approvals;
+- interrupt the agent, change settings, add/revoke friends, or see each other's tokens,
+  the owner key, server password or raw message metadata.
+
+And the session is deliberately locked down with permissions appended after your global
+and agent rules (last match wins):
+
+| Rule | Effect |
+| --- | --- |
+| `execute *` | deny — Code Mode is removed from this session |
+| `shell *` | ask — overrides global shell allow-lists; every command needs approval |
+| `external_directory *` | deny — tools targeting outside the project are blocked |
+| `read /*`, `edit /*` | deny — absolute paths outside the project |
+| `read *.env`, `*.env.*`, `*id_rsa*`, `*id_ed25519*`, `*.pem` | deny — common secrets inside the project |
+
+`gang lock` / `gang start` verify this exact ruleset is still on the session and refuse
+to serve otherwise. If the session moves out of the project directory, the friend portal
+returns 409 and `gang status` flags it.
+
+## Threat model — read this before sharing
+
+- **Invite links are passwords.** Anyone with a friend link can prompt the agent and read
+  the shared transcript until you revoke them. Don't post links in group chats, screenshots
+  or public repos.
+- **The OpenCode server password/pairing link is the real key to your machine.** Never
+  give it to friends. Your server may already be reachable on your LAN or via a route such
+  as `*.opentunnel.xyz`; check `opencode service status` / your OpenCode remote settings
+  and close anything you don't need. `gang status` prints a warning when OpenCode reports
+  non-loopback URLs.
+- **Everything the agent can read is readable by all friends through the transcript.**
+  The lock blocks outside paths and common secret filenames, but files inside the project
+  (and anything the agent prints, including env values from running commands you approve)
+  land in the shared transcript. Only point this at a project you're comfortable sharing,
+  and read permission prompts before approving.
+- **Owner-only approvals by default.** Approving a command means it runs as you, on your
+  machine. The owner console is at `/o/<ownerKey>`; anyone with that link has full room
+  control, so keep it private. The local state file (`~/.local/state/opencode-gang/room.json`)
+  holds tokens and should stay mode `0600`.
+- **Friends can spend your quota and run the agent in loops.** Prompts are rate limited
+  to 20/min per friend and 6000 chars by default. `Interrupt` is owner-only. Use
+  `gang revoke <name>` if someone abuses it.
+- **No per-friend isolation of the conversation.** All invited friends share one room and
+  see each other's prompts; message authors are recorded as `metadata.gang.author` and
+  shown in the UI, but that is a label, not an audit-grade identity.
+- **OpenTunnel is a blind pipe.** The URL is unguessable and traffic is TLS, but the
+  tunnel provider sees traffic metadata and the URL. Put your own reverse proxy or
+  Cloudflare Tunnel in front if you need more; then `gang public https://your-domain`.
+- **The security boundary is this small gateway.** It has no runtime dependencies, uses
+  timing-safe token comparisons, escapes everything via `textContent`, sends strict CSP and
+  no-store headers, redacts tokens in logs, and is covered by tests — but it runs as your
+  user, so treat it as part of your personal machine security.
+
+## Requirements
+
+- Bun (tested with 1.4.5)
+- A running OpenCode V2 server (the background service is fine; `gang init` reads
+  `~/.local/state/opencode/service.json`, or pass `--server` / set `GANG_OPENCODE_URL` and
+  `GANG_OPENCODE_PASSWORD`)
+- Optional: `opentunnel` CLI for public HTTPS access (`brew install anomalyco/tap/opentunnel`)
+
+## Install
+
+```sh
+git clone https://github.com/adikpb/opencode-gang.git
+cd opencode-gang
+bun install          # dev dependencies only (typescript, @types/bun)
+bun link             # puts `gang` on PATH via ~/.bun/bin (or use ./gang)
+```
+
+## Quick start
+
+From the cloned repo:
+
+```sh
+./gang init --project ~/code/my-app --title "Gang prompt — my-app"
+./gang start
+./gang invite alice --new      # prints a localhost link for now
+./gang tunnel on               # optional: public HTTPS URL
+./gang invite alice            # print the public invite link
+./gang status
+```
+
+What just happened:
+
+1. `init` created a **new** OpenCode session in that project with the lock rules and
+   saved a room state file. Nothing else in OpenCode changed. Your existing sessions
+   (including this conversation) are not shared. Pass `--session <ses_id>` to adopt an
+   existing session in that project (its permissions are overwritten with the lock rules).
+2. `start` starts the detached gateway on `127.0.0.1:8787`. It prints the owner console
+   URL (also available via `./gang owner`). Stop it with `./gang stop`.
+3. `invite` creates a named friend token. Links are derived from the current public URL;
+   if you printed one before `tunnel on`, run `invite <name>` again afterwards.
+4. `tunnel on` runs `opentunnel route add 8787`, saves the HTTPS URL, and links now use
+   it. `tunnel off` removes that route (only its own route) and clears the public URL.
+
+Open the owner console in your browser: `/o/<ownerKey>` from `./gang owner`. From there you
+can approve permissions, toggle friend approvals, send prompts, interrupt the agent, and
+create/copy/revoke invite links.
+
+Tip: `bun link` puts `gang` on your PATH if `~/.bun/bin` is in PATH; otherwise use
+`./gang`.
+
+## Commands
+
+```
+gang init    [--project DIR] [--title TEXT] [--session SES_ID] [--server URL] [--force]
+gang start   [--port PORT]        verify lock, start gateway in background on 127.0.0.1
+gang stop                        stop background gateway
+gang status                      verify lock + pending count + friends + exposure warning
+gang invite <name> [--new] [--url BASE_URL]   create/reuse invite, print link
+gang friends                     list active and revoked friends
+gang revoke <name-or-id>         immediately invalidate a friend link
+gang approvals on|off            allow friends to approve once/reject (default off)
+gang lock                        re-apply and verify session lock rules
+gang owner                       print the owner console URL
+gang public <url> | clear        set/clear public base URL when using your own tunnel
+gang tunnel on|off|status        manage the OpenTunnel route for the gateway
+gang serve [--port PORT]         foreground server used by start
+gang help
+```
+
+Environment: `GANG_STATE_DIR` (default `~/.local/state/opencode-gang`), `GANG_OPENCODE_URL`,
+`GANG_OPENCODE_PASSWORD`.
+
+## Permissions flow
+
+- Default: every OpenCode permission request (shell commands, and anything else the agent
+  asks for) goes to **you**. Approve from the owner console (Once / Always / Deny), or
+  from OpenCode's own permission prompt if you have the session open in the TUI. Friends
+  only see "waiting for the owner".
+- `gang approvals on` (or the owner console toggle): friends see the pending action and
+  may **Allow once** or **Deny**. "Always" stays owner-only.
+- You can pause a room at any time with `gang stop` or disconnect friends with
+  `gang revoke <name>`.
+
+## Limits and scale-up path
+
+This is the simple version on purpose. Options when you need more:
+
+1. **Multiple rooms** — the CLI processes one state dir; set `GANG_STATE_DIR` per room,
+   or wrap init/invite in a small manager if you want many projects at once.
+2. **Rune owner console** — the owner UI is plain DOM today. A native Rune desktop client
+   could hold the owner key in the OS keychain, show notifications for permission
+   requests, and control multiple gateways.
+3. **Blood gateway/policy layer** — if you outgrow a single Bun process or want fast
+   custom policy evaluation (per-friend rules, audit streams, token issuance), Blood is a
+   natural fit. It wasn't needed for the simple v1.
+4. **Dedicated sandbox** — for sharing with less-trusted friends, run a second OpenCode
+   server in a container/VM with only the project mounted and the gateway in front of it,
+   so even an approved shell command cannot see the rest of your home directory.
+5. **Per-friend capabilities** — read-only observers, per-friend revocable tokens with
+   hashed storage, per-friend prompt budgets, push notifications, an append-only audit log.
+6. **Better transcript rendering** — the UI is plain-text by design (no HTML injection);
+   a richer renderer would need careful escaping.
+
+## Development
+
+```sh
+bun install          # dev deps only: typescript, @types/bun
+bun run typecheck
+bun test             # unit + gateway tests
+./gang help
+```
+
+Source layout: `src/state.ts` (room state, lock rules, tokens), `src/opencode.ts`
+(OpenCode HTTP/SSE client), `src/transcript.ts` (metadata-stripping sanitizer),
+`src/gateway.ts` (routes, SSE hub, rate limits), `src/gang.ts` (CLI),
+`src/web/` (friend + owner pages), `test/`.
+
+State lives in `~/.local/state/opencode-gang/room.json` (mode 0600); logs in
+`gang.log`, pid in `gang.pid`.

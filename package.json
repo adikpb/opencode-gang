@@ -1,0 +1,46 @@
+{
+  "name": "opencode-gang",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Share one OpenCode session with friends for gang prompting: a capability-token gateway with locked session permissions, owner-only approvals, and an optional OpenTunnel HTTPS link.",
+  "keywords": [
+    "opencode",
+    "ai-agents",
+    "coding-agent",
+    "agent-collaboration",
+    "gang-prompting",
+    "llm",
+    "bun",
+    "typescript",
+    "cli",
+    "self-hosted",
+    "remote-access",
+    "collaboration",
+    "permissions",
+    "security",
+    "session-sharing",
+    "opentunnel",
+    "developer-tools"
+  ],
+  "homepage": "https://github.com/adikpb/opencode-gang#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adikpb/opencode-gang.git"
+  },
+  "bugs": {
+    "url": "https://github.com/adikpb/opencode-gang/issues"
+  },
+  "type": "module",
+  "bin": {
+    "gang": "./src/gang.ts"
+  },
+  "scripts": {
+    "start": "bun run src/gang.ts start",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "latest"
+  }
+}
