@@ -32,7 +32,7 @@
   },
   "type": "module",
   "bin": {
-    "gang": "./src/gang.ts"
+    "gang": "src/gang.ts"
   },
   "files": [
     "src",
