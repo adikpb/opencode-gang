@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, height=720" />
+    <title>opencode-gang — 12s loop</title>
+    <link rel="stylesheet" href="assets/base.css" />
+    <style>
+      html,
+      body {
+        width: 1280px;
+        height: 720px;
+      }
+
+      #root .scene-head {
+        top: 22px;
+        left: 40px;
+        right: 40px;
+      }
+      #root .brand .mark {
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        font-size: 14px;
+      }
+      #root .brand .name {
+        font-size: 18px;
+      }
+      #root .scene-label {
+        font-size: 11px;
+        letter-spacing: 0.16em;
+      }
+
+      .l-progress {
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 3px;
+        width: 0;
+        background: linear-gradient(90deg, #5aa7ff, #7ee787);
+        z-index: 90;
+      }
+      .l-caption {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 26px;
+        display: flex;
+        justify-content: center;
+        z-index: 40;
+      }
+      .l-caption .inner {
+        background: rgba(7, 12, 19, 0.9);
+        border: 1px solid rgba(84, 114, 156, 0.4);
+        border-radius: 11px;
+        padding: 9px 18px;
+        font: 500 19px/1.35 var(--sans);
+        letter-spacing: -0.01em;
+        color: #f1f5fb;
+        max-width: 1120px;
+        text-align: center;
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36);
+      }
+      .l-caption .inner b {
+        color: var(--accent);
+        font-weight: 650;
+      }
+      .l-caption .inner .ok {
+        color: var(--accent-2);
+      }
+      .l-caption .inner .bad {
+        color: var(--bad);
+      }
+
+      /* ---------- l1 command ---------- */
+      #l1 .l1-title {
+        position: absolute;
+        left: 90px;
+        top: 92px;
+        font: 800 58px/1.02 var(--sans);
+        letter-spacing: -0.045em;
+        color: #f4f8fd;
+      }
+      #l1 .l1-title span {
+        color: var(--accent-2);
+      }
+      #l1 .l1-sub {
+        position: absolute;
+        left: 90px;
+        top: 164px;
+        font: 500 28px/1.2 var(--sans);
+        letter-spacing: -0.02em;
+        color: #c8d4e3;
+      }
+      #l1 .l1-term {
+        position: absolute;
+        left: 90px;
+        right: 90px;
+        top: 224px;
+      }
+      #l1 .l1-term .term-bar {
+        height: 36px;
+        padding: 0 14px;
+      }
+      #l1 .l1-term .term-dots span {
+        width: 9px;
+        height: 9px;
+        margin-right: 4px;
+      }
+      #l1 .l1-term .term-title {
+        font-size: 11.5px;
+        margin-left: 8px;
+      }
+      #l1 .l1-term .term-body {
+        padding: 15px 22px 17px;
+        font-size: 19px;
+        line-height: 1.55;
+      }
+      #l1 .l1-term .term-key {
+        width: 96px;
+      }
+      #l1 .l1-chips {
+        position: absolute;
+        left: 90px;
+        right: 90px;
+        top: 522px;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+      }
+      .l-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 13px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: rgba(13, 20, 29, 0.86);
+        color: #c3cfdd;
+        font: 500 15px var(--sans);
+        white-space: nowrap;
+      }
+      .l-chip .dot {
+        width: 7px;
+        height: 7px;
+        background: var(--accent-2);
+      }
+
+      /* ---------- l2 approval split ---------- */
+      #l2 .l2-win {
+        position: absolute;
+        top: 112px;
+        width: 592px;
+        height: 500px;
+      }
+      #l2 .l2-win .win-bar {
+        height: 34px;
+        padding: 0 10px;
+        gap: 8px;
+      }
+      #l2 .l2-win .win-dots span {
+        width: 8px;
+        height: 8px;
+        margin-right: 3px;
+      }
+      #l2 .l2-win .win-url {
+        height: 22px;
+        font-size: 10.5px;
+        padding: 0 8px;
+        border-radius: 6px;
+      }
+      #l2 .l2-win .win-body {
+        height: 466px;
+      }
+      #l2 .l2-friend {
+        left: 36px;
+      }
+      #l2 .l2-owner {
+        left: 652px;
+      }
+      #l2 .l2-friend .f-top {
+        padding: 8px 13px;
+      }
+      #l2 .l2-friend .f-title {
+        font-size: 15px;
+        gap: 7px;
+      }
+      #l2 .l2-friend .f-title .dot {
+        width: 7px;
+        height: 7px;
+      }
+      #l2 .l2-friend .f-meta {
+        font-size: 11.5px;
+      }
+      #l2 .l2-friend .f-meta .member-pill {
+        display: none;
+      }
+      #l2 .l2-friend .f-chat {
+        padding: 12px 14px 8px;
+        gap: 8px;
+      }
+      #l2 .l2-friend .f-msg-user {
+        padding: 8px 11px 9px;
+        max-width: 92%;
+      }
+      #l2 .l2-friend .f-msg-head {
+        font-size: 11.5px;
+        margin-bottom: 1px;
+      }
+      #l2 .l2-friend .f-time {
+        font-size: 10px;
+      }
+      #l2 .l2-friend .f-msg-text {
+        font-size: 16.5px;
+        line-height: 1.4;
+      }
+      #l2 .l2-friend .f-working {
+        font-size: 12px;
+      }
+      #l2 .l2-friend .f-agent-head {
+        font-size: 11.5px;
+      }
+      #l2 .l2-friend .f-tool-head {
+        padding: 5px 9px;
+        font-size: 10.5px;
+      }
+      #l2 .l2-friend .f-tool-name {
+        font-size: 11.5px;
+      }
+      #l2 .l2-friend .f-tool-status {
+        font-size: 10px;
+      }
+      #l2 .l2-friend .f-tool pre {
+        padding: 6px 9px;
+        font-size: 11.5px;
+      }
+      #l2 .l2-friend .f-agent-text {
+        font-size: 13px;
+        line-height: 1.4;
+      }
+      #l2 .l2-friend .f-banner {
+        margin: 0 12px 8px;
+        padding: 7px 10px;
+        font-size: 12px;
+        border-radius: 9px;
+      }
+      #l2 .l2-friend .f-banner code {
+        font-size: 11.5px;
+      }
+      #l2 .l2-friend .f-input {
+        margin: 0 12px 10px;
+        padding: 7px 9px;
+        font-size: 11.5px;
+        border-radius: 9px;
+      }
+      #l2 .l2-friend .f-send {
+        font-size: 10.5px;
+        padding: 4px 9px;
+      }
+      #l2 .l2-owner .o-wrap {
+        padding: 9px 12px 11px;
+      }
+      #l2 .l2-owner .o-top {
+        padding-bottom: 7px;
+        margin-bottom: 8px;
+      }
+      #l2 .l2-owner .o-title {
+        font-size: 13.5px;
+      }
+      #l2 .l2-owner .o-pill {
+        font-size: 9.5px;
+        padding: 2px 7px;
+      }
+      #l2 .l2-owner .o-card {
+        padding: 9px 10px 10px;
+        border-radius: 11px;
+      }
+      #l2 .l2-owner .o-card + .o-card {
+        margin-top: 8px;
+      }
+      #l2 .l2-owner .o-card h2 {
+        font-size: 10px;
+        margin-bottom: 7px;
+        letter-spacing: 0.09em;
+      }
+      #l2 .l2-owner .o-perm {
+        padding: 8px 10px 10px;
+        border-radius: 9px;
+      }
+      #l2 .l2-owner .o-perm-action {
+        font-size: 13.5px;
+        margin-bottom: 5px;
+      }
+      #l2 .l2-owner .o-perm-action small {
+        font-size: 10px;
+      }
+      #l2 .l2-owner .o-perm pre {
+        font-size: 12.5px;
+        padding: 6px 8px;
+        margin-bottom: 8px;
+      }
+      #l2 .l2-owner .o-btns {
+        gap: 6px;
+      }
+      #l2 .l2-owner .o-btn {
+        font-size: 11.5px;
+        padding: 5px 9px;
+        border-radius: 7px;
+      }
+      #l2 .l2-owner .o-empty {
+        font-size: 11.5px;
+        padding: 13px 6px 11px;
+      }
+      #l2 .l2-owner .o-switch {
+        gap: 8px;
+      }
+      #l2 .l2-owner .o-switch-box {
+        width: 26px;
+        height: 15px;
+      }
+      #l2 .l2-owner .o-switch-box::after {
+        width: 11px;
+        height: 11px;
+      }
+      #l2 .l2-owner .o-switch-label {
+        font-size: 11.5px;
+      }
+      #l2 .l2-owner .o-hint {
+        font-size: 9.5px;
+      }
+
+      /* ---------- l3 denied & rules ---------- */
+      #l3 .l3-title {
+        position: absolute;
+        left: 60px;
+        right: 60px;
+        top: 84px;
+        font: 780 40px/1.1 var(--sans);
+        letter-spacing: -0.035em;
+        color: #f4f8fd;
+      }
+      #l3 .l3-title span {
+        color: var(--bad);
+      }
+      #l3 .l3-denied {
+        position: absolute;
+        left: 60px;
+        top: 162px;
+        width: 640px;
+        padding: 16px 18px 15px;
+        border-radius: 14px;
+        border: 1px solid #5a2a26;
+        background: linear-gradient(160deg, #1b1214 0%, #120f12 100%);
+      }
+      #l3 .l3-denied-head {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 9px;
+      }
+      #l3 .l3-denied-head .name {
+        font: 600 16px var(--mono);
+        color: #f4f8fd;
+      }
+      #l3 .l3-denied-head .status {
+        border: 1px solid #5a2a26;
+        color: var(--bad);
+        border-radius: 999px;
+        padding: 1px 8px;
+        font: 500 10.5px var(--sans);
+      }
+      #l3 .l3-denied-head .who {
+        margin-left: auto;
+        font: 500 12px var(--sans);
+        color: var(--muted);
+      }
+      #l3 .l3-denied pre {
+        margin: 0 0 9px;
+        padding: 9px 11px;
+        border-radius: 8px;
+        background: rgba(0, 0, 0, 0.28);
+        font: 500 16px/1.4 var(--mono);
+        color: #ffb4ad;
+        white-space: pre-wrap;
+      }
+      #l3 .l3-denied .note {
+        font: 450 14.5px/1.4 var(--sans);
+        color: var(--muted);
+      }
+      #l3 .l3-rules {
+        position: absolute;
+        left: 732px;
+        top: 162px;
+        width: 488px;
+        border: 1px solid var(--border);
+        background: rgba(15, 22, 31, 0.88);
+        border-radius: 14px;
+        padding: 13px 14px 11px;
+      }
+      #l3 .l3-rules-title {
+        font: 650 11px var(--mono);
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--bad);
+        margin-bottom: 9px;
+      }
+      #l3 .l3-rule {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 7px 10px;
+        margin-bottom: 6px;
+        border: 1px solid var(--border-soft);
+        border-radius: 8px;
+        background: var(--panel-2);
+      }
+      #l3 .l3-rule:last-child {
+        margin-bottom: 0;
+      }
+      #l3 .l3-rule code {
+        font: 500 14px var(--mono);
+        color: #dbe5f0;
+      }
+      #l3 .l3-rule .rule-tag {
+        flex: none;
+        border-radius: 999px;
+        padding: 1px 8px;
+        font: 650 10px var(--mono);
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      #l3 .rule-tag.deny {
+        color: var(--bad);
+        border: 1px solid #5a2a26;
+        background: #1f1211;
+      }
+      #l3 .rule-tag.ask {
+        color: var(--warn);
+        border: 1px solid #5a4715;
+        background: #1c170c;
+      }
+      #l3 .l3-foot {
+        position: absolute;
+        left: 60px;
+        right: 60px;
+        top: 470px;
+        text-align: center;
+        font: 500 16px var(--sans);
+        color: var(--muted);
+      }
+      #l3 .l3-foot b {
+        color: var(--text);
+      }
+
+      /* ---------- l4 end card ---------- */
+      #l4 .l4-orbit {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 980px;
+        height: 980px;
+        margin: -520px 0 0 -490px;
+        border-radius: 50%;
+        border: 1px solid rgba(90, 167, 255, 0.12);
+        box-shadow: 0 0 0 90px rgba(90, 167, 255, 0.028), 0 0 0 190px rgba(126, 231, 135, 0.018);
+      }
+      #l4 .l4-end {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding-bottom: 10px;
+      }
+      #l4 .l4-brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+      #l4 .l4-brand .mark {
+        width: 58px;
+        height: 58px;
+        border-radius: 16px;
+        background: linear-gradient(140deg, #5aa7ff 0%, #7ee787 100%);
+        color: #06101a;
+        display: grid;
+        place-items: center;
+        font: 800 24px var(--mono);
+        letter-spacing: -0.08em;
+        box-shadow: 0 14px 36px rgba(90, 167, 255, 0.26);
+      }
+      #l4 .l4-name {
+        font: 700 54px var(--mono);
+        letter-spacing: -0.06em;
+        color: var(--text);
+      }
+      #l4 .l4-name span {
+        color: var(--accent-2);
+      }
+      #l4 .l4-tag {
+        font: 780 36px/1.12 var(--sans);
+        letter-spacing: -0.04em;
+        color: #f4f8fd;
+        margin-bottom: 20px;
+      }
+      #l4 .l4-tag span {
+        background: linear-gradient(95deg, #9bd0ff 0%, #7ee787 58%, #f5d48a 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      #l4 .l4-cmd {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 13px 20px;
+        border-radius: 12px;
+        border: 1px solid #2f4259;
+        background: rgba(10, 16, 23, 0.94);
+        font: 600 23px var(--mono);
+        letter-spacing: -0.03em;
+        color: #f1f6fc;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.42);
+      }
+      #l4 .l4-cmd .dollar {
+        color: var(--accent-2);
+        font-weight: 700;
+      }
+      #l4 .l4-links {
+        margin-top: 22px;
+        font: 500 15px var(--mono);
+        color: var(--muted);
+      }
+      #l4 .l4-links .link {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      class="stage"
+      data-composition-id="loop"
+      data-start="0"
+      data-duration="12"
+      data-width="1280"
+      data-height="720"
+      data-fps="30"
+    >
+      <!-- ===== 1 · Command (0–3s) ===== -->
+      <section class="scene clip" id="l1" data-start="0" data-duration="3" data-track-index="0">
+        <div class="scene-inner" style="padding: 0">
+          <div class="scene-head">
+            <div class="brand">
+              <div class="mark">&gt;_</div>
+              <div class="name">opencode<b>-gang</b></div>
+            </div>
+            <div class="scene-label">Share one session</div>
+          </div>
+
+          <div class="l1-title anim" id="l1-title">Share <span>one</span> session.</div>
+          <div class="l1-sub anim" id="l1-sub">Not your whole machine.</div>
+
+          <div class="term l1-term anim" id="l1-term">
+            <div class="term-bar">
+              <span class="term-dots"><span></span><span></span><span></span></span>
+              <span class="term-title">~/demos/demo-app — zsh</span>
+            </div>
+            <div class="term-body">
+              <div class="term-line cmd-line"><span class="prompt">➜ <span class="pwd">~/demos/demo-app</span></span> <span class="typed" id="l1-typed">bunx opencode-gang up --tunnel --homie alice</span><span class="caret">▌</span></div>
+              <div class="term-line anim" id="lo1" style="margin-top: 7px"><span class="ok" style="font-weight: 600">Gang's up — new session.</span></div>
+              <div class="term-line anim" id="lo2"><span class="term-key">gateway</span><span class="accent">http://127.0.0.1:8787</span>&nbsp;&nbsp;·&nbsp;&nbsp;<span class="term-key">public</span><span class="accent">https://40e2c1d9.opentunnel.xyz</span></div>
+              <div class="term-line anim" id="lo3"><span class="term-key ok" style="font-weight: 600">alice</span><span class="ok">https://40e2c1d9.opentunnel.xyz/j/HAMs8eB0…</span></div>
+            </div>
+          </div>
+
+          <div class="l1-chips">
+            <span class="l-chip anim" id="l1-c1"><span class="dot"></span>one session only</span>
+            <span class="l-chip anim" id="l1-c2"><span class="dot"></span>locked permissions</span>
+            <span class="l-chip anim" id="l1-c3"><span class="dot"></span>owner-only approvals</span>
+            <span class="l-chip anim" id="l1-c4"><span class="dot"></span>revocable invite</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 2 · Approval (3–7s) ===== -->
+      <section class="scene clip" id="l2" data-start="3" data-duration="4" data-track-index="0">
+        <div class="scene-inner" style="padding: 0">
+          <div class="scene-head">
+            <div class="brand">
+              <div class="mark">&gt;_</div>
+              <div class="name">opencode<b>-gang</b></div>
+            </div>
+            <div class="scene-label">Owner approval</div>
+          </div>
+
+          <div class="win l2-win l2-friend anim" id="l2-friend">
+            <div class="win-bar">
+              <span class="win-dots"><span></span><span></span><span></span></span>
+              <div class="win-url">
+                <span class="lock">🔒</span>
+                <span class="url-text">https://40e2c1d9.opentunnel.xyz/j/HAMs8eB0…</span>
+              </div>
+            </div>
+            <div class="win-body">
+              <div class="friend-app">
+                <div class="f-top">
+                  <div class="f-title"><span class="dot"></span>Gang prompt — demo-app</div>
+                  <div class="f-meta"><span>you are <b>alice</b></span></div>
+                </div>
+                <div class="f-chat">
+                  <div class="f-msg-user anim" id="l2-msg">
+                    <div class="f-msg-head">
+                      <span class="author">alice</span>
+                      <span class="f-time">now</span>
+                    </div>
+                    <div class="f-msg-text">Run the tests and tell me what's failing.</div>
+                  </div>
+                  <div class="f-working anim" id="l2-working">
+                    <span class="spinner"></span>Agent is working…
+                  </div>
+                  <div class="f-agent anim" id="l2-result">
+                    <div class="f-agent-head">
+                      <span class="author">Agent</span>
+                      <span class="f-time">now</span>
+                    </div>
+                    <div class="f-tool status-completed">
+                      <div class="f-tool-head">
+                        <span class="f-tool-name">shell</span>
+                        <span class="f-tool-status">completed</span>
+                      </div>
+                      <pre>3 failed, 12 passed in 0.43s</pre>
+                    </div>
+                    <div class="f-agent-text" style="margin-top: 6px">
+                      Discount, tax and total are off in test_cart.py.
+                    </div>
+                  </div>
+                </div>
+                <div class="f-banner anim" id="l2-waiting">
+                  Waiting for the owner to approve: <code>shell: pytest -q</code>
+                </div>
+                <div class="f-input">
+                  <span class="placeholder">Prompt the agent…</span>
+                  <span class="f-send">Send</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="win l2-win l2-owner anim" id="l2-owner">
+            <div class="win-bar">
+              <span class="win-dots"><span></span><span></span><span></span></span>
+              <div class="win-url">
+                <span class="lock">🔒</span>
+                <span class="url-text">https://40e2c1d9.opentunnel.xyz/o/Tv_axHna…</span>
+              </div>
+            </div>
+            <div class="win-body">
+              <div class="o-wrap">
+                <div class="o-top">
+                  <div class="o-title">Gang prompt <span>· owner console</span></div>
+                  <div class="o-badges">
+                    <span class="o-pill warn">Agent working</span>
+                    <span class="o-pill ok">Permissions locked</span>
+                  </div>
+                </div>
+                <div class="o-card">
+                  <h2>Pending permissions</h2>
+                  <div>
+                    <div class="o-perm" id="l2-perm">
+                      <div class="o-perm-action">shell <small>from tool</small></div>
+                      <pre>pytest -q</pre>
+                      <div class="o-btns">
+                        <span class="o-btn ok" id="l2-allow-btn">Allow once</span>
+                        <span class="o-btn">Allow always</span>
+                        <span class="o-btn danger">Deny</span>
+                      </div>
+                      <div class="cursor" id="l2-cursor"></div>
+                      <div class="cursor-ring" id="l2-ring"></div>
+                    </div>
+                  </div>
+                  <div class="o-empty anim" id="l2-empty"><span class="check">✓</span> No pending permission requests.</div>
+                </div>
+                <div class="o-card">
+                  <h2>Room controls</h2>
+                  <div class="o-switch">
+                    <div class="o-switch-box"></div>
+                    <div>
+                      <div class="o-switch-label">Let friends approve permission requests</div>
+                      <div class="o-hint">Off = owner-only. Friends never get “always”.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="l-caption">
+            <div class="inner">Shell command? <b>It waits for the owner.</b> <span class="ok">Allow once → only that command runs.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 3 · Hard-denied (7–10s) ===== -->
+      <section class="scene clip" id="l3" data-start="7" data-duration="3" data-track-index="0">
+        <div class="scene-inner" style="padding: 0">
+          <div class="scene-head">
+            <div class="brand">
+              <div class="mark">&gt;_</div>
+              <div class="name">opencode<b>-gang</b></div>
+            </div>
+            <div class="scene-label">Locked rules</div>
+          </div>
+
+          <div class="l3-title anim" id="l3-title">Outside the project? <span>Hard-denied.</span></div>
+
+          <div class="l3-denied anim" id="l3-denied">
+            <div class="l3-denied-head">
+              <span class="name">read</span>
+              <span class="status">error</span>
+              <span class="who">alice asked for /etc/hosts</span>
+            </div>
+            <pre>Permission denied: external_directory</pre>
+            <div class="note">No permission prompt. No override from the friend side.</div>
+          </div>
+
+          <div class="l3-rules anim" id="l3-rules">
+            <div class="l3-rules-title">Session lock rules</div>
+            <div class="l3-rule anim" id="lr1"><code>external_directory *</code><span class="rule-tag deny">deny</span></div>
+            <div class="l3-rule anim" id="lr2"><code>read /* · edit /*</code><span class="rule-tag deny">deny</span></div>
+            <div class="l3-rule anim" id="lr3"><code>execute * (Code Mode)</code><span class="rule-tag deny">deny</span></div>
+            <div class="l3-rule anim" id="lr4"><code>shell *</code><span class="rule-tag ask">ask owner</span></div>
+            <div class="l3-rule anim" id="lr5"><code>.env · .pem · *id_rsa*</code><span class="rule-tag deny">deny</span></div>
+          </div>
+
+          <div class="l3-foot anim" id="l3-foot">Enforced on the OpenCode session itself. <b>Friends can't override the lock.</b></div>
+        </div>
+      </section>
+
+      <!-- ===== 4 · End card (10–12s) ===== -->
+      <section class="scene clip" id="l4" data-start="10" data-duration="2" data-track-index="0">
+        <div class="scene-inner" style="padding: 0">
+          <div class="l4-orbit anim" id="l4-orbit"></div>
+          <div class="l4-end">
+            <div class="l4-brand anim" id="l4-brand">
+              <div class="mark">&gt;_</div>
+              <div class="l4-name">opencode<span>-gang</span></div>
+            </div>
+            <div class="l4-tag anim" id="l4-tag">Share <span>one session</span>. Not your machine.</div>
+            <div class="l4-cmd anim" id="l4-cmd"><span class="dollar">$</span> bunx opencode-gang up</div>
+            <div class="l4-links anim" id="l4-links"><span class="link">github.com/adikpb/opencode-gang</span> · npm: opencode-gang · MIT</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="l-progress" id="l-progress"></div>
+    </div>
+
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      const inUp = (sel, at, opts = {}) => {
+        tl.fromTo(
+          sel,
+          { opacity: 0, y: opts.y ?? 16, scale: opts.scale ?? 1 },
+          { opacity: 1, y: 0, scale: 1, duration: opts.dur ?? 0.34, ease: opts.ease ?? "power3.out" },
+          at,
+        );
+      };
+      const out = (sel, at, opts = {}) => {
+        tl.to(sel, { opacity: 0, y: opts.y ?? 0, duration: opts.dur ?? 0.2, ease: "power2.in" }, at);
+      };
+
+      const typed = document.getElementById("l1-typed");
+      const chars = typed.textContent || "";
+      typed.textContent = "";
+      for (const ch of chars) {
+        const span = document.createElement("span");
+        span.textContent = ch;
+        span.style.opacity = "0";
+        typed.appendChild(span);
+      }
+
+      tl.fromTo("#l-progress", { width: 0 }, { width: 1280, duration: 12, ease: "none" }, 0);
+
+      /* ---- l1 command ---- */
+      inUp("#l1-title", 0.06, { y: 18, dur: 0.34 });
+      inUp("#l1-sub", 0.18, { y: 14, dur: 0.3 });
+      inUp("#l1-term", 0.28, { y: 18, dur: 0.34 });
+      tl.to("#l1-typed span", { opacity: 1, duration: 0.01, stagger: 0.016, ease: "none" }, 0.52);
+      inUp("#lo1", 1.34, { y: 8, dur: 0.22 });
+      inUp("#lo2", 1.5, { y: 8, dur: 0.22 });
+      inUp("#lo3", 1.66, { y: 8, dur: 0.24 });
+      inUp("#l1-c1", 1.88, { y: 8, dur: 0.22 });
+      inUp("#l1-c2", 1.96, { y: 8, dur: 0.22 });
+      inUp("#l1-c3", 2.04, { y: 8, dur: 0.22 });
+      inUp("#l1-c4", 2.12, { y: 8, dur: 0.22 });
+      out("#l1 .scene-inner", 2.76, { dur: 0.2 });
+
+      /* ---- l2 approval ---- */
+      inUp("#l2-friend", 3.04, { y: 18, dur: 0.34 });
+      inUp("#l2-owner", 3.1, { y: 18, dur: 0.34 });
+      inUp("#l2-msg", 3.24, { y: 10, dur: 0.24 });
+      inUp("#l2-working", 3.38, { y: 6, dur: 0.2 });
+      out("#l2-working", 4.16, { y: -4, dur: 0.14 });
+      inUp("#l2-waiting", 4.22, { y: 8, dur: 0.22 });
+      tl.set("#l2-cursor", { opacity: 0 }, 0);
+      tl.set("#l2-ring", { opacity: 0 }, 0);
+      tl.to("#l2-cursor", { opacity: 1, duration: 0.16 }, 3.72);
+      tl.fromTo("#l2-cursor", { x: 380, y: 190 }, { x: 46, y: 72, duration: 1.02, ease: "power2.inOut" }, 3.78);
+      tl.fromTo("#l2-ring", { opacity: 0.95, scale: 0.4 }, { opacity: 0, scale: 1.9, duration: 0.5, ease: "power2.out" }, 4.84);
+      tl.to("#l2-allow-btn", { scale: 0.92, duration: 0.08, ease: "power2.in" }, 4.84);
+      tl.to("#l2-allow-btn", { scale: 1, duration: 0.12, ease: "back.out(2)" }, 4.94);
+      out("#l2-perm", 5.14, { y: -6, dur: 0.24 });
+      inUp("#l2-empty", 5.38, { y: 8, dur: 0.24 });
+      out("#l2-waiting", 5.38, { y: 6, dur: 0.16 });
+      tl.to("#l2-cursor", { opacity: 0, duration: 0.16 }, 5.46);
+      inUp("#l2-result", 5.56, { y: 10, dur: 0.28 });
+      out("#l2 .scene-inner", 6.76, { dur: 0.2 });
+
+      /* ---- l3 hard-denied ---- */
+      inUp("#l3-title", 7.06, { y: 16, dur: 0.3 });
+      inUp("#l3-denied", 7.18, { y: 16, dur: 0.3 });
+      inUp("#l3-rules", 7.24, { y: 16, dur: 0.3 });
+      ["#lr1", "#lr2", "#lr3", "#lr4", "#lr5"].forEach((sel, i) => {
+        inUp(sel, 7.38 + i * 0.08, { y: 6, dur: 0.2 });
+      });
+      inUp("#l3-foot", 7.78, { y: 8, dur: 0.24 });
+      out("#l3 .scene-inner", 9.76, { dur: 0.2 });
+
+      /* ---- l4 end card ---- */
+      tl.fromTo("#l4-orbit", { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.8, ease: "power2.out" }, 10.02);
+      inUp("#l4-brand", 10.06, { y: 16, dur: 0.32 });
+      inUp("#l4-tag", 10.16, { y: 14, dur: 0.32 });
+      inUp("#l4-cmd", 10.28, { y: 10, dur: 0.28 });
+      inUp("#l4-links", 10.4, { y: 8, dur: 0.26 });
+
+      window.__timelines["loop"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

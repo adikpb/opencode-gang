@@ -42,7 +42,11 @@
   "scripts": {
     "start": "bun run src/gang.ts start",
     "test": "bun test",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "video": "cd video && bun run render",
+    "video:all": "cd video && bun run render:all",
+    "video:check": "cd video && bun run check",
+    "video:snapshots": "cd video && bun run snapshot && bun run snapshot:vertical && bun run snapshot:loop"
   },
   "devDependencies": {
     "@types/bun": "latest",

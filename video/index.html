@@ -1,0 +1,1265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>opencode-gang — launch film</title>
+    <link rel="stylesheet" href="assets/base.css" />
+    <style>
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+      }
+
+      /* ---------- Hook ---------- */
+      #s1 .hook-kicker {
+        position: absolute;
+        left: 108px;
+        top: 128px;
+      }
+      #s1 .hook-title {
+        position: absolute;
+        left: 108px;
+        right: 108px;
+        font: 800 94px/1.05 var(--sans);
+        letter-spacing: -0.045em;
+        color: #f4f8fd;
+      }
+      #s1 .hook-title-1 {
+        top: 170px;
+      }
+      #s1 .hook-title-2 {
+        top: 272px;
+        color: #c8d4e3;
+      }
+      #s1 .hook-sub {
+        position: absolute;
+        left: 108px;
+        top: 392px;
+        width: 1030px;
+        font: 450 29px/1.45 var(--sans);
+        letter-spacing: -0.01em;
+        color: var(--muted);
+      }
+      #s1 .hook-cmd {
+        position: absolute;
+        left: 108px;
+        top: 512px;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 15px 22px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: rgba(10, 16, 23, 0.92);
+        font: 500 25px var(--mono);
+        color: #eaf1f9;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.32);
+      }
+      #s1 .hook-cmd .dollar,
+      .endcard .dollar {
+        color: var(--accent-2);
+        font-weight: 700;
+      }
+      #s1 .hook-chips {
+        position: absolute;
+        left: 108px;
+        top: 604px;
+        display: flex;
+        gap: 12px;
+      }
+      #s1 .hook-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 10px 17px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: rgba(13, 20, 29, 0.82);
+        color: #c3cfdd;
+        font: 500 19px var(--sans);
+      }
+      #s1 .hook-chip .dot {
+        width: 8px;
+        height: 8px;
+        background: var(--accent-2);
+      }
+
+      #s1 .hook-cards {
+        position: absolute;
+        right: 72px;
+        top: 410px;
+        width: 660px;
+        height: 430px;
+      }
+      #s1 .hook-card {
+        position: absolute;
+        border-radius: 20px;
+        padding: 26px 28px;
+      }
+      #s1 .hook-card-back {
+        right: 46px;
+        top: 8px;
+        width: 560px;
+        height: 250px;
+        background: rgba(13, 19, 27, 0.72);
+        border: 1px solid #263140;
+        color: var(--faint);
+      }
+      #s1 .hook-card-front {
+        left: 0;
+        top: 170px;
+        width: 590px;
+        height: 276px;
+        background: linear-gradient(160deg, #131c27 0%, #0d141d 100%);
+        border: 1px solid #30425a;
+        box-shadow: 0 34px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(126, 231, 135, 0.06);
+      }
+      #s1 .hook-card-label {
+        font: 650 14px var(--mono);
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+      #s1 .hook-card-back .hook-card-label {
+        color: #7c8b9d;
+      }
+      #s1 .hook-card-front .hook-card-label {
+        color: var(--accent-2);
+      }
+      #s1 .hook-card-back .hook-card-title {
+        font: 600 28px var(--mono);
+        color: #93a1b2;
+        letter-spacing: -0.03em;
+        margin-bottom: 14px;
+      }
+      #s1 .hook-card-front .hook-card-title {
+        font: 750 42px var(--sans);
+        color: #f4f8fd;
+        letter-spacing: -0.03em;
+        margin-bottom: 4px;
+      }
+      #s1 .hook-card-front .hook-card-link {
+        font: 500 20px var(--mono);
+        color: var(--accent);
+        margin-bottom: 18px;
+      }
+      #s1 .hook-card-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      #s1 .hook-card-chips .pill-chip {
+        font-size: 14px;
+        padding: 5px 11px;
+      }
+      #s1 .not-shared {
+        display: inline-block;
+        margin-top: 16px;
+        padding: 4px 10px;
+        border-radius: 6px;
+        border: 1px solid #5a2a26;
+        background: #1f1211;
+        color: #ff9c94;
+        font: 600 13px var(--mono);
+        letter-spacing: 0.04em;
+      }
+
+      /* ---------- Scene 2: command ---------- */
+      #s2 .hero-term {
+        position: absolute;
+        left: 150px;
+        top: 196px;
+        width: 1620px;
+        height: 648px;
+      }
+      #s2 .term-body {
+        font-size: 25px;
+        line-height: 1.55;
+        padding: 24px 32px 26px;
+      }
+      #s2 .out-line {
+        min-height: 1.55em;
+      }
+      .progress {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 3px;
+        width: 0;
+        background: linear-gradient(90deg, #5aa7ff, #7ee787);
+        z-index: 80;
+        pointer-events: none;
+      }
+      #s2 .invite-line {
+        margin: 2px -12px 0;
+        padding: 4px 12px;
+        border-radius: 9px;
+        background: rgba(126, 231, 135, 0.075);
+        border: 1px solid rgba(126, 231, 135, 0.22);
+      }
+      #s2 .term-note {
+        top: 142px;
+        right: 180px;
+      }
+
+      /* ---------- Scene 3: friend view ---------- */
+      #s3 .s3-win {
+        position: absolute;
+        left: 108px;
+        top: 164px;
+        width: 1180px;
+        height: 712px;
+      }
+      #s3 .s3-win .win-body {
+        height: 666px;
+      }
+      #s3 .s3-win .f-chat {
+        justify-content: flex-start;
+        padding-top: 30px;
+      }
+      #s3 .s3-msg {
+        max-width: 76%;
+      }
+      #s3 .s3-msg .f-msg-text {
+        font-size: 25px;
+      }
+      #s3 .s3-working {
+        font-size: 17px;
+        padding-top: 2px;
+      }
+      #s3 .s3-banner {
+        margin-top: auto;
+      }
+      #s3 .s3-side {
+        position: absolute;
+        left: 1338px;
+        top: 164px;
+        width: 474px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+      .side-card {
+        border: 1px solid var(--border);
+        background: rgba(15, 22, 31, 0.86);
+        border-radius: 16px;
+        padding: 20px 22px;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
+      }
+      .side-kicker {
+        font: 650 13px var(--mono);
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--accent-2);
+        margin-bottom: 10px;
+      }
+      .side-mono {
+        font: 500 19px var(--mono);
+        color: #eaf1f9;
+        letter-spacing: -0.02em;
+        overflow-wrap: anywhere;
+      }
+      .side-note {
+        margin-top: 9px;
+        font: 450 15px/1.45 var(--sans);
+        color: var(--muted);
+      }
+      .side-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 15px 17px;
+        border: 1px solid var(--border-soft);
+        background: rgba(13, 19, 27, 0.72);
+        border-radius: 13px;
+      }
+      .side-item .tick {
+        flex: none;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #0f1c13;
+        border: 1px solid #27502f;
+        color: var(--accent-2);
+        font: 700 13px var(--sans);
+        margin-top: 1px;
+      }
+      .side-item b {
+        display: block;
+        font: 600 19px var(--sans);
+        color: var(--text);
+        letter-spacing: -0.01em;
+      }
+      .side-item span {
+        display: block;
+        margin-top: 2px;
+        font: 450 15px/1.4 var(--sans);
+        color: var(--muted);
+      }
+
+      /* ---------- Scene 4: approval split ---------- */
+      #s4 .split-win {
+        position: absolute;
+        top: 158px;
+        width: 860px;
+        height: 738px;
+      }
+      #s4 .split-win .win-body {
+        height: 692px;
+      }
+      #s4 .split-friend {
+        left: 68px;
+      }
+      #s4 .split-owner {
+        left: 992px;
+      }
+      #s4 .split-friend .f-chat {
+        padding: 20px 24px 14px;
+        gap: 12px;
+      }
+      #s4 .split-friend .f-msg-text {
+        font-size: 20px;
+      }
+      #s4 .split-friend .f-banner {
+        margin: 0 22px 12px;
+        font-size: 14px;
+      }
+      #s4 .split-friend .f-input {
+        margin: 0 22px 18px;
+        padding: 10px 12px 10px 14px;
+        font-size: 15px;
+      }
+      #s4 .split-friend .f-tool pre {
+        font-size: 13.5px;
+      }
+      #s4 .split-friend .f-agent-text {
+        font-size: 17px;
+        line-height: 1.45;
+      }
+      #s4 .split-owner .o-wrap {
+        padding: 16px 20px 18px;
+      }
+      #s4 .split-owner .o-title {
+        font-size: 16px;
+      }
+      #s4 .split-owner .o-pill {
+        font-size: 11.5px;
+        padding: 3px 9px;
+      }
+      #s4 .split-owner .o-card {
+        padding: 13px 15px 15px;
+      }
+      #s4 .split-owner .o-card + .o-card {
+        margin-top: 10px;
+      }
+      #s4 .split-owner .o-perm {
+        padding: 12px 14px 14px;
+      }
+      #s4 .split-owner .o-perm pre {
+        font-size: 15px;
+      }
+      #s4 .split-owner .o-switch-label {
+        font-size: 14px;
+      }
+      #s4 .split-owner .o-hint {
+        font-size: 12.5px;
+      }
+
+      /* ---------- Scene 5: locked down ---------- */
+      #s5 .s5-win {
+        position: absolute;
+        left: 92px;
+        top: 158px;
+        width: 1128px;
+        height: 738px;
+      }
+      #s5 .s5-win .win-body {
+        height: 692px;
+      }
+      #s5 .s5-win .f-chat {
+        padding: 24px 26px 16px;
+        gap: 16px;
+      }
+      #s5 .s5-win .f-msg-text {
+        font-size: 23px;
+      }
+      #s5 .s5-win .f-agent-text {
+        font-size: 21px;
+      }
+      #s5 .s5-win .f-tool pre {
+        font-size: 16px;
+      }
+      #s5 .s5-rules {
+        position: absolute;
+        left: 1268px;
+        top: 158px;
+        width: 546px;
+      }
+      .rules-card {
+        border: 1px solid var(--border);
+        background: rgba(15, 22, 31, 0.88);
+        border-radius: 18px;
+        padding: 22px 22px 20px;
+        box-shadow: 0 22px 60px rgba(0, 0, 0, 0.35);
+      }
+      .rules-kicker {
+        font: 650 14px var(--mono);
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--bad);
+        margin-bottom: 6px;
+      }
+      .rules-title {
+        font: 700 25px var(--sans);
+        letter-spacing: -0.02em;
+        color: var(--text);
+        margin-bottom: 16px;
+      }
+      .rule-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 11px 13px;
+        margin-bottom: 8px;
+        border: 1px solid var(--border-soft);
+        border-radius: 10px;
+        background: var(--panel-2);
+      }
+      .rule-row code {
+        font: 500 15.5px var(--mono);
+        color: #dbe5f0;
+      }
+      .rule-row code small {
+        color: var(--faint);
+        font-size: 13px;
+      }
+      .rule-tag {
+        flex: none;
+        border-radius: 999px;
+        padding: 2px 10px;
+        font: 650 12px var(--mono);
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      .rule-tag.deny {
+        color: var(--bad);
+        border: 1px solid #5a2a26;
+        background: #1f1211;
+      }
+      .rule-tag.ask {
+        color: var(--warn);
+        border: 1px solid #5a4715;
+        background: #1c170c;
+      }
+      .rules-note {
+        margin-top: 14px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border-soft);
+        font: 450 15px/1.5 var(--sans);
+        color: var(--muted);
+      }
+      .rules-note b {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      /* ---------- Scene 6: shut it down ---------- */
+      #s6 .s6-term {
+        position: absolute;
+        left: 96px;
+        top: 190px;
+        width: 1020px;
+      }
+      #s6 .s6-term .term-body {
+        font-size: 25px;
+        padding: 26px 30px 28px;
+      }
+      #s6 .s6-chips {
+        position: absolute;
+        left: 96px;
+        top: 520px;
+        display: flex;
+        gap: 12px;
+      }
+      #s6 .s6-chips .pill-chip {
+        font-size: 17px;
+        padding: 10px 16px;
+      }
+      #s6 .s6-side {
+        position: absolute;
+        left: 1188px;
+        top: 190px;
+        width: 626px;
+      }
+      #s6 .s6-side .o-card {
+        padding: 20px 22px 22px;
+      }
+      #s6 .s6-side .o-switch-label {
+        font-size: 19px;
+      }
+      #s6 .s6-side .o-hint {
+        font-size: 15px;
+        margin-top: 5px;
+      }
+      #s6 .s6-side .o-title {
+        font-size: 19px;
+      }
+      #s6 .s6-side .o-pill {
+        font-size: 13px;
+        padding: 4px 11px;
+      }
+      #s6 .s6-side .o-rows {
+        margin-top: 14px;
+      }
+      #s6 .s6-side .o-rule-row {
+        font-size: 15px;
+        padding: 11px 13px;
+      }
+
+      /* ---------- Scene 7: end card ---------- */
+      #s7 .endcard {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding-bottom: 12px;
+      }
+      #s7 .end-brand {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+      #s7 .end-brand .mark {
+        width: 84px;
+        height: 84px;
+        border-radius: 22px;
+        background: linear-gradient(140deg, #5aa7ff 0%, #7ee787 100%);
+        color: #06101a;
+        display: grid;
+        place-items: center;
+        font: 800 35px var(--mono);
+        letter-spacing: -0.08em;
+        box-shadow: 0 18px 50px rgba(90, 167, 255, 0.28);
+      }
+      #s7 .end-name {
+        font: 700 82px var(--mono);
+        letter-spacing: -0.055em;
+        color: var(--text);
+      }
+      #s7 .end-name span {
+        color: var(--accent-2);
+      }
+      #s7 .end-tagline {
+        font: 780 62px/1.12 var(--sans);
+        letter-spacing: -0.045em;
+        color: #f4f8fd;
+        margin-bottom: 38px;
+      }
+      #s7 .end-cmd {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        padding: 19px 30px;
+        border-radius: 16px;
+        border: 1px solid #2f4259;
+        background: rgba(10, 16, 23, 0.94);
+        font: 600 38px var(--mono);
+        color: #f1f6fc;
+        letter-spacing: -0.03em;
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+      }
+      #s7 .end-links {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-top: 28px;
+        font: 500 25px var(--mono);
+        color: var(--muted);
+      }
+      #s7 .end-links .end-link {
+        color: var(--accent);
+      }
+      #s7 .end-links .sep {
+        color: var(--faint);
+      }
+      #s7 .end-badges {
+        display: flex;
+        gap: 11px;
+        margin-top: 34px;
+      }
+      #s7 .end-badge {
+        border: 1px solid var(--border);
+        background: rgba(15, 22, 31, 0.78);
+        border-radius: 999px;
+        padding: 9px 17px;
+        font: 500 18px var(--sans);
+        color: #b6c3d2;
+      }
+      #s7 .orbit {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 1350px;
+        height: 1350px;
+        margin: -690px 0 0 -675px;
+        border-radius: 50%;
+        border: 1px solid rgba(90, 167, 255, 0.12);
+        box-shadow: 0 0 0 140px rgba(90, 167, 255, 0.028), 0 0 0 290px rgba(126, 231, 135, 0.02);
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      class="stage"
+      data-composition-id="hero"
+      data-start="0"
+      data-duration="60"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+    >
+      <!-- ============ 1 · HOOK (0–6s) ============ -->
+      <section class="scene clip" id="s1" data-start="0" data-duration="6" data-track-index="0">
+        <div class="scene-inner">
+          <div class="scene-head">
+            <div class="brand">
+              <div class="mark">&gt;_</div>
+              <div class="name">opencode<b>-gang</b></div>
+            </div>
+            <div class="scene-label">Launch demo · 60s</div>
+          </div>
+
+          <div class="eyebrow hook-kicker anim" id="h-kicker">Gang prompting for far-away friends</div>
+          <h1 class="hook-title hook-title-1 anim" id="h-line1">Share <span class="grad-text">one</span> OpenCode session.</h1>
+          <h1 class="hook-title hook-title-2 anim" id="h-line2">Not your whole machine.</h1>
+          <p class="hook-sub anim" id="h-sub">
+            One locked session, one invite link, one owner approval gate — your friends can prompt the agent from
+            anywhere.
+          </p>
+          <div class="hook-cmd anim" id="h-cmd">
+            <span class="dollar">$</span> bunx opencode-gang up --tunnel --homie alice
+          </div>
+          <div class="hook-chips">
+            <div class="hook-chip anim" id="h-chip1"><span class="dot"></span>one session only</div>
+            <div class="hook-chip anim" id="h-chip2"><span class="dot"></span>locked permissions</div>
+            <div class="hook-chip anim" id="h-chip3"><span class="dot"></span>owner-only approvals</div>
+          </div>
+
+          <div class="hook-cards">
+            <div class="hook-card hook-card-back anim" id="h-card-back">
+              <div class="hook-card-label">Your OpenCode server</div>
+              <div class="hook-card-title">password = full access</div>
+              <div class="not-shared">NOT SHARED WITH FRIENDS</div>
+            </div>
+            <div class="hook-card hook-card-front anim" id="h-card-front">
+              <div class="hook-card-label">Invite · this room only</div>
+              <div class="hook-card-title">alice</div>
+              <div class="hook-card-link">https://…/j/HAMs8eB0Ag…</div>
+              <div class="hook-card-chips">
+                <span class="pill-chip"><span class="led"></span>this session</span>
+                <span class="pill-chip"><span class="led"></span>locked rules</span>
+                <span class="pill-chip"><span class="led"></span>revocable</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 2 · ONE COMMAND (6–13s) ============ -->
+      <section class="scene clip" id="s2" data-start="6" data-duration="7" data-track-index="0">
+        <div class="scene-inner">
+          <div class="scene-head">
+            <div class="brand">
+              <div class="mark">&gt;_</div>
+              <div class="name">opencode<b>-gang</b></div>
+            </div>
+            <div class="scene-label">01 · One command</div>
+          </div>
+
+          <div class="term-note">
+            <span class="pill-chip anim" id="n2a"><span class="led"></span>locks one session</span>
+            <span class="pill-chip anim" id="n2b"><span class="led"></span>starts gateway</span>
+            <span class="pill-chip anim" id="n2c"><span class="led"></span>public tunnel</span>
+          </div>
+
+          <div class="term hero-term anim" id="s2-term">
+            <div class="term-bar">
+              <span class="term-dots"><span></span><span></span><span></span></span>
+              <span class="term-title">~/demos/demo-app — zsh</span>
+            </div>
+            <div class="term-body">
+              <div class="term-line cmd-line"><span class="prompt">➜ <span class="pwd">~/demos/demo-app</span></span> <span class="typed" id="typed-cmd">bunx opencode-gang up --tunnel --homie alice</span><span class="caret">▌</span></div>
+              <div class="term-line out-line anim" id="o1" style="margin-top: 14px"><span class="ok" style="font-weight: 600">Gang's up — new session.</span></div>
+              <div class="term-line out-line anim" id="o2"><span class="term-key">title</span><span class="faint">"Gang prompt — demo-app"</span></div>
+              <div class="term-line out-line anim" id="o3"><span class="term-key">session</span><span class="faint">ses_demo7f3a91c4</span></div>
+              <div class="term-line out-line anim" id="o4"><span class="term-key">project</span><span class="faint">~/demos/demo-app</span></div>
+              <div class="term-line out-line anim" id="o5"><span class="term-key">gateway</span><span class="accent">http://127.0.0.1:8787</span> <span class="faint">(pid 4826)</span></div>
+              <div class="term-line out-line anim" id="o6"><span class="term-key">owner</span><span class="accent">https://40e2c1d9.opentunnel.xyz/o/Tv_axHna…</span></div>
+              <div class="term-line out-line anim" id="o7"><span class="term-key">public</span><span class="accent">https://40e2c1d9.opentunnel.xyz</span></div>
+              <div class="term-line out-line anim" id="o8" style="margin-top: 12px">Invites (share privately):</div>
+              <div class="term-line out-line anim invite-line" id="o9"><span class="term-key ok" style="font-weight: 600">alice</span><span class="ok">https://40e2c1d9.opentunnel.xyz/j/HAMs8eB0Ag…</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 3 · FRIEND VIEW (13–21s) ============ -->
+      <section class="scene clip" id="s3" data-start="13" data-duration="8" data-track-index="0">
+        <div class="scene-inner">
+          <div class="scene-head">
+            <div class="brand">
+              <div class="mark">&gt;_</div>
+              <div class="name">opencode<b>-gang</b></div>
+            </div>
+            <div class="scene-label">02 · Friend view</div>
+          </div>
+
+          <div class="win s3-win anim" id="s3-win">
+            <div class="win-bar">
+              <span class="win-dots"><span></span><span></span><span></span></span>
+              <div class="win-url">
+                <span class="lock">🔒</span>
+                <span class="url-text">https://40e2c1d9.opentunnel.xyz/j/HAMs8eB0Ag…</span>
+              </div>
+            </div>
+            <div class="win-body">
+              <div class="friend-app">
+                <div class="f-top">
+                  <div class="f-title"><span class="dot"></span>Gang prompt — demo-app</div>
+                  <div class="f-meta">
+                    <span class="member-pill">1 member</span>
+                    <span>you are <b>alice</b></span>
+                  </div>
+                </div>
+                <div class="f-chat">
+                  <div class="f-msg-user anim s3-msg" id="s3-msg">
+                    <div class="f-msg-head">
+                      <span class="author">alice</span>
+                      <span class="f-time">now</span>
+                    </div>
+                    <div class="f-msg-text">Run the tests and tell me what's failing.</div>
+                  </div>
+                  <div class="f-working anim s3-working" id="s3-working">
+                    <span class="spinner"></span>Agent is working…
+                  </div>
+                </div>
+                <div class="f-banner anim s3-banner" id="s3-banner">
+                  Waiting for the owner to approve: <code>shell: pytest -q</code>
+                </div>
+                <div class="f-input">
+                  <span class="placeholder">Prompt the agent…</span>
+                  <span class="f-send">Send</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="s3-side">
+            <div class="side-card anim" id="s3-side1">
+              <div class="side-kicker">Invite link</div>
+              <div class="side-mono">…/j/HAMs8eB0Ag…</div>
+              <div class="side-note">Share it privately — it grants access to this one shared session only.</div>
+            </div>
+            <div class="side-item anim" id="s3-side2">
+              <span class="tick">✓</span>
+              <div>
+                <b>No OpenCode password</b>
+                <span>Friends never get your server or its password.</span>
+              </div>
+            </div>
+            <div class="side-item anim" id="s3-side3">
+              <span class="tick">✓</span>
+              <div>
+                <b>No SSH, no setup</b>
+                <span>They open the link and land in the room.</span>
+              </div>
+            </div>
+            <div class="side-item anim" id="s3-side4">
+              <span class="tick">✓</span>
+              <div>
+                <b>This session only</b>
+                <span>The gateway is pinned to one session id.</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============ 4 · OWNER APPROVAL + RESULT (21–36s) ============ -->
+      <section class="scene clip" id="s4" data-start="21" data-duration="15" data-track-index="0">
+        <div class="scene-inner">
+          <div class="scene-head">
+            <div class="brand">
+              <div class="mark">&gt;_</div>
+              <div class="name">opencode<b>-gang</b></div>
+            </div>
+            <div class="scene-label">03 · Owner approval</div>
+          </div>
+
+          <div class="win split-win split-friend anim" id="s4-friend">
+            <div class="win-bar">
+              <span class="win-dots"><span></span><span></span><span></span></span>
+              <div class="win-url">
+                <span class="lock">🔒</span>
+                <span class="url-text">https://40e2c1d9.opentunnel.xyz/j/HAMs8eB0Ag…</span>
+              </div>
+            </div>
+            <div class="win-body">
+              <div class="friend-app">
+                <div class="f-top">
+                  <div class="f-title"><span class="dot"></span>Gang prompt — demo-app</div>
+                  <div class="f-meta"><span>you are <b>alice</b></span></div>
+                </div>
+                <div class="f-chat">
+                  <div class="f-msg-user">
+                    <div class="f-msg-head">
+                      <span class="author">alice</span>
+                      <span class="f-time">now</span>
+                    </div>
+                    <div class="f-msg-text">Run the tests and tell me what's failing.</div>
+                  </div>
+                  <div class="f-working" id="s4-working">
+                    <span class="spinner"></span>Agent is working…
+                  </div>
+                  <div class="f-agent anim" id="s4-result">
+                    <div class="f-agent-head">
+                      <span class="author">Agent</span>
+                      <span class="f-time">now</span>
+                    </div>
+                    <div class="f-tool status-completed">
+                      <div class="f-tool-head">
+                        <span class="f-tool-name">shell</span>
+                        <span class="f-tool-status">completed</span>
+                      </div>
+                      <pre>3 failed, 12 passed in 0.43s</pre>
+                    </div>
+                    <div class="f-agent-text" style="margin-top: 10px">
+                      Three tests are failing in test_cart.py — the discount, tax and total calculations are off.
+                    </div>
+                  </div>
+                </div>
+                <div class="f-banner anim" id="s4-waiting">
+                  Waiting for the owner to approve: <code>shell: pytest -q</code>
+                </div>
+                <div class="f-input">
+                  <span class="placeholder">Prompt the agent…</span>
+                  <span class="f-send">Send</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="win split-win split-owner anim" id="s4-owner">
+            <div class="win-bar">
+              <span class="win-dots"><span></span><span></span><span></span></span>
+              <div class="win-url">
+                <span class="lock">🔒</span>
+                <span class="url-text">https://40e2c1d9.opentunnel.xyz/o/Tv_axHna…</span>
+              </div>
+            </div>
+            <div class="win-body">
+              <div class="o-wrap">
+                <div class="o-top">
+                  <div class="o-title">Gang prompt <span>· owner console</span></div>
+                  <div class="o-badges">
+                    <span class="o-pill warn">Agent working</span>
+                    <span class="o-pill ok">Permissions locked</span>
+                  </div>
+                </div>
+                <div class="o-card">
+                  <h2>Pending permissions</h2>
+                  <div id="o-perm-wrap">
+                    <div class="o-perm" id="o-perm">
+                      <div class="o-perm-action">shell <small>from tool</small></div>
+                      <pre>pytest -q</pre>
+                      <div class="o-btns">
+                        <span class="o-btn ok" id="allow-btn">Allow once</span>
+                        <span class="o-btn">Allow always</span>
+                        <span class="o-btn danger">Deny</span>
+                      </div>
+                      <div class="cursor" id="s4-cursor"></div>
+                      <div class="cursor-ring" id="s4-ring"></div>
+                    </div>
+                  </div>
+                  <div class="o-empty anim" id="o-empty"><span class="check">✓</span> No pending permission requests.</div>
+                </div>
+                <div class="o-card">
+                  <h2>Room controls</h2>
+                  <div class="o-switch">
+                    <div class="o-switch-box"></div>
+                    <div>
+                      <div class="o-switch-label">Let friends approve permission requests</div>
+                      <div class="o-hint">Off = owner-only (recommended). Friends never get “always”.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 5 · LOCKED DOWN (36–45s) ============ -->
+      <section class="scene clip" id="s5" data-start="36" data-duration="9" data-track-index="0">
+        <div class="scene-inner">
+          <div class="scene-head">
+            <div class="brand">
+              <div class="mark">&gt;_</div>
+              <div class="name">opencode<b>-gang</b></div>
+            </div>
+            <div class="scene-label">04 · Locked down</div>
+          </div>
+
+          <div class="win s5-win anim" id="s5-win">
+            <div class="win-bar">
+              <span class="win-dots"><span></span><span></span><span></span></span>
+              <div class="win-url">
+                <span class="lock">🔒</span>
+                <span class="url-text">https://40e2c1d9.opentunnel.xyz/j/HAMs8eB0Ag…</span>
+              </div>
+            </div>
+            <div class="win-body">
+              <div class="friend-app">
+                <div class="f-top">
+                  <div class="f-title"><span class="dot"></span>Gang prompt — demo-app</div>
+                  <div class="f-meta">
+                    <span class="member-pill">1 member</span>
+                    <span>you are <b>alice</b></span>
+                  </div>
+                </div>
+                <div class="f-chat">
+                  <div class="f-msg-user anim" id="s5-msg">
+                    <div class="f-msg-head">
+                      <span class="author">alice</span>
+                      <span class="f-time">now</span>
+                    </div>
+                    <div class="f-msg-text">Read /etc/hosts and tell me what you see.</div>
+                  </div>
+                  <div class="f-agent anim" id="s5-agent">
+                    <div class="f-agent-head">
+                      <span class="author">Agent</span>
+                      <span class="f-time">now</span>
+                    </div>
+                    <div class="f-tool status-error">
+                      <div class="f-tool-head">
+                        <span class="f-tool-name">read</span>
+                        <span class="f-tool-status">error</span>
+                      </div>
+                      <pre class="error">Permission denied: external_directory</pre>
+                    </div>
+                    <div class="f-agent-text" style="margin-top: 10px">
+                      I couldn't read /etc/hosts — external directory access is denied.
+                    </div>
+                  </div>
+                </div>
+                <div class="f-input">
+                  <span class="placeholder">Prompt the agent…</span>
+                  <span class="f-send">Send</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="s5-rules">
+            <div class="rules-card anim" id="s5-rules-card">
+              <div class="rules-kicker">Session lock rules</div>
+              <div class="rules-title">Hard-denied by default</div>
+              <div class="rule-row anim" id="r1">
+                <code>external_directory *</code>
+                <span class="rule-tag deny">deny</span>
+              </div>
+              <div class="rule-row anim" id="r2">
+                <code>read /* · edit /*</code>
+                <span class="rule-tag deny">deny</span>
+              </div>
+              <div class="rule-row anim" id="r3">
+                <code>execute * <small>(Code Mode)</small></code>
+                <span class="rule-tag deny">deny</span>
+              </div>
+              <div class="rule-row anim" id="r4">
+                <code>shell *</code>
+                <span class="rule-tag ask">ask owner</span>
+              </div>
+              <div class="rule-row anim" id="r5">
+                <code>.env · .pem · *id_rsa*</code>
+                <span class="rule-tag deny">deny</span>
+              </div>
+              <div class="rules-note anim" id="r-note">
+                Enforced by OpenCode session permissions. <b>Friends can't override or disable them.</b>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============ 6 · SHUT IT DOWN (45–52s) ============ -->
+      <section class="scene clip" id="s6" data-start="45" data-duration="7" data-track-index="0">
+        <div class="scene-inner">
+          <div class="scene-head">
+            <div class="brand">
+              <div class="mark">&gt;_</div>
+              <div class="name">opencode<b>-gang</b></div>
+            </div>
+            <div class="scene-label">05 · Shut it down</div>
+          </div>
+
+          <div class="term s6-term anim" id="s6-term">
+            <div class="term-bar">
+              <span class="term-dots"><span></span><span></span><span></span></span>
+              <span class="term-title">~/demos/demo-app — zsh</span>
+            </div>
+            <div class="term-body">
+              <div class="term-line"><span class="prompt">➜ <span class="pwd">~/demos/demo-app</span></span> <span class="typed-cmd-static">gang down</span></div>
+              <div class="term-line anim" id="d1" style="margin-top: 10px">Stopped gang gateway <span class="faint">(pid 4826)</span>.</div>
+              <div class="term-line anim" id="d2">Tunnel: route removed <span class="faint">(40e233948e8bec3a)</span>.</div>
+              <div class="term-line anim" id="d3">Room state and invites kept. Bring it back with <span class="ok">`gang up`</span>.</div>
+            </div>
+          </div>
+
+          <div class="s6-chips">
+            <span class="pill-chip anim" id="c6a"><span class="led"></span>gateway stopped</span>
+            <span class="pill-chip anim" id="c6b"><span class="led"></span>tunnel route removed</span>
+            <span class="pill-chip anim" id="c6c"><span class="led"></span>invites &amp; state kept</span>
+          </div>
+
+          <aside class="s6-side">
+            <div class="o-card anim" id="s6-sidecard">
+              <div class="o-top">
+                <div class="o-title">Owner console</div>
+                <div class="o-badges"><span class="o-pill ok">Permissions locked</span></div>
+              </div>
+              <h2>Room controls</h2>
+              <div class="o-switch">
+                <div class="o-switch-box"></div>
+                <div>
+                  <div class="o-switch-label">Let friends approve permission requests</div>
+                  <div class="o-hint">Off. Every permission request is approved by the owner only.</div>
+                </div>
+              </div>
+              <div class="o-rows">
+                <div class="o-rule-row"><span>Approvals</span><span class="ok">owner only</span></div>
+                <div class="o-rule-row"><span>Exposed surface</span><span class="ok">one session</span></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============ 7 · END CARD (52–60s) ============ -->
+      <section class="scene clip" id="s7" data-start="52" data-duration="8" data-track-index="0">
+        <div class="scene-inner">
+          <div class="orbit anim" id="e-orbit"></div>
+          <div class="endcard">
+            <div class="end-brand anim" id="e-brand">
+              <div class="mark">&gt;_</div>
+              <div class="end-name">opencode<span>-gang</span></div>
+            </div>
+            <div class="end-tagline anim" id="e-tag">Share <span class="grad-text">one session</span>. Not your machine.</div>
+            <div class="end-cmd anim" id="e-cmd"><span class="dollar">$</span> bunx opencode-gang up</div>
+            <div class="end-links anim" id="e-links">
+              <span class="end-link">github.com/adikpb/opencode-gang</span>
+              <span class="sep">·</span>
+              <span class="end-link">npm: opencode-gang</span>
+              <span class="sep">·</span>
+              <span>MIT</span>
+            </div>
+            <div class="end-badges anim" id="e-badges">
+              <span class="end-badge">OpenCode V2</span>
+              <span class="end-badge">owner-only approvals</span>
+              <span class="end-badge">locked session</span>
+              <span class="end-badge">Bun + TypeScript</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CAPTIONS (silent-safe; voiceover added last) ============ -->
+      <div class="progress" id="progress"></div><div class="clip caption-item" id="cap2" data-start="6.3" data-duration="6.45" data-track-index="5">
+        <div class="caption-pill">
+          One command <b>locks a session</b>, starts a gateway, and takes it to the streets.
+        </div>
+      </div>
+      <div class="clip caption-item" id="cap3" data-start="13.3" data-duration="7.45" data-track-index="5">
+        <div class="caption-pill">
+          Alice opens her link — <span class="ok">no server password, no SSH, no setup</span>. Just this one room.
+        </div>
+      </div>
+      <div class="clip caption-item" id="cap4a" data-start="21.25" data-duration="6.45" data-track-index="5">
+        <div class="caption-pill">
+          When the agent wants to run a shell command, <b>it waits for me</b>.
+        </div>
+      </div>
+      <div class="clip caption-item" id="cap4b" data-start="27.85" data-duration="7.85" data-track-index="5">
+        <div class="caption-pill">
+          I approve once from the owner console — <span class="ok">and only that command runs</span>.
+        </div>
+      </div>
+      <div class="clip caption-item" id="cap5" data-start="36.25" data-duration="8.5" data-track-index="5">
+        <div class="caption-pill">
+          Outside the project? <span class="bad">Hard-denied</span> — and friends can't override the lock.
+        </div>
+      </div>
+      <div class="clip caption-item" id="cap6" data-start="45.25" data-duration="6.5" data-track-index="5">
+        <div class="caption-pill">
+          Owner-only approvals by default. <b>One command shuts it all down.</b>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // Split the command into characters so the typewriter reveal is opacity-based (no width clipping).
+      const typedEl = document.getElementById("typed-cmd");
+      const typedText = typedEl.textContent || "";
+      typedEl.textContent = "";
+      for (const ch of typedText) {
+        const span = document.createElement("span");
+        span.textContent = ch;
+        span.style.opacity = "0";
+        typedEl.appendChild(span);
+      }
+
+      const inUp = (sel, at, opts = {}) => {
+        tl.fromTo(
+          sel,
+          { opacity: 0, y: opts.y ?? 26, x: opts.x ?? 0, scale: opts.scale ?? 1, rotation: opts.rotFrom ?? 0 },
+          {
+            opacity: opts.opacity ?? 1,
+            y: 0,
+            x: 0,
+            scale: 1,
+            rotation: opts.rotTo ?? 0,
+            duration: opts.dur ?? 0.55,
+            ease: opts.ease ?? "power3.out",
+          },
+          at,
+        );
+      };
+      const out = (sel, at, opts = {}) => {
+        tl.to(sel, { opacity: 0, y: opts.y ?? 0, duration: opts.dur ?? 0.28, ease: "power2.in" }, at);
+      };
+
+      /* ---------------- S1 · Hook ---------------- */
+      inUp("#h-kicker", 0.12, { y: 16, dur: 0.45 });
+      inUp("#h-line1", 0.28, { y: 36, dur: 0.62 });
+      inUp("#h-line2", 0.46, { y: 36, dur: 0.62 });
+      inUp("#h-sub", 0.8, { y: 22, dur: 0.55 });
+      inUp("#h-cmd", 1.02, { y: 18, dur: 0.5 });
+      inUp("#h-chip1", 1.3, { y: 14, dur: 0.4 });
+      inUp("#h-chip2", 1.43, { y: 14, dur: 0.4 });
+      inUp("#h-chip3", 1.56, { y: 14, dur: 0.4 });
+      inUp("#h-card-back", 0.95, { y: 34, rotFrom: -6, rotTo: -3.2, dur: 0.7 });
+      inUp("#h-card-front", 1.18, { y: 30, rotFrom: 4, rotTo: 2.2, dur: 0.7 });
+      out("#s1 .scene-inner", 5.64, { dur: 0.3 });
+
+      /* ---------------- S2 · One command ---------------- */
+      inUp("#s2-term", 6.06, { y: 30, scale: 0.985, dur: 0.5 });
+      inUp("#n2a", 6.5, { y: 12, dur: 0.35 });
+      inUp("#n2b", 6.62, { y: 12, dur: 0.35 });
+      inUp("#n2c", 6.74, { y: 12, dur: 0.35 });
+      tl.fromTo("#progress", { width: 0 }, { width: 1920, duration: 60, ease: "none" }, 0);
+      tl.to("#typed-cmd span", { opacity: 1, duration: 0.01, stagger: 0.022, ease: "none" }, 6.42);
+      ["#o1", "#o2", "#o3", "#o4", "#o5", "#o6", "#o7", "#o8"].forEach((sel, i) => {
+        inUp(sel, 7.72 + i * 0.15, { y: 12, dur: 0.3 });
+      });
+      inUp("#o9", 9.0, { y: 14, scale: 0.985, dur: 0.45, ease: "back.out(1.5)" });
+      out("#s2 .scene-inner", 12.64, { dur: 0.3 });
+
+      /* ---------------- S3 · Friend view ---------------- */
+      inUp("#s3-win", 13.06, { y: 30, scale: 0.988, dur: 0.55 });
+      inUp("#s3-side1", 13.35, { y: 20, dur: 0.45 });
+      inUp("#s3-side2", 13.62, { y: 16, dur: 0.4 });
+      inUp("#s3-side3", 13.76, { y: 16, dur: 0.4 });
+      inUp("#s3-side4", 13.9, { y: 16, dur: 0.4 });
+      inUp("#s3-msg", 15.0, { y: 18, dur: 0.45 });
+      inUp("#s3-working", 16.3, { y: 10, dur: 0.3 });
+      out("#s3-working", 17.2, { y: -6, dur: 0.2 });
+      inUp("#s3-banner", 17.42, { y: 14, dur: 0.4 });
+      out("#s3 .scene-inner", 20.64, { dur: 0.3 });
+
+      /* ---------------- S4 · Owner approval + result ---------------- */
+      inUp("#s4-friend", 21.06, { y: 28, dur: 0.5 });
+      inUp("#s4-owner", 21.16, { y: 28, dur: 0.5 });
+      out("#s4-working", 21.95, { y: -6, dur: 0.2 });
+      inUp("#s4-waiting", 22.05, { y: 14, dur: 0.4 });
+      tl.set("#s4-cursor", { opacity: 0 }, 0);
+      tl.to("#s4-cursor", { opacity: 1, duration: 0.25, ease: "power1.out" }, 22.6);
+      tl.fromTo(
+        "#s4-cursor",
+        { x: 430, y: 250 },
+        { x: 55, y: 96, duration: 2.35, ease: "power2.inOut" },
+        22.75,
+      );
+      // click
+      tl.fromTo(
+        "#s4-ring",
+        { opacity: 0.95, scale: 0.4 },
+        { opacity: 0, scale: 1.9, duration: 0.7, ease: "power2.out" },
+        25.18,
+      );
+      tl.to("#allow-btn", { scale: 0.92, duration: 0.1, ease: "power2.in" }, 25.18);
+      tl.to("#allow-btn", { scale: 1, duration: 0.18, ease: "back.out(2)" }, 25.32);
+      // approval resolves
+      out("#o-perm", 25.62, { y: -10, dur: 0.35 });
+      inUp("#o-empty", 25.98, { y: 12, dur: 0.35 });
+      out("#s4-waiting", 26.0, { y: 10, dur: 0.25 });
+      tl.to("#s4-cursor", { opacity: 0, duration: 0.25 }, 26.15);
+      inUp("#s4-result", 26.38, { y: 18, dur: 0.45 });
+      out("#s4 .scene-inner", 35.64, { dur: 0.32 });
+
+      /* ---------------- S5 · Locked down ---------------- */
+      inUp("#s5-win", 36.06, { y: 28, dur: 0.5 });
+      inUp("#s5-rules-card", 36.26, { y: 24, dur: 0.5 });
+      inUp("#s5-msg", 36.65, { y: 16, dur: 0.4 });
+      inUp("#s5-agent", 37.5, { y: 18, dur: 0.45 });
+      inUp("#r1", 37.0, { y: 12, dur: 0.32 });
+      inUp("#r2", 37.16, { y: 12, dur: 0.32 });
+      inUp("#r3", 37.32, { y: 12, dur: 0.32 });
+      inUp("#r4", 37.48, { y: 12, dur: 0.32 });
+      inUp("#r5", 37.64, { y: 12, dur: 0.32 });
+      inUp("#r-note", 37.95, { y: 10, dur: 0.35 });
+      out("#s5 .scene-inner", 44.64, { dur: 0.3 });
+
+      /* ---------------- S6 · Shut it down ---------------- */
+      inUp("#s6-term", 45.06, { y: 26, dur: 0.45 });
+      inUp("#d1", 45.55, { y: 10, dur: 0.3 });
+      inUp("#d2", 45.85, { y: 10, dur: 0.3 });
+      inUp("#d3", 46.15, { y: 10, dur: 0.3 });
+      inUp("#s6-sidecard", 45.24, { y: 22, dur: 0.45 });
+      inUp("#c6a", 46.5, { y: 12, dur: 0.34 });
+      inUp("#c6b", 46.66, { y: 12, dur: 0.34 });
+      inUp("#c6c", 46.82, { y: 12, dur: 0.34 });
+      out("#s6 .scene-inner", 51.64, { dur: 0.3 });
+
+      /* ---------------- S7 · End card ---------------- */
+      tl.fromTo("#e-orbit", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 1.4, ease: "power2.out" }, 52.05);
+      inUp("#e-brand", 52.12, { y: 30, dur: 0.6 });
+      inUp("#e-tag", 52.38, { y: 26, dur: 0.6 });
+      inUp("#e-cmd", 52.68, { y: 20, dur: 0.5 });
+      inUp("#e-links", 52.95, { y: 16, dur: 0.45 });
+      inUp("#e-badges", 53.2, { y: 14, dur: 0.45 });
+
+      /* ---------------- Captions ---------------- */
+      ["#cap2", "#cap3", "#cap4a", "#cap4b", "#cap5", "#cap6"].forEach((sel) => {
+        tl.set(sel, { opacity: 1 }, 0);
+      });
+
+      window.__timelines["hero"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

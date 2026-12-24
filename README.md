@@ -289,6 +289,35 @@ This is the simple version on purpose. Options when you need more:
 6. **Better transcript rendering** — the UI is plain-text by design (no HTML injection);
    a richer renderer would need careful escaping.
 
+## Launch video
+
+The launch videos live in this repo as source, not just as an exported file. They are built
+with [HyperFrames](https://hyperframes.heygen.com): HTML + CSS + seekable GSAP timelines that
+render locally to MP4, so copy, UI and lock-rule changes can be reflected by editing the
+scenes and re-rendering.
+
+![opencode-gang launch loop](video/out/loop.gif)
+
+| Cut | File | Specs |
+| --- | --- | --- |
+| 60s hero launch film (16:9) | [`video/out/hero.mp4`](video/out/hero.mp4) | 1920×1080 · 30 fps |
+| 30s vertical cut (9:16) | [`video/out/vertical.mp4`](video/out/vertical.mp4) | 1080×1920 · 30 fps |
+| 12s README loop | [`video/out/loop.mp4`](video/out/loop.mp4) · [`loop.gif`](video/out/loop.gif) | 1280×720 · 30 fps / 15 fps |
+
+Reproduce or update (needs Node 22.19+, FFmpeg and Bun for the wrappers):
+
+```sh
+bun run video:check       # HyperFrames lint/runtime/layout/contrast gate
+bun run video             # render the 60s hero film → video/out/hero.mp4
+bun run video:all         # hero + vertical + loop MP4 + loop GIF
+bun run video:snapshots   # key-frame PNG/contact sheets for visual review
+```
+
+Everything is silent for now: voiceover is intentionally the last step, once the visuals are
+approved. Timed narration and delivery notes are in
+[`video/voiceover/script.md`](video/voiceover/script.md); scene map, update checklist and
+audio integration are in [`video/README.md`](video/README.md).
+
 ## Development
 
 ```sh
@@ -301,7 +330,7 @@ bun test             # unit + gateway tests
 Source layout: `src/state.ts` (room state, lock rules, tokens), `src/opencode.ts`
 (OpenCode HTTP/SSE client), `src/transcript.ts` (metadata-stripping sanitizer),
 `src/gateway.ts` (routes, SSE hub, rate limits), `src/gang.ts` (CLI),
-`src/web/` (friend + owner pages), `test/`.
+`src/web/` (friend + owner pages), `test/`, and `video/` (HyperFrames launch videos).
 
 State lives in `~/.local/state/opencode-gang/room.json` (mode 0600); logs in
 `gang.log`, pid in `gang.pid`.

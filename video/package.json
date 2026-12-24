@@ -1,0 +1,19 @@
+{
+  "name": "opencode-gang-video",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reproducible agentic launch videos for opencode-gang, rendered with HyperFrames.",
+  "scripts": {
+    "sync:assets": "bun scripts/sync-assets.ts",
+    "dev": "npx --yes hyperframes@0.10.69 preview",
+    "check": "npx --yes hyperframes@0.10.69 check",
+    "snapshot": "npx --yes hyperframes@0.10.69 snapshot --at 1.2,3,8.6,10.5,16.5,19.5,23.5,27.5,31,40,46.5,49.5,55",
+    "snapshot:vertical": "bun run sync:assets && npx --yes hyperframes@0.10.69 snapshot cuts/vertical/index.html --at 2.9,8.6,13.8,18.75,21.2,24.9,28.9",
+    "snapshot:loop": "bun run sync:assets && npx --yes hyperframes@0.10.69 snapshot cuts/loop/index.html --at 2.6,4.3,6.6,8.8,11.5",
+    "render": "npx --yes hyperframes@0.10.69 render -o out/hero.mp4",
+    "render:vertical": "bun run sync:assets && npx --yes hyperframes@0.10.69 render --composition cuts/vertical/index.html -o out/vertical.mp4",
+    "render:loop": "bun run sync:assets && npx --yes hyperframes@0.10.69 render --composition cuts/loop/index.html -o out/loop.mp4",
+    "render:loop:gif": "bun run sync:assets && npx --yes hyperframes@0.10.69 render --composition cuts/loop/index.html --format gif --fps 15 --gif-loop 0 -o out/loop.gif",
+    "render:all": "bun run sync:assets && bun run render && bun run render:vertical && bun run render:loop && bun run render:loop:gif"
+  }
+}
