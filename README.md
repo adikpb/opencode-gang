@@ -133,14 +133,14 @@ Run it without cloning or installing anything globally:
 ```sh
 # with Bun's runner
 bunx opencode-gang up
-bunx opencode-gang up --tunnel --friend alice --friend bob
+bunx opencode-gang up --tunnel --homie alice --homie bob
 bunx opencode-gang up --session ses_...     # adopt an existing session
 bunx opencode-gang rollcall
 bunx opencode-gang down
 
 # or with npm's runner (Bun is still required at runtime)
 npx -y opencode-gang up
-npx -y opencode-gang@latest up --tunnel --friend alice
+npx -y opencode-gang@latest up --tunnel --homie alice
 npx -y opencode-gang help
 ```
 
@@ -151,7 +151,7 @@ Prefer a permanent `gang` command on your PATH?
 
 ```sh
 bun install -g opencode-gang      # or: npm install -g opencode-gang
-gang up --tunnel --friend alice
+gang up --tunnel --homie alice
 ```
 
 > If Bun isn't installed yet: `curl -fsSL https://bun.sh/install | bash` or
@@ -179,7 +179,7 @@ use `gang`; without a global install, replace it with `bunx opencode-gang` or
 gang up
 
 # Public HTTPS URL + invites for two friends, all at once
-gang up --tunnel --friend alice --friend bob
+gang up --tunnel --homie alice --homie bob
 
 # Share an existing OpenCode session instead (project inferred from the session)
 gang up --session ses_...
@@ -187,8 +187,8 @@ gang up --session ses_...
 
 The output includes the owner console URL (`/o/<ownerKey>`) and every invite link.
 Re-running `gang up` in the same project is idempotent: it reuses the room, keeps the
-same owner key/friends/settings, and restarts the gateway if needed. `--friend` is
-repeatable and also accepts comma-separated names (`--friend alice,bob`).
+same owner key/friends/settings, and restarts the gateway if needed. `--homie` is
+repeatable and also accepts comma-separated names (`--homie alice,bob`).
 
 ### Adopting or switching sessions
 
@@ -225,7 +225,7 @@ create/copy/revoke invite links.
 
 ```
 gang up   [--project DIR] [--session SES_ID] [--title TEXT] [--port PORT]
-          [--friend NAME[,NAME...]]... [--tunnel] [--server URL]
+          [--homie NAME[,NAME...]]... [--tunnel] [--server URL]
                                      session + lock + gateway + tunnel + invites in one command
 gang down                            stop gateway and remove this room's tunnel route
 gang rollcall                        verify lock + pending count + friends + exposure warning
@@ -249,6 +249,11 @@ gang help
 > **Renamed in 0.1.2 — old names now error (no aliases):** `share → up`,
 > `status → rollcall`, `invite → recruit`, `friends → crew`, `revoke → boot`,
 > `approvals → trust`, `owner → boss`.
+>
+> **Flag rename in 0.1.3 — old flag now errors:** `--friend → --homie` (only the social
+> flag is slang). Technical flags keep their plain names: `--project`, `--session`,
+> `--title`, `--port`, `--tunnel`, `--server`, `--force`, `--new`, `--url`, `--clear`.
+> Unknown flags are rejected.
 
 Environment: `GANG_STATE_DIR` (default `~/.local/state/opencode-gang`), `GANG_OPENCODE_URL`,
 `GANG_OPENCODE_PASSWORD`.

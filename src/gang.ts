@@ -104,7 +104,7 @@ export function flagBool(flags: Record<string, FlagValue>, name: string): boolea
   return Array.isArray(value) ? value.some(truthy) : truthy(value)
 }
 
-/** Values for a repeatable flag, each also split on commas: --friend a,b --friend "c d". */
+/** Values for a repeatable flag, each also split on commas: --homie a,b --homie "c d". */
 export function flagList(flags: Record<string, FlagValue>, name: string): string[] {
   const value = flags[name]
   if (value === undefined) return []
@@ -141,6 +141,52 @@ const RENAMED_COMMANDS: Record<string, string> = {
 /** Old command name -> new command name (used only to emit a loud migration error). */
 export function renamedCommand(name: string): string | null {
   return RENAMED_COMMANDS[name] ?? null
+}
+
+const RENAMED_FLAGS: Record<string, string> = {
+  friend: "homie",
+}
+
+/** Old flag name -> new flag name (used only to emit a loud migration error). */
+export function renamedFlag(name: string): string | null {
+  return RENAMED_FLAGS[name] ?? null
+}
+
+// Technical flags keep their plain names (--project, --session, --port, --tunnel, ...).
+// Only the social flag is slang: --friend -> --homie.
+const COMMAND_FLAGS: Record<string, string[]> = {
+  up: ["project", "session", "title", "port", "homie", "tunnel", "server"],
+  down: [],
+  rollcall: [],
+  recruit: ["new", "url"],
+  crew: [],
+  boot: [],
+  trust: [],
+  boss: [],
+  lock: [],
+  tunnel: [],
+  public: ["clear"],
+  start: ["port"],
+  stop: [],
+  init: ["project", "session", "title", "server", "force"],
+  serve: ["port"],
+  help: [],
+}
+
+/** Reject unknown or renamed flags per command, with a migration hint for the old --friend. */
+export function validateFlags(command: string, flags: Record<string, FlagValue>): void {
+  const allowed = COMMAND_FLAGS[command]
+  if (!allowed) return
+  for (const name of Object.keys(flags)) {
+    if (name === "help" || allowed.includes(name)) continue
+    const replacement = renamedFlag(name)
+    if (replacement) {
+      throw new GangError(
+        `\`--${name}\` was renamed to \`--${replacement}\`. Update your command; old flag names are no longer accepted.`,
+      )
+    }
+    throw new GangError(`Unknown flag \`--${name}\` for \`gang ${command}\`. Run \`gang help\`.`)
+  }
 }
 
 function resolveProjectDir(input: string): string {
@@ -388,7 +434,7 @@ async function cmdInit(args: ParsedArgs): Promise<void> {
   console.log("")
   console.log("Next:")
   console.log("  gang up                # start the gateway and show the room (reuses this room)")
-  console.log("  gang up --tunnel --friend alice   # public URL + invite in one go")
+  console.log("  gang up --tunnel --homie alice   # public URL + invite in one go")
   const warning = exposureWarning(info.urls)
   if (warning) {
     console.log("")
@@ -496,7 +542,7 @@ async function cmdStart(args: ParsedArgs): Promise<void> {
   console.log(`  owner console   ${ownerUrl(state)}`)
   console.log(`  log             ${logPath()}`)
   if (!state.publicUrl) {
-    console.log("  friends         local only for now — use `gang up --tunnel --friend <name>` or `gang recruit <name>`")
+    console.log("  friends         local only for now — use `gang up --tunnel --homie <name>` or `gang recruit <name>`")
   }
 }
 
@@ -521,7 +567,7 @@ async function cmdUp(args: ParsedArgs): Promise<void> {
 
   const friendNames: string[] = []
   const seenNames = new Set<string>()
-  for (const raw of flagList(flags, "friend")) {
+  for (const raw of flagList(flags, "homie")) {
     const clean = normalizeFriendName(raw)
     const key = clean.toLowerCase()
     if (seenNames.has(key)) continue
@@ -934,7 +980,7 @@ function cmdTunnel(args: ParsedArgs): void {
     console.log(`Public URL ready: ${url}`)
     console.log(`  owner console: ${ownerUrl(state)}`)
     console.log("")
-    console.log("Invite links now use the public URL (use `gang recruit <name>` or `gang up --friend <name>`).")
+    console.log("Invite links now use the public URL (use `gang recruit <name>` or `gang up --homie <name>`).")
     console.log("Turn it off with `gang down` (or `gang tunnel off`).")
     return
   }
@@ -956,13 +1002,13 @@ function printHelp(): void {
 Quick start (one command):
   gang up                                        # the gang's up: share current project in a fresh session
   gang up --session SES_ID                       # ...or an existing session (project inferred)
-  gang up --tunnel --friend alice --friend bob   # public URL + invites in one go
+  gang up --tunnel --homie alice --homie bob      # public URL + invites in one go
   gang up --project DIR --title "..."            # pick project/title explicitly
   gang down                                      # shut it down: stop gateway + remove tunnel route
 
 Usage:
   gang up [--project DIR] [--session SES_ID] [--title TEXT] [--port PORT]
-          [--friend NAME[,NAME...]]... [--tunnel] [--server URL]
+          [--homie NAME[,NAME...]]... [--tunnel] [--server URL]
   gang down
   gang rollcall                  room lock, gateway, permissions, crew
   gang recruit <name> [--new] [--url BASE_URL]   create/reuse an invite link
@@ -982,12 +1028,16 @@ Usage:
 Renamed in 0.1.2 (old names now error):
   share → up · status → rollcall · invite → recruit · friends → crew ·
   revoke → boot · approvals → trust · owner → boss
+Renamed in 0.1.3 (old flag name now errors):
+  --friend → --homie    (only the social flag is slang; technical flags keep their
+                         plain names: --project, --session, --title, --port, --tunnel,
+                         --server, --force, --new, --url, --clear)
 
 How it works:
   * \`up\` is the one-command flow: create a fresh session in the project (or adopt
     --session), lock its permissions, start the local gateway on 127.0.0.1 (default
     ${DEFAULT_PORT}), optionally expose it with --tunnel, and mint a link for each
-    --friend. Re-running it in the same project ensures everything is up and reuses
+    --homie. Re-running it in the same project ensures everything is up and reuses
     the room (same owner link, friends, settings). Using --session or a different
     --project switches the shared session while keeping the room's owner key, friends
     and settings.
@@ -1009,6 +1059,7 @@ async function main(): Promise<void> {
     printHelp()
     return
   }
+  validateFlags(command, args.flags)
   switch (command) {
     case "up":
       await cmdUp(args)
