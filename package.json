@@ -1,7 +1,6 @@
 {
   "name": "opencode-gang",
   "version": "0.1.0",
-  "private": true,
   "description": "Share one OpenCode session with friends for gang prompting: a capability-token gateway with locked session permissions, owner-only approvals, and an optional OpenTunnel HTTPS link.",
   "keywords": [
     "opencode",
@@ -34,6 +33,11 @@
   "bin": {
     "gang": "./src/gang.ts"
   },
+  "files": [
+    "src",
+    "gang",
+    "README.md"
+  ],
   "scripts": {
     "start": "bun run src/gang.ts start",
     "test": "bun test",
