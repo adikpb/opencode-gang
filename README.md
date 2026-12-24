@@ -1,6 +1,7 @@
 # opencode-gang
 
 [![GitHub stars](https://img.shields.io/github/stars/adikpb/opencode-gang?style=flat)](https://github.com/adikpb/opencode-gang/stargazers)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 ![Bun](https://img.shields.io/badge/runtime-Bun-1.4-000000?logo=bun&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/language-TypeScript-3178C6?logo=typescript&logoColor=white)
 
@@ -229,3 +230,7 @@ Source layout: `src/state.ts` (room state, lock rules, tokens), `src/opencode.ts
 
 State lives in `~/.local/state/opencode-gang/room.json` (mode 0600); logs in
 `gang.log`, pid in `gang.pid`.
+
+## License
+
+MIT © 2026 Adithya Kozham Burath Bijoy. See [LICENSE](LICENSE).

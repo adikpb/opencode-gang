@@ -2,6 +2,7 @@
   "name": "opencode-gang",
   "version": "0.1.0",
   "description": "Share one OpenCode session with friends for gang prompting: a capability-token gateway with locked session permissions, owner-only approvals, and an optional OpenTunnel HTTPS link.",
+  "license": "MIT",
   "keywords": [
     "opencode",
     "ai-agents",
