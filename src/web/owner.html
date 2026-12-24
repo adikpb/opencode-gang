@@ -2,97 +2,16 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="dark light" />
     <title>Gang prompt — owner</title>
     <link rel="stylesheet" href="/static/app.css" />
   </head>
   <body>
-    <div class="owner">
-      <header class="topbar">
-        <div class="brand">
-          <span class="dot" id="conn-dot" title="OpenCode event stream"></span>
-          <strong>Gang prompt · owner console</strong>
-        </div>
-        <div class="who">
-          <span class="pill" id="activity-pill">…</span>
-          <span class="pill" id="lock-pill">…</span>
-        </div>
-      </header>
-
-      <div class="owner-head">
-        <div>
-          <h1 id="room-title">Loading…</h1>
-          <div class="sub" id="room-sub"></div>
-        </div>
-        <div class="badges">
-          <span class="pill" id="public-pill">local only</span>
-        </div>
-      </div>
-
-      <div class="owner-grid">
-        <div>
-          <section class="card">
-            <h2>Pending permissions</h2>
-            <div id="pending-list"><div class="empty small">Loading…</div></div>
-          </section>
-
-          <section class="card">
-            <h2>Room controls</h2>
-            <div class="switch-row">
-              <input type="checkbox" id="allow-toggle" />
-              <div>
-                <label for="allow-toggle">Let friends approve permission requests</label>
-                <div class="hint">
-                  Off = owner-only (recommended). When on, friends can approve <em>once</em> or reject; permanent
-                  <em>always</em> approvals stay owner-only.
-                </div>
-              </div>
-            </div>
-            <div class="switch-row" style="margin-top: 10px">
-              <div style="flex: 1">
-                <label for="prompt-limit">Max prompt length (characters)</label>
-                <div class="field-row" style="margin-top: 6px">
-                  <input type="number" id="prompt-limit" min="100" max="20000" step="100" style="width: 110px" />
-                  <button class="btn small" id="prompt-limit-save" type="button">Save</button>
-                </div>
-              </div>
-            </div>
-            <div style="margin-top: 12px">
-              <h2 style="margin-bottom: 6px">Prompt as owner</h2>
-              <form id="owner-composer" class="owner-composer" autocomplete="off">
-                <textarea id="owner-input" rows="2" placeholder="Send a prompt into the shared session…"></textarea>
-                <button class="btn primary" type="submit">Send</button>
-              </form>
-              <div style="margin-top: 8px">
-                <button class="btn small danger" id="interrupt-btn" type="button">Interrupt agent</button>
-              </div>
-            </div>
-          </section>
-
-          <section class="card">
-            <h2>Friends &amp; invites</h2>
-            <form id="friend-form" class="field-row" autocomplete="off">
-              <input type="text" id="friend-name" maxlength="32" placeholder="Friend's name" style="flex: 1" />
-              <button class="btn primary" type="submit">Create invite</button>
-            </form>
-            <div id="invite-result" class="invite-result hidden"></div>
-            <div id="friends-list" class="friend-list" style="margin-top: 12px"></div>
-          </section>
-        </div>
-
-        <div>
-          <section class="card">
-            <h2>Shared session transcript</h2>
-            <div id="owner-transcript" class="transcript-box">
-              <div class="empty small">Loading…</div>
-            </div>
-            <div class="hint" id="refresh-hint"></div>
-          </section>
-        </div>
-      </div>
-    </div>
-    <div id="toast" class="toast hidden" role="status"></div>
+    <div id="app"></div>
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+    <noscript>This console needs JavaScript to load the room.</noscript>
     <script src="/static/common.js" defer></script>
     <script src="/static/owner.js" defer></script>
   </body>

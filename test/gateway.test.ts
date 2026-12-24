@@ -185,8 +185,12 @@ describe("public surface", () => {
 
   test("static files are allow-listed", async () => {
     expect((await call("/static/app.css")).status).toBe(200)
+    expect((await call("/static/common.js")).status).toBe(200)
     expect((await call("/static/friend.js")).status).toBe(200)
     expect((await call("/static/owner.js")).status).toBe(200)
+    expect((await call("/static/fonts/InterVariable.woff2")).status).toBe(200)
+    expect((await call("/static/fonts/OpenMono-Regular.woff2")).status).toBe(200)
+    expect((await call("/static/fonts/OpenMono-Bold.woff2")).status).toBe(200)
     expect((await call("/static/secret.txt")).status).toBe(404)
     expect((await call("/static/../state/room.json")).status).toBe(404)
   })

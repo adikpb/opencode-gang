@@ -2,36 +2,16 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="dark light" />
     <title>Gang prompt</title>
     <link rel="stylesheet" href="/static/app.css" />
   </head>
   <body>
-    <div class="page">
-      <header class="topbar">
-        <div class="brand">
-          <span class="dot" id="conn-dot" title="Connecting…"></span>
-          <strong id="room-title">Gang prompt</strong>
-        </div>
-        <div class="who">
-          <span class="pill" id="members-pill" title="People in this room"></span>
-          <span>you are <b id="me-name">…</b></span>
-        </div>
-      </header>
-      <div id="banner" class="banner hidden"></div>
-      <main id="transcript" class="transcript" aria-live="polite">
-        <div class="empty">Loading the room…</div>
-      </main>
-      <div class="composer-wrap">
-        <form id="composer" class="composer" autocomplete="off">
-          <textarea id="input" rows="2" maxlength="6000" placeholder="Prompt the agent…" enterkeyhint="send"></textarea>
-          <button id="send" class="btn primary" type="submit">Send</button>
-        </form>
-        <div id="footnote" class="footnote">This room only reaches the one shared session.</div>
-      </div>
-    </div>
-    <div id="toast" class="toast hidden" role="status"></div>
+    <div id="app"></div>
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+    <noscript>This room needs JavaScript to connect to the shared session.</noscript>
     <script src="/static/common.js" defer></script>
     <script src="/static/friend.js" defer></script>
   </body>

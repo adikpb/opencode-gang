@@ -237,13 +237,18 @@ const COMMON_HEADERS: Record<string, string> = {
 }
 
 const HTML_CSP =
-  "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 
 const STATIC_TYPES: Record<string, string> = {
   "app.css": "text/css; charset=utf-8",
   "common.js": "application/javascript; charset=utf-8",
   "friend.js": "application/javascript; charset=utf-8",
   "owner.js": "application/javascript; charset=utf-8",
+  "fonts/InterVariable.woff2": "font/woff2",
+  "fonts/OpenMono-Regular.woff2": "font/woff2",
+  "fonts/OpenMono-Bold.woff2": "font/woff2",
+  "fonts/Inter-LICENSE.txt": "text/plain; charset=utf-8",
+  "fonts/OpenMono-OFL.txt": "text/plain; charset=utf-8",
 }
 
 function json(data: unknown, status = 200, headers: Record<string, string> = {}): Response {
@@ -329,9 +334,10 @@ export function createGateway(ctx: GatewayContext): (req: Request) => Promise<Re
   const getState = ctx.getState ?? loadState
   const webDir = ctx.webDir ?? join(import.meta.dir, "web")
 
-  const staticFiles = new Map<string, { body: string; type: string }>()
+  const staticFiles = new Map<string, { body: string | Uint8Array<ArrayBuffer>; type: string }>()
   for (const [name, type] of Object.entries(STATIC_TYPES)) {
-    staticFiles.set(name, { body: readFileSync(join(webDir, name), "utf8"), type })
+    const raw = readFileSync(join(webDir, name))
+    staticFiles.set(name, { body: type.startsWith("font/") ? new Uint8Array(raw) : raw.toString("utf8"), type })
   }
   const friendPage = readFileSync(join(webDir, "friend.html"), "utf8")
   const ownerPage = readFileSync(join(webDir, "owner.html"), "utf8")
