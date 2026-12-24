@@ -128,6 +128,21 @@ export function flagInt(flags: Record<string, FlagValue>, name: string): number 
   return value
 }
 
+const RENAMED_COMMANDS: Record<string, string> = {
+  share: "up",
+  status: "rollcall",
+  invite: "recruit",
+  friends: "crew",
+  revoke: "boot",
+  approvals: "trust",
+  owner: "boss",
+}
+
+/** Old command name -> new command name (used only to emit a loud migration error). */
+export function renamedCommand(name: string): string | null {
+  return RENAMED_COMMANDS[name] ?? null
+}
+
 function resolveProjectDir(input: string): string {
   if (!existsSync(input) || !statSync(input).isDirectory()) {
     throw new GangError(`Project directory does not exist: ${input}`)
@@ -315,7 +330,7 @@ async function cmdInit(args: ParsedArgs): Promise<void> {
   const projectDir = canonicalPath(projectArg)
   if (existsSync(statePath()) && !flagBool(flags, "force")) {
     throw new GangError(
-      `A gang room already exists (${statePath()}). Use \`gang status\` to inspect it, or pass --force to replace it.`,
+      `A gang room already exists (${statePath()}). Use \`gang rollcall\` to inspect it, or pass --force to replace it.`,
     )
   }
 
@@ -372,9 +387,8 @@ async function cmdInit(args: ParsedArgs): Promise<void> {
   console.log("  Code Mode disabled, common secret files unreadable.")
   console.log("")
   console.log("Next:")
-  console.log("  gang start             # start the gateway on 127.0.0.1:" + state.port)
-  console.log("  gang invite alice      # create an invite link")
-  console.log("  gang tunnel on         # optional: expose the gateway over HTTPS via OpenTunnel")
+  console.log("  gang up                # start the gateway and show the room (reuses this room)")
+  console.log("  gang up --tunnel --friend alice   # public URL + invite in one go")
   const warning = exposureWarning(info.urls)
   if (warning) {
     console.log("")
@@ -482,7 +496,7 @@ async function cmdStart(args: ParsedArgs): Promise<void> {
   console.log(`  owner console   ${ownerUrl(state)}`)
   console.log(`  log             ${logPath()}`)
   if (!state.publicUrl) {
-    console.log("  friends         local only for now — use `gang share --tunnel --friend <name>` or `gang invite <name>`")
+    console.log("  friends         local only for now — use `gang up --tunnel --friend <name>` or `gang recruit <name>`")
   }
 }
 
@@ -495,7 +509,7 @@ async function cmdStop(): Promise<void> {
  * One-command room setup: create/adopt a session, lock it, (re)start the gateway,
  * optionally enable the public tunnel and mint invite links.
  */
-async function cmdShare(args: ParsedArgs): Promise<void> {
+async function cmdUp(args: ParsedArgs): Promise<void> {
   const flags = args.flags
   const existing = existsSync(statePath()) ? loadState() : null
   const explicitSession = flagString(flags, "session")
@@ -649,7 +663,7 @@ async function cmdShare(args: ParsedArgs): Promise<void> {
   if (friendsChanged) saveState(state)
 
   console.log(
-    `Gang room shared (${createdSession ? "new session" : "existing session"}${existing && switching ? "; room switched to it" : ""}).`,
+    `Gang's up — ${createdSession ? "new session" : "existing session"}${existing && switching ? "; room switched to it" : ""}.`,
   )
   console.log(`  title    ${JSON.stringify(targetTitle)}`)
   console.log(`  session  ${session.id}`)
@@ -658,7 +672,7 @@ async function cmdShare(args: ParsedArgs): Promise<void> {
   console.log(`  owner    ${ownerUrl(state)}`)
   console.log(`  public   ${state.publicUrl ?? "local only (add --tunnel to share beyond this machine)"}`)
   if (existing && switching && previousFriends > 0) {
-    console.log(`  note     existing friend invites now reach this session (${previousFriends} active; \`gang revoke <name>\` to remove)`)
+    console.log(`  note     existing friend invites now reach this session (${previousFriends} active; \`gang boot <name>\` to remove)`)
   }
   if (tunnelNotice) console.log(`  tunnel   ${tunnelNotice}`)
   if (tunnelWarning) console.log(`  tunnel   could not be enabled: ${tunnelWarning}`)
@@ -669,12 +683,12 @@ async function cmdShare(args: ParsedArgs): Promise<void> {
       console.log(`  ${invite.name.padEnd(16)} ${invite.url}${invite.reused ? "  (existing link)" : ""}`)
     }
   } else {
-    console.log("Add friends: gang invite <name>   (or use the owner console)")
+    console.log("Add crew: gang recruit <name>   (or use the owner console)")
   }
   if (!state.publicUrl) {
-    console.log("Localhost links only — add --tunnel to `gang share` (or run `gang tunnel on`) for a public URL.")
+    console.log("Localhost links only — add --tunnel to `gang up` (or run `gang tunnel on`) for a public URL.")
   }
-  console.log("Stop sharing: gang down")
+  console.log("Shut it down: gang down")
   const warning = exposureWarning(info.urls)
   if (warning) {
     console.log("")
@@ -703,7 +717,7 @@ async function cmdDown(): Promise<void> {
   }
   console.log(stopped ? `Stopped gang gateway (pid ${stopped}).` : "Gang gateway was not running.")
   console.log(`Tunnel: ${tunnelText}${warning ? ` (warning: ${warning})` : ""}.`)
-  console.log("Room state and invites kept. Reopen with `gang share`.")
+  console.log("Room state and invites kept. Bring it back with `gang up`.")
 }
 
 async function cmdStatus(): Promise<void> {
@@ -737,7 +751,7 @@ async function cmdStatus(): Promise<void> {
   console.log(`  running   ${healthy ? `yes (pid ${pid ?? "?"})` : "no"} · http://127.0.0.1:${port}`)
 
   const active = activeFriends(state)
-  console.log(`Friends (${active.length} active, ${state.friends.length - active.length} revoked)`)
+  console.log(`Crew (${active.length} active, ${state.friends.length - active.length} revoked)`)
   if (!active.length) console.log("  (none)")
   for (const friend of active) {
     console.log(`  ${friend.name.padEnd(16)} ${friend.id}  added ${new Date(friend.createdAt).toLocaleDateString()}`)
@@ -754,7 +768,7 @@ async function cmdStatus(): Promise<void> {
 
 function cmdInvite(args: ParsedArgs): void {
   const name = args._[1]
-  if (!name) throw new GangError("Usage: gang invite <name> [--new] [--url <public-base-url>]")
+  if (!name) throw new GangError("Usage: gang recruit <name> [--new] [--url <public-base-url>]")
   const state = loadState()
   let friend = activeFriends(state).find((f) => f.name.toLowerCase() === name.trim().toLowerCase())
   let reused = false
@@ -781,7 +795,7 @@ function cmdInvite(args: ParsedArgs): void {
 function cmdFriends(): void {
   const state = loadState()
   if (!state.friends.length) {
-    console.log("No friends yet. Add one with `gang invite <name>`.")
+    console.log("No crew yet. Recruit someone with `gang recruit <name>`.")
     return
   }
   for (const friend of state.friends) {
@@ -792,23 +806,23 @@ function cmdFriends(): void {
 
 function cmdRevoke(args: ParsedArgs): void {
   const ref = args._[1]
-  if (!ref) throw new GangError("Usage: gang revoke <name-or-id>")
+  if (!ref) throw new GangError("Usage: gang boot <name-or-id>")
   const state = loadState()
   const friend = revokeFriend(state, ref)
   saveState(state)
-  console.log(`Revoked ${friend.name} (${friend.id}). Their invite link stops working immediately.`)
+  console.log(`Booted ${friend.name} (${friend.id}). Their invite link stops working immediately.`)
 }
 
 function cmdApprovals(args: ParsedArgs): void {
   const value = args._[1]
-  if (value !== "on" && value !== "off") throw new GangError("Usage: gang approvals on|off")
+  if (value !== "on" && value !== "off") throw new GangError("Usage: gang trust on|off")
   const state = loadState()
   state.settings.allowFriendApprovals = value === "on"
   saveState(state)
   console.log(
     value === "on"
-      ? "Friends can now approve permission requests (once/reject only; always/reject stays owner-only via dashboard)."
-      : "Permission requests are owner-only again.",
+      ? "Trust on: friends can now approve permission requests (once/reject only; always/reject stays owner-only via dashboard)."
+      : "Trust off: permission requests are owner-only again.",
   )
 }
 
@@ -920,7 +934,7 @@ function cmdTunnel(args: ParsedArgs): void {
     console.log(`Public URL ready: ${url}`)
     console.log(`  owner console: ${ownerUrl(state)}`)
     console.log("")
-    console.log("Invite links now use the public URL (create one with `gang invite <name>` or `gang share --friend <name>`).")
+    console.log("Invite links now use the public URL (use `gang recruit <name>` or `gang up --friend <name>`).")
     console.log("Turn it off with `gang down` (or `gang tunnel off`).")
     return
   }
@@ -940,33 +954,37 @@ function printHelp(): void {
   console.log(`gang — share one OpenCode session with friends (gang prompting)
 
 Quick start (one command):
-  gang share                                    # share current project in a fresh session
-  gang share --session SES_ID                   # share an existing session (project inferred)
-  gang share --tunnel --friend alice --friend bob   # public URL + invites in one go
-  gang share --project DIR --title "..."        # pick project/title explicitly
-  gang down                                     # stop gateway + remove tunnel route
+  gang up                                        # the gang's up: share current project in a fresh session
+  gang up --session SES_ID                       # ...or an existing session (project inferred)
+  gang up --tunnel --friend alice --friend bob   # public URL + invites in one go
+  gang up --project DIR --title "..."            # pick project/title explicitly
+  gang down                                      # shut it down: stop gateway + remove tunnel route
 
 Usage:
-  gang share [--project DIR] [--session SES_ID] [--title TEXT] [--port PORT]
-             [--friend NAME[,NAME...]]... [--tunnel] [--server URL]
+  gang up [--project DIR] [--session SES_ID] [--title TEXT] [--port PORT]
+          [--friend NAME[,NAME...]]... [--tunnel] [--server URL]
   gang down
-  gang status
-  gang invite <name> [--new] [--url BASE_URL]
-  gang friends
-  gang revoke <name-or-id>
-  gang approvals on|off
-  gang lock
-  gang owner
-  gang tunnel on|off|status
-  gang public <url> | clear
+  gang rollcall                  room lock, gateway, permissions, crew
+  gang recruit <name> [--new] [--url BASE_URL]   create/reuse an invite link
+  gang crew                      list active and revoked friends
+  gang boot <name-or-id>         boot a friend's link immediately
+  gang trust on|off              let friends approve once/reject
+  gang boss                      print the owner console URL
+  gang lock                      re-apply and verify session lock rules
+  gang tunnel on|off|status      manage the OpenTunnel route
+  gang public <url> | clear      set/clear public base URL for your own tunnel
   gang start [--port PORT]
   gang stop
   gang init [--project DIR] [--title TEXT] [--session SES_ID] [--server URL] [--force]
-  gang serve [--port PORT]      (foreground; used by start)
+  gang serve [--port PORT]       (foreground; used by start)
   gang help
 
+Renamed in 0.1.2 (old names now error):
+  share → up · status → rollcall · invite → recruit · friends → crew ·
+  revoke → boot · approvals → trust · owner → boss
+
 How it works:
-  * \`share\` is the one-command flow: create a fresh session in the project (or adopt
+  * \`up\` is the one-command flow: create a fresh session in the project (or adopt
     --session), lock its permissions, start the local gateway on 127.0.0.1 (default
     ${DEFAULT_PORT}), optionally expose it with --tunnel, and mint a link for each
     --friend. Re-running it in the same project ensures everything is up and reuses
@@ -976,7 +994,7 @@ How it works:
   * \`down\` stops the gateway and removes this room's OpenTunnel route in one step.
   * \`init\` is lower-level room setup (does not start the gateway or tunnel).
   * Permission requests are owner-only by default (approve in the owner console);
-    \`gang approvals on\` lets friends approve once/reject.
+    \`gang trust on\` lets friends approve once/reject.
   * \`tunnel on\` routes the gateway through OpenTunnel for a public HTTPS URL.
 
 State: ${statePath()}`)
@@ -985,14 +1003,15 @@ State: ${statePath()}`)
 async function main(): Promise<void> {
   const raw = process.argv.slice(2)
   const args = parseArgs(raw)
-  const command = args._[0] ?? (args.flags.help ? "help" : "")
+  const rawCommand = args._[0] ?? (args.flags.help ? "help" : "")
+  const command = rawCommand
   if (!command || command === "help" || args.flags.help === true) {
     printHelp()
     return
   }
   switch (command) {
-    case "share":
-      await cmdShare(args)
+    case "up":
+      await cmdUp(args)
       return
     case "down":
       await cmdDown()
@@ -1012,22 +1031,22 @@ async function main(): Promise<void> {
     case "stop":
       await cmdStop()
       return
-    case "status":
+    case "rollcall":
       await cmdStatus()
       return
-    case "invite":
+    case "recruit":
       cmdInvite(args)
       return
-    case "friends":
+    case "crew":
       cmdFriends()
       return
-    case "revoke":
+    case "boot":
       cmdRevoke(args)
       return
-    case "approvals":
+    case "trust":
       cmdApprovals(args)
       return
-    case "owner":
+    case "boss":
       cmdOwner()
       return
     case "public":
@@ -1036,8 +1055,13 @@ async function main(): Promise<void> {
     case "tunnel":
       cmdTunnel(args)
       return
-    default:
-      throw new GangError(`Unknown command "${command}". Run \`gang help\`.`)
+    default: {
+      const renamed = renamedCommand(rawCommand)
+      if (renamed) {
+        throw new GangError(`\`gang ${rawCommand}\` was renamed to \`gang ${renamed}\`. Update your command; old names are no longer accepted.`)
+      }
+      throw new GangError(`Unknown command "${rawCommand}". Run \`gang help\`.`)
+    }
   }
 }
 
