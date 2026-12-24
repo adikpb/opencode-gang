@@ -1,6 +1,7 @@
 # opencode-gang
 
 [![GitHub stars](https://img.shields.io/github/stars/adikpb/opencode-gang?style=flat)](https://github.com/adikpb/opencode-gang/stargazers)
+[![npm](https://img.shields.io/npm/v/opencode-gang?logo=npm&logoColor=white)](https://www.npmjs.com/package/opencode-gang)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 ![Bun](https://img.shields.io/badge/runtime-Bun-1.4-000000?logo=bun&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/language-TypeScript-3178C6?logo=typescript&logoColor=white)
@@ -121,6 +122,16 @@ returns 409 and `gang status` flags it.
 
 ## Install
 
+From npm (Bun required at runtime):
+
+```sh
+bun install -g opencode-gang     # puts `gang` on PATH
+# or run without installing:
+bunx opencode-gang help
+```
+
+From source:
+
 ```sh
 git clone https://github.com/adikpb/opencode-gang.git
 cd opencode-gang
@@ -130,53 +141,78 @@ bun link             # puts `gang` on PATH via ~/.bun/bin (or use ./gang)
 
 ## Quick start
 
-From the cloned repo:
+One command does the whole room setup — create (or adopt) the session, lock it, start the
+gateway, optionally turn on the public tunnel, and mint invite links:
 
 ```sh
-./gang init --project ~/code/my-app --title "Gang prompt — my-app"
-./gang start
-./gang invite alice --new      # prints a localhost link for now
-./gang tunnel on               # optional: public HTTPS URL
-./gang invite alice            # print the public invite link
-./gang status
+# Share the current project in a fresh locked session (local gateway on 127.0.0.1:8787)
+gang share
+
+# Public HTTPS URL + invites for two friends, all at once
+gang share --tunnel --friend alice --friend bob
+
+# Share an existing OpenCode session instead (project inferred from the session)
+gang share --session ses_...
 ```
 
-What just happened:
+The output includes the owner console URL (`/o/<ownerKey>`) and every invite link.
+Re-running `gang share` in the same project is idempotent: it reuses the room, keeps the
+same owner key/friends/settings, and restarts the gateway if needed. `--friend` is
+repeatable and also accepts comma-separated names (`--friend alice,bob`).
 
-1. `init` created a **new** OpenCode session in that project with the lock rules and
-   saved a room state file. Nothing else in OpenCode changed. Your existing sessions
-   (including this conversation) are not shared. Pass `--session <ses_id>` to adopt an
-   existing session in that project (its permissions are overwritten with the lock rules).
-2. `start` starts the detached gateway on `127.0.0.1:8787`. It prints the owner console
-   URL (also available via `./gang owner`). Stop it with `./gang stop`.
-3. `invite` creates a named friend token. Links are derived from the current public URL;
-   if you printed one before `tunnel on`, run `invite <name>` again afterwards.
-4. `tunnel on` runs `opentunnel route add 8787`, saves the HTTPS URL, and links now use
-   it. `tunnel off` removes that route (only its own route) and clears the public URL.
+### Adopting or switching sessions
 
-Open the owner console in your browser: `/o/<ownerKey>` from `./gang owner`. From there you
-can approve permissions, toggle friend approvals, send prompts, interrupt the agent, and
+`gang share --session <ses_id>` points the room at an existing session in its own project
+directory. Passing `--session` or a different `--project` switches the shared session
+while keeping the room's owner key, friends, and settings (active friend invites follow
+the new session). The chosen session's permissions are overwritten with the lock rules,
+and its existing transcript becomes visible to friends through the sanitized portal —
+don't adopt a session whose history or tool output you don't want to share.
+
+### Stop sharing
+
+```sh
+gang down      # stop gateway + remove the OpenTunnel route + clear public URL (keeps room state/invites)
+gang stop      # stop gateway only
+```
+
+What `share` sets up, if you want the pieces separately:
+
+- `init` creates a **new** OpenCode session in `--project` (or adopts `--session`) with the
+  lock rules and saves a room state file. Nothing else in OpenCode changes; your other
+  sessions are not shared.
+- `start` runs the detached gateway on `127.0.0.1:8787`.
+- `invite <name>` creates/reuses a named friend token (links derive from the current public
+  URL, so run `tunnel on` first if you want public links).
+- `tunnel on` runs `opentunnel route add 8787`, saves the HTTPS URL, and links start using
+  it. `tunnel off` removes only that route and clears the public URL.
+
+Open the owner console from the printed `owner` URL (or `gang owner`). From there you can
+approve permissions, toggle friend approvals, send prompts, interrupt the agent, and
 create/copy/revoke invite links.
-
-Tip: `bun link` puts `gang` on your PATH if `~/.bun/bin` is in PATH; otherwise use
-`./gang`.
 
 ## Commands
 
 ```
-gang init    [--project DIR] [--title TEXT] [--session SES_ID] [--server URL] [--force]
-gang start   [--port PORT]        verify lock, start gateway in background on 127.0.0.1
-gang stop                        stop background gateway
-gang status                      verify lock + pending count + friends + exposure warning
+gang share   [--project DIR] [--session SES_ID] [--title TEXT] [--port PORT]
+             [--friend NAME[,NAME...]]... [--tunnel] [--server URL]
+                                     session + lock + gateway + tunnel + invites in one command
+gang down                            stop gateway and remove this room's tunnel route
+gang status                          verify lock + pending count + friends + exposure warning
 gang invite <name> [--new] [--url BASE_URL]   create/reuse invite, print link
-gang friends                     list active and revoked friends
-gang revoke <name-or-id>         immediately invalidate a friend link
-gang approvals on|off            allow friends to approve once/reject (default off)
-gang lock                        re-apply and verify session lock rules
-gang owner                       print the owner console URL
-gang public <url> | clear        set/clear public base URL when using your own tunnel
-gang tunnel on|off|status        manage the OpenTunnel route for the gateway
-gang serve [--port PORT]         foreground server used by start
+gang friends                         list active and revoked friends
+gang revoke <name-or-id>             immediately invalidate a friend link
+gang approvals on|off                allow friends to approve once/reject (default off)
+gang owner                           print the owner console URL
+gang tunnel on|off|status            manage the OpenTunnel route for the gateway
+gang public <url> | clear            set/clear public base URL when using your own tunnel
+gang lock                            re-apply and verify session lock rules
+
+Lower-level:
+gang init    [--project DIR] [--title TEXT] [--session SES_ID] [--server URL] [--force]
+gang start   [--port PORT]           verify lock, start gateway in background on 127.0.0.1
+gang stop                            stop background gateway
+gang serve   [--port PORT]           foreground server used by start
 gang help
 ```
 
@@ -191,8 +227,8 @@ Environment: `GANG_STATE_DIR` (default `~/.local/state/opencode-gang`), `GANG_OP
   only see "waiting for the owner".
 - `gang approvals on` (or the owner console toggle): friends see the pending action and
   may **Allow once** or **Deny**. "Always" stays owner-only.
-- You can pause a room at any time with `gang stop` or disconnect friends with
-  `gang revoke <name>`.
+- You can pause a room at any time with `gang down` (stops gateway + tunnel) or `gang stop`
+  (gateway only), and disconnect friends with `gang revoke <name>`.
 
 ## Limits and scale-up path
 

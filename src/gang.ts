@@ -26,6 +26,7 @@ import {
   inviteUrl,
   loadState,
   logPath,
+  normalizeFriendName,
   ownerUrl,
   pidPath,
   randomToken,
@@ -47,14 +48,23 @@ import { EventHub, PresenceStore, createGateway, runEventHub } from "./gateway.t
 
 const ENTRY = fileURLToPath(import.meta.url)
 
-interface ParsedArgs {
+export type FlagValue = string | boolean | Array<string | boolean>
+
+export interface ParsedArgs {
   _: string[]
-  flags: Record<string, string | boolean>
+  flags: Record<string, FlagValue>
 }
 
-function parseArgs(argv: string[]): ParsedArgs {
+function pushFlag(flags: Record<string, FlagValue>, name: string, value: FlagValue): void {
+  const existing = flags[name]
+  if (existing === undefined) flags[name] = value
+  else if (Array.isArray(existing)) existing.push(value as string | boolean)
+  else flags[name] = [existing, value as string | boolean]
+}
+
+export function parseArgs(argv: string[]): ParsedArgs {
   const _: string[] = []
-  const flags: Record<string, string | boolean> = {}
+  const flags: Record<string, FlagValue> = {}
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i]
     if (arg === "-h") {
@@ -67,31 +77,62 @@ function parseArgs(argv: string[]): ParsedArgs {
     }
     const eq = arg.indexOf("=")
     if (eq !== -1) {
-      flags[arg.slice(2, eq)] = arg.slice(eq + 1)
+      pushFlag(flags, arg.slice(2, eq), arg.slice(eq + 1))
     } else if (i + 1 < argv.length && !argv[i + 1].startsWith("--")) {
-      flags[arg.slice(2)] = argv[++i]
+      pushFlag(flags, arg.slice(2), argv[++i])
     } else {
-      flags[arg.slice(2)] = true
+      pushFlag(flags, arg.slice(2), true)
     }
   }
   return { _, flags }
 }
 
-function flagString(flags: Record<string, string | boolean>, name: string): string | undefined {
+export function flagString(flags: Record<string, FlagValue>, name: string): string | undefined {
   const value = flags[name]
-  return typeof value === "string" ? value : undefined
+  if (typeof value === "string") return value
+  if (Array.isArray(value)) {
+    for (let i = value.length - 1; i >= 0; i--) {
+      if (typeof value[i] === "string") return value[i] as string
+    }
+  }
+  return undefined
 }
 
-function flagBool(flags: Record<string, string | boolean>, name: string): boolean {
-  return flags[name] === true || flags[name] === "true"
+export function flagBool(flags: Record<string, FlagValue>, name: string): boolean {
+  const value = flags[name]
+  const truthy = (item: FlagValue) => item === true || item === "true"
+  return Array.isArray(value) ? value.some(truthy) : truthy(value)
 }
 
-function flagInt(flags: Record<string, string | boolean>, name: string): number | undefined {
+/** Values for a repeatable flag, each also split on commas: --friend a,b --friend "c d". */
+export function flagList(flags: Record<string, FlagValue>, name: string): string[] {
+  const value = flags[name]
+  if (value === undefined) return []
+  const raw = Array.isArray(value) ? value : [value]
+  const out: string[] = []
+  for (const item of raw) {
+    if (typeof item !== "string") continue
+    for (const part of item.split(",")) {
+      const trimmed = part.trim()
+      if (trimmed) out.push(trimmed)
+    }
+  }
+  return out
+}
+
+export function flagInt(flags: Record<string, FlagValue>, name: string): number | undefined {
   const raw = flagString(flags, name)
   if (raw === undefined) return undefined
   const value = Number(raw)
   if (!Number.isInteger(value) || value <= 0 || value > 65535) throw new GangError(`--${name} must be a port number.`)
   return value
+}
+
+function resolveProjectDir(input: string): string {
+  if (!existsSync(input) || !statSync(input).isDirectory()) {
+    throw new GangError(`Project directory does not exist: ${input}`)
+  }
+  return canonicalPath(input)
 }
 
 function clientFor(state?: GangState, explicitUrl?: string): OpenCodeClient {
@@ -173,6 +214,78 @@ async function gatewayHealthy(port: number): Promise<boolean> {
   } catch {
     return false
   }
+}
+
+async function stopGatewayProcess(): Promise<number | null> {
+  const pid = readPid()
+  if (!pid || !pidAlive(pid)) {
+    clearPidFile()
+    return null
+  }
+  try {
+    process.kill(pid, "SIGTERM")
+  } catch {
+    clearPidFile(pid)
+    return null
+  }
+  const deadline = Date.now() + 4_000
+  while (pidAlive(pid) && Date.now() < deadline) await Bun.sleep(100)
+  if (pidAlive(pid)) {
+    try {
+      process.kill(pid, "SIGKILL")
+    } catch {
+      // gone
+    }
+  }
+  clearPidFile(pid)
+  return pid
+}
+
+/** Ensure the background gateway is serving this state's port. Locks the session first. */
+async function startGateway(state: GangState): Promise<{ alreadyRunning: boolean; pid: number | null }> {
+  const port = state.port
+  const existingPid = readPid()
+  if (existingPid && pidAlive(existingPid)) {
+    if (await gatewayHealthy(port)) return { alreadyRunning: true, pid: existingPid }
+    // A live pid that does not answer on the expected port would be orphaned by a fresh start.
+    await stopGatewayProcess()
+  } else if (existingPid) {
+    clearPidFile(existingPid)
+  }
+  if (await gatewayHealthy(port)) {
+    throw new GangError(`Something else is already serving a gang gateway on port ${port}.`)
+  }
+
+  const client = clientFor(state)
+  await requireOpenCode(client)
+  await ensureLocked(client, state, { apply: true })
+
+  ensureStateDir()
+  const logFd = openSync(logPath(), "a", 0o600)
+  const child = spawn(process.execPath, [ENTRY, "serve"], {
+    detached: true,
+    stdio: ["ignore", logFd, logFd],
+    env: { ...process.env },
+  })
+  closeSync(logFd)
+  child.unref()
+
+  const deadline = Date.now() + 8_000
+  let healthy = false
+  while (Date.now() < deadline) {
+    if (await gatewayHealthy(port)) {
+      healthy = true
+      break
+    }
+    const pid = readPid()
+    if (pid === null && Date.now() > deadline - 6_500) break
+    await Bun.sleep(120)
+  }
+  if (!healthy) {
+    const log = tailLog()
+    throw new GangError(`Gateway did not become healthy on port ${port}.${log ? `\n--- ${logPath()} ---\n${log}` : ""}`)
+  }
+  return { alreadyRunning: false, pid: readPid() ?? child.pid ?? null }
 }
 
 function tailLog(lines = 12): string {
@@ -353,79 +466,244 @@ async function cmdStart(args: ParsedArgs): Promise<void> {
   const state = loadState()
   const portOverride = flagInt(flags, "port")
   if (portOverride && portOverride !== state.port) {
+    const stopped = await stopGatewayProcess()
     state.port = portOverride
     saveState(state)
+    if (stopped) console.log(`Stopped previous gateway (pid ${stopped}).`)
   }
+  const { alreadyRunning, pid } = await startGateway(state)
   const port = state.port
-
-  const existingPid = readPid()
-  if (existingPid && pidAlive(existingPid) && (await gatewayHealthy(port))) {
-    console.log(`Gang gateway is already running (pid ${existingPid}) on http://127.0.0.1:${port}`)
+  if (alreadyRunning) {
+    console.log(`Gang gateway is already running (pid ${pid}) on http://127.0.0.1:${port}`)
     console.log(`  owner console   ${ownerUrl(state)}`)
     return
   }
-  if (existingPid && !pidAlive(existingPid)) clearPidFile(existingPid)
-  if (await gatewayHealthy(port)) {
-    throw new GangError(`Something else is already serving a gang gateway on port ${port}.`)
-  }
-
-  const client = clientFor(state)
-  await requireOpenCode(client)
-  await ensureLocked(client, state, { apply: true })
-
-  ensureStateDir()
-  const logFd = openSync(logPath(), "a", 0o600)
-  const child = spawn(process.execPath, [ENTRY, "serve"], {
-    detached: true,
-    stdio: ["ignore", logFd, logFd],
-    env: { ...process.env },
-  })
-  closeSync(logFd)
-  child.unref()
-
-  const deadline = Date.now() + 8_000
-  let healthy = false
-  while (Date.now() < deadline) {
-    if (await gatewayHealthy(port)) {
-      healthy = true
-      break
-    }
-    const pid = readPid()
-    if (pid === null && Date.now() > deadline - 6_500) break
-    await Bun.sleep(120)
-  }
-  if (!healthy) {
-    const log = tailLog()
-    throw new GangError(`Gateway did not become healthy on port ${port}.${log ? `\n--- ${logPath()} ---\n${log}` : ""}`)
-  }
-
-  console.log(`Gang gateway started (pid ${readPid() ?? child.pid}) on http://127.0.0.1:${port}`)
+  console.log(`Gang gateway started (pid ${pid}) on http://127.0.0.1:${port}`)
   console.log(`  owner console   ${ownerUrl(state)}`)
   console.log(`  log             ${logPath()}`)
   if (!state.publicUrl) {
-    console.log("  friends         local only for now — run `gang invite <name>` then `gang tunnel on`")
+    console.log("  friends         local only for now — use `gang share --tunnel --friend <name>` or `gang invite <name>`")
   }
 }
 
 async function cmdStop(): Promise<void> {
-  const pid = readPid()
-  if (!pid || !pidAlive(pid)) {
-    clearPidFile()
-    console.log("Gang gateway is not running.")
-    return
+  const stopped = await stopGatewayProcess()
+  console.log(stopped ? `Stopped gang gateway (pid ${stopped}).` : "Gang gateway is not running.")
+}
+
+/**
+ * One-command room setup: create/adopt a session, lock it, (re)start the gateway,
+ * optionally enable the public tunnel and mint invite links.
+ */
+async function cmdShare(args: ParsedArgs): Promise<void> {
+  const flags = args.flags
+  const existing = existsSync(statePath()) ? loadState() : null
+  const explicitSession = flagString(flags, "session")
+  const explicitProject = flagString(flags, "project")
+  const explicitTitle = flagString(flags, "title")
+  const explicitServer = flagString(flags, "server")
+  const portOverride = flagInt(flags, "port")
+  const wantTunnel = flagBool(flags, "tunnel")
+
+  const friendNames: string[] = []
+  const seenNames = new Set<string>()
+  for (const raw of flagList(flags, "friend")) {
+    const clean = normalizeFriendName(raw)
+    const key = clean.toLowerCase()
+    if (seenNames.has(key)) continue
+    seenNames.add(key)
+    friendNames.push(clean)
   }
-  process.kill(pid, "SIGTERM")
-  const deadline = Date.now() + 4_000
-  while (pidAlive(pid) && Date.now() < deadline) await Bun.sleep(100)
-  if (pidAlive(pid)) {
+
+  const conn = resolveConnection(undefined, explicitServer)
+  const client = new OpenCodeClient(conn)
+  const info = await requireOpenCode(client)
+
+  const fetchSession = async (id: string): Promise<any> => {
     try {
-      process.kill(pid, "SIGKILL")
-    } catch {
-      // gone
+      return await client.getSession(id)
+    } catch (error) {
+      if (error instanceof OpenCodeHttpError && error.status === 404) {
+        throw new GangError(`OpenCode session not found: ${id}`)
+      }
+      throw error
     }
   }
-  clearPidFile(pid)
-  console.log(`Stopped gang gateway (pid ${pid}).`)
+
+  let projectDir: string
+  let session: any
+  let createdSession = false
+  if (explicitSession) {
+    session = await fetchSession(explicitSession)
+    const sessionDir = canonicalSessionDirectory(session)
+    if (!sessionDir) throw new GangError(`Session ${explicitSession} has no project directory.`)
+    if (explicitProject) {
+      const wanted = resolveProjectDir(explicitProject)
+      if (!samePath(sessionDir, wanted)) {
+        throw new GangError(
+          `Session ${explicitSession} lives at ${sessionDir}, not in ${wanted}. Omit --project to use the session's own directory.`,
+        )
+      }
+      projectDir = wanted
+    } else {
+      projectDir = sessionDir
+    }
+  } else {
+    const projectArg = explicitProject ?? (existing ? existing.projectDir : process.cwd())
+    projectDir = resolveProjectDir(projectArg)
+    if (existing && samePath(existing.projectDir, projectDir)) {
+      session = await fetchSession(existing.sessionId)
+      if (!samePath(canonicalSessionDirectory(session), projectDir)) {
+        throw new GangError(
+          `Room session ${existing.sessionId} is no longer in ${projectDir}. Pass --session to choose a session.`,
+        )
+      }
+    } else {
+      const title = explicitTitle ?? `Gang prompt — ${basename(projectDir)}`
+      session = await client.createSession({
+        title,
+        location: { directory: projectDir },
+        permissions: LOCK_RULES,
+      })
+      createdSession = true
+    }
+  }
+
+  // Lock the session (idempotent) before touching any running room, so failures leave the old room alone.
+  await client.updateSession(session.id, { permissions: LOCK_RULES })
+  session = await fetchSession(session.id)
+  if (!hasLock(session)) {
+    throw new GangError("OpenCode did not keep the lock permissions on the session; refusing to share it.")
+  }
+  if (!samePath(canonicalSessionDirectory(session), projectDir)) {
+    throw new GangError(`Session ${session.id} is not in ${projectDir}; refusing to share it.`)
+  }
+
+  const sessionTitle = typeof session.title === "string" && session.title ? session.title : null
+  const targetTitle = sessionTitle ?? explicitTitle ?? `Gang prompt — ${basename(projectDir)}`
+  const switching = !existing || existing.sessionId !== session.id || !samePath(existing.projectDir, projectDir)
+  const basePort = existing ? existing.port : DEFAULT_PORT
+  const nextPort = portOverride ?? basePort
+  const portChanged = nextPort !== basePort
+  const urlChanged = !!existing && conn.url !== existing.opencodeUrl
+  const needsRestart = switching || portChanged || urlChanged
+
+  // A changed port would strand an existing tunnel route on the old port; clear it first.
+  let tunnelNotice: string | null = null
+  if (existing && portChanged && (existing.publicUrl || existing.tunnelRoute)) {
+    try {
+      const removed = tunnelOffState(existing)
+      tunnelNotice = removed.length ? `previous tunnel route removed (${removed.join(", ")})` : "previous public URL cleared"
+    } catch (error) {
+      existing.publicUrl = null
+      existing.tunnelRoute = null
+      tunnelNotice = `could not remove previous tunnel route: ${(error as Error).message}`
+    }
+  }
+
+  const nextState: GangState = existing
+    ? { ...existing, sessionId: session.id, projectDir, title: targetTitle, opencodeUrl: conn.url, port: nextPort }
+    : {
+        version: 1,
+        sessionId: session.id,
+        projectDir,
+        title: targetTitle,
+        opencodeUrl: conn.url,
+        port: nextPort,
+        publicUrl: null,
+        tunnelRoute: null,
+        ownerKey: randomToken(32),
+        friends: [],
+        settings: { allowFriendApprovals: false, maxPromptChars: DEFAULT_MAX_PROMPT_CHARS },
+        createdAt: Date.now(),
+      }
+  const previousFriends = existing ? activeFriends(existing).length : 0
+
+  if (needsRestart) await stopGatewayProcess()
+  saveState(nextState)
+  const started = await startGateway(nextState)
+  let state = loadState()
+
+  let tunnelWarning: string | null = null
+  if (wantTunnel) {
+    try {
+      tunnelOnState(state)
+      state = loadState()
+    } catch (error) {
+      tunnelWarning = (error as Error).message
+    }
+  }
+
+  let friendsChanged = false
+  const invites: Array<{ name: string; url: string; reused: boolean }> = []
+  for (const name of friendNames) {
+    let friend = activeFriends(state).find((f) => f.name.toLowerCase() === name.toLowerCase())
+    let reused = true
+    if (!friend) {
+      friend = addFriend(state, name)
+      friendsChanged = true
+      reused = false
+    }
+    invites.push({ name: friend.name, url: inviteUrl(state, friend.token), reused })
+  }
+  if (friendsChanged) saveState(state)
+
+  console.log(
+    `Gang room shared (${createdSession ? "new session" : "existing session"}${existing && switching ? "; room switched to it" : ""}).`,
+  )
+  console.log(`  title    ${JSON.stringify(targetTitle)}`)
+  console.log(`  session  ${session.id}`)
+  console.log(`  project  ${projectDir}`)
+  console.log(`  gateway  http://127.0.0.1:${nextPort} (pid ${started.pid ?? "?"}${started.alreadyRunning ? ", already running" : ""})`)
+  console.log(`  owner    ${ownerUrl(state)}`)
+  console.log(`  public   ${state.publicUrl ?? "local only (add --tunnel to share beyond this machine)"}`)
+  if (existing && switching && previousFriends > 0) {
+    console.log(`  note     existing friend invites now reach this session (${previousFriends} active; \`gang revoke <name>\` to remove)`)
+  }
+  if (tunnelNotice) console.log(`  tunnel   ${tunnelNotice}`)
+  if (tunnelWarning) console.log(`  tunnel   could not be enabled: ${tunnelWarning}`)
+  console.log("")
+  if (invites.length) {
+    console.log("Invites (share privately):")
+    for (const invite of invites) {
+      console.log(`  ${invite.name.padEnd(16)} ${invite.url}${invite.reused ? "  (existing link)" : ""}`)
+    }
+  } else {
+    console.log("Add friends: gang invite <name>   (or use the owner console)")
+  }
+  if (!state.publicUrl) {
+    console.log("Localhost links only — add --tunnel to `gang share` (or run `gang tunnel on`) for a public URL.")
+  }
+  console.log("Stop sharing: gang down")
+  const warning = exposureWarning(info.urls)
+  if (warning) {
+    console.log("")
+    console.log(`WARNING: ${warning}`)
+  }
+}
+
+/** Stop the gateway and remove the public tunnel route in one go, keeping room state/invites. */
+async function cmdDown(): Promise<void> {
+  const state = loadState()
+  const stopped = await stopGatewayProcess()
+  const hadTunnel = !!(state.publicUrl || state.tunnelRoute)
+  let tunnelText = "none active"
+  let warning: string | null = null
+  if (hadTunnel) {
+    try {
+      const removed = tunnelOffState(state)
+      tunnelText = removed.length ? `route removed (${removed.join(", ")})` : "public URL cleared"
+    } catch (error) {
+      warning = (error as Error).message
+      state.publicUrl = null
+      state.tunnelRoute = null
+      saveState(state)
+      tunnelText = "local public URL cleared"
+    }
+  }
+  console.log(stopped ? `Stopped gang gateway (pid ${stopped}).` : "Gang gateway was not running.")
+  console.log(`Tunnel: ${tunnelText}${warning ? ` (warning: ${warning})` : ""}.`)
+  console.log("Room state and invites kept. Reopen with `gang share`.")
 }
 
 async function cmdStatus(): Promise<void> {
@@ -576,6 +854,58 @@ function runOpentunnel(args: string[]): { status: number | null; output: string 
   return { status: result.status, output: `${result.stdout ?? ""}${result.stderr ?? ""}` }
 }
 
+function tunnelOnState(state: GangState): { url: string; route: string | null } {
+  const result = runOpentunnel(["route", "add", String(state.port)])
+  const output = result.output.trim()
+  if (result.status !== 0) throw new GangError(output || "opentunnel route add failed")
+  const url = output.match(/https:\/\/[A-Za-z0-9._-]+/)?.[0]
+  if (!url) throw new GangError(`Could not find a URL in opentunnel output:\n${output}`)
+  // "Added route <name> → 127.0.0.1:<port>" — remember the route name so removal is exact.
+  const route = output.match(/Added route\s+([A-Za-z0-9_-]+)/)?.[1] ?? null
+  state.publicUrl = url
+  state.tunnelRoute = route
+  saveState(state)
+  return { url, route }
+}
+
+function stopTunnelDaemonIfIdle(): void {
+  try {
+    const list = runOpentunnel(["route", "list"])
+    if (!/No routes configured/i.test(list.output) && list.output.trim()) return
+    runOpentunnel(["down"])
+  } catch {
+    // best effort; the route itself is already gone
+  }
+}
+
+/** Remove this room's OpenTunnel route (by saved name, else by port) and clear publicUrl. */
+function tunnelOffState(state: GangState): string[] {
+  const port = state.port
+  let routeName = state.tunnelRoute
+  if (!routeName) {
+    try {
+      const list = runOpentunnel(["route", "list"])
+      const line = list.output
+        .split("\n")
+        .find((entry) => entry.trim().endsWith(`:${port}`) || entry.includes(`127.0.0.1:${port}`))
+      routeName = line?.trim().split(/\s+/)[0] ?? null
+    } catch {
+      routeName = null
+    }
+  }
+  const removed: string[] = []
+  if (routeName) {
+    const result = runOpentunnel(["route", "remove", routeName])
+    if (result.status !== 0) throw new GangError(result.output.trim() || "opentunnel route remove failed")
+    removed.push(routeName)
+  }
+  state.publicUrl = null
+  state.tunnelRoute = null
+  saveState(state)
+  if (removed.length) stopTunnelDaemonIfIdle()
+  return removed
+}
+
 function cmdTunnel(args: ParsedArgs): void {
   const state = loadState()
   const action = args._[1] ?? "status"
@@ -586,51 +916,40 @@ function cmdTunnel(args: ParsedArgs): void {
     return
   }
   if (action === "on") {
-    const result = runOpentunnel(["route", "add", String(port)])
-    const output = result.output.trim()
-    if (result.status !== 0) throw new GangError(output || "opentunnel route add failed")
-    const url = output.match(/https:\/\/[A-Za-z0-9._-]+/)?.[0]
-    if (!url) throw new GangError(`Could not find a URL in opentunnel output:\n${output}`)
-    // "Added route <name> → 127.0.0.1:<port>" — remember the route name so `gang tunnel off` is exact.
-    const route = output.match(/Added route\s+([A-Za-z0-9_-]+)/)?.[1] ?? null
-    state.publicUrl = url
-    state.tunnelRoute = route
-    saveState(state)
+    const { url } = tunnelOnState(state)
     console.log(`Public URL ready: ${url}`)
     console.log(`  owner console: ${ownerUrl(state)}`)
     console.log("")
-    console.log("Create an invite with `gang invite <name>` — links now use the public URL.")
-    console.log("Turn it off with `gang tunnel off`.")
+    console.log("Invite links now use the public URL (create one with `gang invite <name>` or `gang share --friend <name>`).")
+    console.log("Turn it off with `gang down` (or `gang tunnel off`).")
     return
   }
   if (action === "off") {
-    let routeName = state.tunnelRoute
-    if (!routeName) {
-      const list = runOpentunnel(["route", "list"])
-      const line = list.output
-        .split("\n")
-        .find((entry) => entry.trim().endsWith(`:${port}`) || entry.includes(`127.0.0.1:${port}`))
-      routeName = line?.trim().split(/\s+/)[0] ?? null
+    const removed = tunnelOffState(state)
+    if (!removed.length) {
+      console.log(`No OpenTunnel route found for port ${port}. Public URL cleared.`)
+      return
     }
-    if (!routeName) throw new GangError(`No OpenTunnel route found for port ${port}. Check \`opentunnel route list\`.`)
-    const result = runOpentunnel(["route", "remove", routeName])
-    if (result.status !== 0) throw new GangError(result.output.trim() || "opentunnel route remove failed")
-    state.publicUrl = null
-    state.tunnelRoute = null
-    saveState(state)
-    console.log(`Removed the tunnel route for port ${port}. The gateway is local-only again.`)
+    console.log(`Removed OpenTunnel route ${removed.join(", ")}. The gateway is local-only again.`)
     return
   }
-  throw new GangError("Usage: gang tunnel on|off|status")
+  throw new GangError("Usage: gang tunnel on|off|status   (or `gang down` to stop everything)")
 }
 
 function printHelp(): void {
   console.log(`gang — share one OpenCode session with friends (gang prompting)
 
+Quick start (one command):
+  gang share                                    # share current project in a fresh session
+  gang share --session SES_ID                   # share an existing session (project inferred)
+  gang share --tunnel --friend alice --friend bob   # public URL + invites in one go
+  gang share --project DIR --title "..."        # pick project/title explicitly
+  gang down                                     # stop gateway + remove tunnel route
+
 Usage:
-  gang init   [--project DIR] [--title TEXT] [--session SES_ID] [--server URL] [--force]
-  gang start  [--port PORT]
-  gang stop
+  gang share [--project DIR] [--session SES_ID] [--title TEXT] [--port PORT]
+             [--friend NAME[,NAME...]]... [--tunnel] [--server URL]
+  gang down
   gang status
   gang invite <name> [--new] [--url BASE_URL]
   gang friends
@@ -638,19 +957,26 @@ Usage:
   gang approvals on|off
   gang lock
   gang owner
-  gang public <url> | clear
   gang tunnel on|off|status
-  gang serve  [--port PORT]      (foreground; used by start)
+  gang public <url> | clear
+  gang start [--port PORT]
+  gang stop
+  gang init [--project DIR] [--title TEXT] [--session SES_ID] [--server URL] [--force]
+  gang serve [--port PORT]      (foreground; used by start)
   gang help
 
 How it works:
-  * \`init\` creates a fresh OpenCode session in --project and locks it: external
-    directories denied, shell commands require approval, Code Mode disabled.
-  * \`start\` runs the local gateway on 127.0.0.1 (default ${DEFAULT_PORT}). It can only
-    talk to that one session; friends never get the OpenCode password.
-  * \`invite\` mints a capability link for one friend (visible to the owner console).
-  * Permission requests are owner-only by default. Approve from your own OpenCode
-    client or the owner console; \`gang approvals on\` lets friends approve once/reject.
+  * \`share\` is the one-command flow: create a fresh session in the project (or adopt
+    --session), lock its permissions, start the local gateway on 127.0.0.1 (default
+    ${DEFAULT_PORT}), optionally expose it with --tunnel, and mint a link for each
+    --friend. Re-running it in the same project ensures everything is up and reuses
+    the room (same owner link, friends, settings). Using --session or a different
+    --project switches the shared session while keeping the room's owner key, friends
+    and settings.
+  * \`down\` stops the gateway and removes this room's OpenTunnel route in one step.
+  * \`init\` is lower-level room setup (does not start the gateway or tunnel).
+  * Permission requests are owner-only by default (approve in the owner console);
+    \`gang approvals on\` lets friends approve once/reject.
   * \`tunnel on\` routes the gateway through OpenTunnel for a public HTTPS URL.
 
 State: ${statePath()}`)
@@ -665,6 +991,12 @@ async function main(): Promise<void> {
     return
   }
   switch (command) {
+    case "share":
+      await cmdShare(args)
+      return
+    case "down":
+      await cmdDown()
+      return
     case "init":
       await cmdInit(args)
       return
