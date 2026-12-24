@@ -77,8 +77,8 @@ You can also call the CLI directly, e.g. `npx --yes hyperframes@0.10.69 render -
 | `index.html` | 60s, 16:9 hero film (`hero`, 1920×1080, 30 fps, 7 scenes) |
 | `cuts/vertical/index.html` | 30s, 9:16 cut (`vertical`, 1080×1920, 30 fps, 6 scenes) — self-contained folder |
 | `cuts/loop/index.html` | 12s, 16:9 silent loop (`loop`, 1280×720, 30 fps, 4 scenes) — self-contained folder |
-| `assets/base.css` | shared visual system: palette, type, terminal/browser/friend/owner components |
-| `assets/fonts/` | Inter + JetBrains Mono variable woff2 with their OFL licenses (vendored, offline) |
+| `assets/base.css` | shared visual system: OpenCode-style palette, type, terminal, room shell, Admin/Room sidebars, permission cards |
+| `assets/fonts/` | InterVariable + OpenMono woff2 with their licenses (vendored, offline) |
 | `assets/vendor/gsap.min.js` | GSAP 3.15.0, pinned locally (license header included) |
 | `scripts/sync-assets.ts` | copies `assets/` into `cuts/vertical/assets` and `cuts/loop/assets` |
 | `cuts/<name>/assets/` | synced asset copies required for standalone single-file snapshot/render |
@@ -106,10 +106,10 @@ You can also call the CLI directly, e.g. `npx --yes hyperframes@0.10.69 render -
 | --- | --- | --- |
 | 0–6s | Hook | "Share one OpenCode session. Not your whole machine." + invite card vs. server password |
 | 6–13s | 01 · One command | `bunx opencode-gang up --tunnel --homie alice` types out; gateway/public/invite output appears |
-| 13–21s | 02 · Friend view | Alice opens the invite link, sends "Run the tests…", agent starts working, asks for owner approval |
-| 21–36s | 03 · Owner approval | Split view: friend waits; owner console cursor clicks **Allow once** (~25.2s); friend sees `3 failed, 12 passed` + explanation |
+| 13–21s | 02 · Friend view | Alice opens the invite link into the OpenCode shell (Room sidebar), sends "Run the tests…", agent starts working, composer becomes an owner-only permission card |
+| 21–36s | 03 · Owner approval | Split view: friend waits with a passive permission card; owner's Admin sidebar cursor clicks **Allow once** (~25.2s); friend sees `3 failed, 12 passed` + explanation |
 | 36–45s | 04 · Locked down | `/etc/hosts` read → `Permission denied: external_directory`; lock rules card |
-| 45–52s | 05 · Shut it down | `gang down` output + owner-only approvals card + outcome chips |
+| 45–52s | 05 · Shut it down | `gang down` output + Admin sidebar settings card + outcome chips |
 | 52–60s | End card | Wordmark, tagline, `bunx opencode-gang up`, repo/npm/MIT, capability badges |
 
 Built-in bottom captions (6 total) carry the story without audio. The vertical cut (`30s`)
@@ -120,15 +120,16 @@ owner approval + result, 22.5–26 hard-denied + rules, 26–30 end card. The lo
 ## Keeping it up to date
 
 - Copy and visuals are **code-drawn** in the compositions using tokens in
-  `assets/base.css` that mirror `src/web/app.css` (the same dark palette, Inter + JetBrains
-  Mono, terminal/browser/friend/owner styling).
+  `assets/base.css` that mirror `src/web/app.css` (the same `#080808`/`#161616`/`#242424`
+  OpenCode palette, InterVariable + OpenMono, flat terminal/window styling, `.oc-*` room
+  shell with right-hand Room/Admin sidebars, composer and permission cards).
 - When the product changes, update the matching scene text/CSS in all three compositions:
   1. CLI output copy / command or flag names → hero scene 2 + 6, vertical scene 2 + 4,
      loop scene 1 + 4.
   2. Friend portal copy / layout → friend window scenes (hero 3–5, vertical 3–4, loop 2–3)
-     and `assets/base.css` tokens.
-  3. Owner console copy / lock rules → owner window scenes + rule cards (hero 4–6,
-     vertical 4–5, loop 2–3).
+     and `assets/base.css` tokens / `.oc-*` components.
+  3. Owner console copy / lock rules → owner window scenes, Admin sidebar, rule cards
+     (hero 4–6, vertical 4–5, loop 2–3).
 - Then run `bun run check` and the relevant `snapshot:*` commands, look at the frames,
   and run `bun run render:all`. Outputs land in gitignored `out/`; commit only the source,
   assets, scripts and docs (never the rendered media).

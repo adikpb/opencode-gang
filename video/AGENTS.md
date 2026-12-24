@@ -8,7 +8,7 @@ repo so they can be re-rendered after product/copy changes instead of drifting o
 - `cuts/vertical/index.html` — self-contained 30s, 9:16 vertical cut (`vertical`, 1080×1920)
 - `cuts/loop/index.html` — self-contained 12s, 16:9 silent README loop (`loop`, 1280×720)
 - `assets/base.css` — shared visual system (mirrors `src/web/app.css` palette + fonts)
-- `assets/fonts/` — Inter + JetBrains Mono (OFL), vendored for offline deterministic renders
+- `assets/fonts/` — InterVariable + OpenMono (with license files), vendored for offline deterministic renders
 - `assets/vendor/gsap.min.js` — GSAP 3.15.0 (license header included)
 - `scripts/sync-assets.ts` — copies `assets/` into both cut folders
 - `voiceover/script.md` — timed narration script for the final voice pass
@@ -35,7 +35,8 @@ are separate top-level-style documents rendered with `--composition cuts/<name>/
    `index.html`) and the matching `snapshot` script, look at the frames, then render.
 4. When editing `assets/base.css`, run `bun run sync:assets` before snapshot/render.
 5. Keep fonts, tokens and copy aligned with the current product (`src/web/app.css`, CLI
-   output). Update all three cuts when product wording or flags change.
+   output). The compositions mirror the OpenCode-style `.oc-*` shell, Room/Admin sidebars,
+   and composer permission cards. Update all three cuts when product wording, UI or flags change.
 6. Voiceover/audio is intentionally deferred to the very last step — see `README.md` and
    `voiceover/script.md`.
 7. HyperFrames CLI may suggest `npx hyperframes skills update`. Those skills are optional

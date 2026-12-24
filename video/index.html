@@ -16,56 +16,56 @@
       #s1 .hook-kicker {
         position: absolute;
         left: 108px;
-        top: 128px;
+        top: 126px;
       }
       #s1 .hook-title {
         position: absolute;
         left: 108px;
         right: 108px;
-        font: 800 94px/1.05 var(--sans);
+        font: 800 92px/1.05 var(--sans);
         letter-spacing: -0.045em;
-        color: #f4f8fd;
+        color: var(--text);
       }
       #s1 .hook-title-1 {
-        top: 170px;
+        top: 168px;
       }
       #s1 .hook-title-2 {
-        top: 272px;
-        color: #c8d4e3;
+        top: 268px;
+        color: #c4c4c4;
       }
       #s1 .hook-sub {
         position: absolute;
         left: 108px;
-        top: 392px;
-        width: 1030px;
-        font: 450 29px/1.45 var(--sans);
+        top: 388px;
+        width: 1020px;
+        font: 450 28px/1.45 var(--sans);
         letter-spacing: -0.01em;
         color: var(--muted);
       }
       #s1 .hook-cmd {
         position: absolute;
         left: 108px;
-        top: 512px;
+        top: 506px;
         display: inline-flex;
         align-items: center;
         gap: 12px;
         padding: 15px 22px;
-        border-radius: 14px;
+        border-radius: 12px;
         border: 1px solid var(--border);
-        background: rgba(10, 16, 23, 0.92);
-        font: 500 25px var(--mono);
-        color: #eaf1f9;
-        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.32);
+        background: var(--panel);
+        font: 500 24px var(--mono);
+        color: var(--text);
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.36);
       }
       #s1 .hook-cmd .dollar,
       .endcard .dollar {
-        color: var(--accent-2);
+        color: var(--accent-text);
         font-weight: 700;
       }
       #s1 .hook-chips {
         position: absolute;
         left: 108px;
-        top: 604px;
+        top: 598px;
         display: flex;
         gap: 12px;
       }
@@ -76,73 +76,71 @@
         padding: 10px 17px;
         border-radius: 999px;
         border: 1px solid var(--border);
-        background: rgba(13, 20, 29, 0.82);
-        color: #c3cfdd;
-        font: 500 19px var(--sans);
+        background: var(--panel);
+        color: var(--muted);
+        font: 500 18px var(--sans);
       }
       #s1 .hook-chip .dot {
         width: 8px;
         height: 8px;
-        background: var(--accent-2);
+        background: var(--accent-text);
       }
 
       #s1 .hook-cards {
         position: absolute;
-        right: 72px;
-        top: 410px;
+        right: 84px;
+        top: 398px;
         width: 660px;
         height: 430px;
       }
       #s1 .hook-card {
         position: absolute;
-        border-radius: 20px;
+        border-radius: 14px;
         padding: 26px 28px;
+        background: var(--panel);
+        border: 1px solid var(--border);
       }
       #s1 .hook-card-back {
         right: 46px;
         top: 8px;
         width: 560px;
-        height: 250px;
-        background: rgba(13, 19, 27, 0.72);
-        border: 1px solid #263140;
-        color: var(--faint);
+        height: 248px;
+        color: var(--muted);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
       }
       #s1 .hook-card-front {
         left: 0;
         top: 170px;
         width: 590px;
-        height: 276px;
-        background: linear-gradient(160deg, #131c27 0%, #0d141d 100%);
-        border: 1px solid #30425a;
-        box-shadow: 0 34px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(126, 231, 135, 0.06);
+        height: 274px;
+        border-color: #343434;
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
       }
       #s1 .hook-card-label {
-        font: 650 14px var(--mono);
-        letter-spacing: 0.16em;
+        font: 600 13px var(--mono);
+        letter-spacing: 0.14em;
         text-transform: uppercase;
         margin-bottom: 12px;
-      }
-      #s1 .hook-card-back .hook-card-label {
-        color: #7c8b9d;
+        color: var(--muted);
       }
       #s1 .hook-card-front .hook-card-label {
-        color: var(--accent-2);
+        color: var(--accent-text);
       }
       #s1 .hook-card-back .hook-card-title {
-        font: 600 28px var(--mono);
-        color: #93a1b2;
-        letter-spacing: -0.03em;
+        font: 500 27px var(--mono);
+        color: var(--muted);
+        letter-spacing: -0.02em;
         margin-bottom: 14px;
       }
       #s1 .hook-card-front .hook-card-title {
         font: 750 42px var(--sans);
-        color: #f4f8fd;
+        color: var(--text);
         letter-spacing: -0.03em;
         margin-bottom: 4px;
       }
       #s1 .hook-card-front .hook-card-link {
         font: 500 20px var(--mono);
-        color: var(--accent);
+        color: var(--accent-text);
         margin-bottom: 18px;
       }
       #s1 .hook-card-chips {
@@ -153,15 +151,17 @@
       #s1 .hook-card-chips .pill-chip {
         font-size: 14px;
         padding: 5px 11px;
+        background: var(--raised);
+        border-color: var(--border-soft);
       }
       #s1 .not-shared {
         display: inline-block;
         margin-top: 16px;
         padding: 4px 10px;
         border-radius: 6px;
-        border: 1px solid #5a2a26;
-        background: #1f1211;
-        color: #ff9c94;
+        border: 1px solid rgba(238, 122, 114, 0.4);
+        background: rgba(238, 122, 114, 0.1);
+        color: #f39a93;
         font: 600 13px var(--mono);
         letter-spacing: 0.04em;
       }
@@ -188,7 +188,7 @@
         left: 0;
         height: 3px;
         width: 0;
-        background: linear-gradient(90deg, #5aa7ff, #7ee787);
+        background: linear-gradient(90deg, #4665f6, #8fa2ff);
         z-index: 80;
         pointer-events: none;
       }
@@ -196,8 +196,8 @@
         margin: 2px -12px 0;
         padding: 4px 12px;
         border-radius: 9px;
-        background: rgba(126, 231, 135, 0.075);
-        border: 1px solid rgba(126, 231, 135, 0.22);
+        background: rgba(70, 101, 246, 0.12);
+        border: 1px solid rgba(70, 101, 246, 0.34);
       }
       #s2 .term-note {
         top: 142px;
@@ -208,213 +208,168 @@
       #s3 .s3-win {
         position: absolute;
         left: 108px;
-        top: 164px;
-        width: 1180px;
-        height: 712px;
+        top: 156px;
+        width: 1260px;
+        height: 760px;
       }
       #s3 .s3-win .win-body {
-        height: 666px;
+        height: 722px;
       }
-      #s3 .s3-win .f-chat {
-        justify-content: flex-start;
-        padding-top: 30px;
-      }
-      #s3 .s3-msg {
-        max-width: 76%;
-      }
-      #s3 .s3-msg .f-msg-text {
-        font-size: 25px;
-      }
-      #s3 .s3-working {
-        font-size: 17px;
-        padding-top: 2px;
-      }
-      #s3 .s3-banner {
-        margin-top: auto;
+      #s3 .s3-win .oc-app {
+        font-size: 16px;
       }
       #s3 .s3-side {
         position: absolute;
-        left: 1338px;
-        top: 164px;
-        width: 474px;
+        left: 1404px;
+        top: 156px;
+        width: 408px;
         display: flex;
         flex-direction: column;
-        gap: 15px;
+        gap: 14px;
       }
       .side-card {
         border: 1px solid var(--border);
-        background: rgba(15, 22, 31, 0.86);
-        border-radius: 16px;
-        padding: 20px 22px;
-        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
+        background: var(--panel);
+        border-radius: 12px;
+        padding: 18px 20px;
       }
       .side-kicker {
-        font: 650 13px var(--mono);
-        letter-spacing: 0.15em;
+        font: 600 12.5px var(--mono);
+        letter-spacing: 0.13em;
         text-transform: uppercase;
-        color: var(--accent-2);
-        margin-bottom: 10px;
+        color: var(--muted);
+        margin-bottom: 9px;
       }
       .side-mono {
-        font: 500 19px var(--mono);
-        color: #eaf1f9;
-        letter-spacing: -0.02em;
+        font: 400 17px var(--mono);
+        color: var(--text);
+        letter-spacing: -0.01em;
         overflow-wrap: anywhere;
       }
       .side-note {
-        margin-top: 9px;
-        font: 450 15px/1.45 var(--sans);
+        margin-top: 8px;
+        font: 450 14px/1.45 var(--sans);
         color: var(--muted);
       }
       .side-item {
         display: flex;
         align-items: flex-start;
         gap: 12px;
-        padding: 15px 17px;
-        border: 1px solid var(--border-soft);
-        background: rgba(13, 19, 27, 0.72);
-        border-radius: 13px;
+        padding: 14px 16px;
+        border: 1px solid var(--border);
+        background: var(--panel);
+        border-radius: 12px;
       }
       .side-item .tick {
         flex: none;
         width: 24px;
         height: 24px;
-        border-radius: 50%;
+        border-radius: 6px;
         display: grid;
         place-items: center;
-        background: #0f1c13;
-        border: 1px solid #27502f;
-        color: var(--accent-2);
+        background: var(--raised);
+        border: 1px solid var(--border-soft);
+        color: var(--ok);
         font: 700 13px var(--sans);
         margin-top: 1px;
       }
       .side-item b {
         display: block;
-        font: 600 19px var(--sans);
+        font: 600 16px var(--sans);
         color: var(--text);
         letter-spacing: -0.01em;
       }
       .side-item span {
         display: block;
         margin-top: 2px;
-        font: 450 15px/1.4 var(--sans);
+        font: 450 14px/1.4 var(--sans);
         color: var(--muted);
       }
 
       /* ---------- Scene 4: approval split ---------- */
       #s4 .split-win {
         position: absolute;
-        top: 158px;
-        width: 860px;
-        height: 738px;
+        top: 144px;
+        width: 880px;
+        height: 762px;
       }
       #s4 .split-win .win-body {
-        height: 692px;
+        height: 724px;
+      }
+      #s4 .split-win .oc-app {
+        font-size: 15px;
       }
       #s4 .split-friend {
-        left: 68px;
+        left: 48px;
       }
       #s4 .split-owner {
         left: 992px;
       }
-      #s4 .split-friend .f-chat {
-        padding: 20px 24px 14px;
-        gap: 12px;
+      #s4 .split-friend .oc-aside.oc-room {
+        flex-basis: 18em;
+        width: 18em;
       }
-      #s4 .split-friend .f-msg-text {
-        font-size: 20px;
+      #s4 .split-owner .oc-aside.oc-admin {
+        flex-basis: 20.5em;
+        width: 20.5em;
       }
-      #s4 .split-friend .f-banner {
-        margin: 0 22px 12px;
-        font-size: 14px;
+      #s4 .split-owner .oc-approval-actions .oc-btn {
+        font-size: 0.72em;
+        padding: 0 0.55em;
       }
-      #s4 .split-friend .f-input {
-        margin: 0 22px 18px;
-        padding: 10px 12px 10px 14px;
-        font-size: 15px;
+      #s4 .split-friend .oc-msg-user .oc-bubble {
+        font-size: 0.98em;
       }
-      #s4 .split-friend .f-tool pre {
-        font-size: 13.5px;
+      #s4 .split-friend .oc-fold-body pre {
+        font-size: 0.84em;
       }
-      #s4 .split-friend .f-agent-text {
-        font-size: 17px;
-        line-height: 1.45;
-      }
-      #s4 .split-owner .o-wrap {
-        padding: 16px 20px 18px;
-      }
-      #s4 .split-owner .o-title {
-        font-size: 16px;
-      }
-      #s4 .split-owner .o-pill {
-        font-size: 11.5px;
-        padding: 3px 9px;
-      }
-      #s4 .split-owner .o-card {
-        padding: 13px 15px 15px;
-      }
-      #s4 .split-owner .o-card + .o-card {
-        margin-top: 10px;
-      }
-      #s4 .split-owner .o-perm {
-        padding: 12px 14px 14px;
-      }
-      #s4 .split-owner .o-perm pre {
-        font-size: 15px;
-      }
-      #s4 .split-owner .o-switch-label {
-        font-size: 14px;
-      }
-      #s4 .split-owner .o-hint {
-        font-size: 12.5px;
+      #s4 .split-friend .oc-msg-text {
+        font-size: 0.94em;
       }
 
       /* ---------- Scene 5: locked down ---------- */
       #s5 .s5-win {
         position: absolute;
-        left: 92px;
-        top: 158px;
-        width: 1128px;
-        height: 738px;
+        left: 84px;
+        top: 156px;
+        width: 1150px;
+        height: 770px;
       }
       #s5 .s5-win .win-body {
-        height: 692px;
+        height: 732px;
       }
-      #s5 .s5-win .f-chat {
-        padding: 24px 26px 16px;
-        gap: 16px;
+      #s5 .s5-win .oc-app {
+        font-size: 15.5px;
       }
-      #s5 .s5-win .f-msg-text {
-        font-size: 23px;
+      #s5 .s5-win .oc-aside.oc-room {
+        flex-basis: 18em;
+        width: 18em;
       }
-      #s5 .s5-win .f-agent-text {
-        font-size: 21px;
-      }
-      #s5 .s5-win .f-tool pre {
-        font-size: 16px;
+      #s5 .s5-win .oc-msg-text {
+        font-size: 0.98em;
       }
       #s5 .s5-rules {
         position: absolute;
-        left: 1268px;
-        top: 158px;
-        width: 546px;
+        left: 1262px;
+        top: 156px;
+        width: 574px;
       }
       .rules-card {
         border: 1px solid var(--border);
-        background: rgba(15, 22, 31, 0.88);
-        border-radius: 18px;
+        background: var(--panel);
+        border-radius: 14px;
         padding: 22px 22px 20px;
         box-shadow: 0 22px 60px rgba(0, 0, 0, 0.35);
       }
       .rules-kicker {
-        font: 650 14px var(--mono);
-        letter-spacing: 0.16em;
+        font: 600 13px var(--mono);
+        letter-spacing: 0.14em;
         text-transform: uppercase;
         color: var(--bad);
         margin-bottom: 6px;
       }
       .rules-title {
-        font: 700 25px var(--sans);
+        font: 620 25px var(--sans);
         letter-spacing: -0.02em;
         color: var(--text);
         margin-bottom: 16px;
@@ -427,39 +382,39 @@
         padding: 11px 13px;
         margin-bottom: 8px;
         border: 1px solid var(--border-soft);
-        border-radius: 10px;
-        background: var(--panel-2);
+        border-radius: 9px;
+        background: var(--raised);
       }
       .rule-row code {
-        font: 500 15.5px var(--mono);
-        color: #dbe5f0;
+        font: 400 15.5px var(--mono);
+        color: var(--text);
       }
       .rule-row code small {
-        color: var(--faint);
+        color: var(--muted);
         font-size: 13px;
       }
       .rule-tag {
         flex: none;
         border-radius: 999px;
         padding: 2px 10px;
-        font: 650 12px var(--mono);
+        font: 600 12px var(--mono);
         letter-spacing: 0.05em;
         text-transform: uppercase;
       }
       .rule-tag.deny {
         color: var(--bad);
-        border: 1px solid #5a2a26;
-        background: #1f1211;
+        border: 1px solid rgba(238, 122, 114, 0.4);
+        background: rgba(238, 122, 114, 0.1);
       }
       .rule-tag.ask {
         color: var(--warn);
-        border: 1px solid #5a4715;
-        background: #1c170c;
+        border: 1px solid rgba(227, 179, 65, 0.4);
+        background: rgba(227, 179, 65, 0.1);
       }
       .rules-note {
         margin-top: 14px;
         padding-top: 14px;
-        border-top: 1px solid var(--border-soft);
+        border-top: 1px solid var(--border);
         font: 450 15px/1.5 var(--sans);
         color: var(--muted);
       }
@@ -496,29 +451,23 @@
         top: 190px;
         width: 626px;
       }
-      #s6 .s6-side .o-card {
-        padding: 20px 22px 22px;
+      #s6 .s6-sidecard {
+        width: 100%;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        font-family: var(--sans);
+        font-size: 20px;
+        color: var(--text);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
       }
-      #s6 .s6-side .o-switch-label {
-        font-size: 19px;
+      #s6 .s6-sidecard .oc-aside-head {
+        border-bottom: 1px solid var(--border);
       }
-      #s6 .s6-side .o-hint {
-        font-size: 15px;
-        margin-top: 5px;
-      }
-      #s6 .s6-side .o-title {
-        font-size: 19px;
-      }
-      #s6 .s6-side .o-pill {
-        font-size: 13px;
-        padding: 4px 11px;
-      }
-      #s6 .s6-side .o-rows {
-        margin-top: 14px;
-      }
-      #s6 .s6-side .o-rule-row {
-        font-size: 15px;
-        padding: 11px 13px;
+      #s6 .s6-sidecard .oc-aside-scroll {
+        gap: 1em;
+        padding: 0.85em 1em 1em;
       }
 
       /* ---------- Scene 7: end card ---------- */
@@ -541,27 +490,22 @@
       #s7 .end-brand .mark {
         width: 84px;
         height: 84px;
-        border-radius: 22px;
-        background: linear-gradient(140deg, #5aa7ff 0%, #7ee787 100%);
-        color: #06101a;
-        display: grid;
-        place-items: center;
-        font: 800 35px var(--mono);
-        letter-spacing: -0.08em;
-        box-shadow: 0 18px 50px rgba(90, 167, 255, 0.28);
+        border-radius: 18px;
+        font-size: 36px;
       }
       #s7 .end-name {
-        font: 700 82px var(--mono);
-        letter-spacing: -0.055em;
+        font: 700 78px var(--sans);
+        letter-spacing: -0.04em;
         color: var(--text);
       }
       #s7 .end-name span {
-        color: var(--accent-2);
+        color: var(--muted);
+        font-weight: 500;
       }
       #s7 .end-tagline {
         font: 780 62px/1.12 var(--sans);
         letter-spacing: -0.045em;
-        color: #f4f8fd;
+        color: var(--text);
         margin-bottom: 38px;
       }
       #s7 .end-cmd {
@@ -569,12 +513,12 @@
         align-items: center;
         gap: 14px;
         padding: 19px 30px;
-        border-radius: 16px;
-        border: 1px solid #2f4259;
-        background: rgba(10, 16, 23, 0.94);
-        font: 600 38px var(--mono);
-        color: #f1f6fc;
-        letter-spacing: -0.03em;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--panel);
+        font: 600 36px var(--mono);
+        color: var(--text);
+        letter-spacing: -0.02em;
         box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
       }
       #s7 .end-links {
@@ -582,11 +526,11 @@
         align-items: center;
         gap: 16px;
         margin-top: 28px;
-        font: 500 25px var(--mono);
+        font: 500 24px var(--mono);
         color: var(--muted);
       }
       #s7 .end-links .end-link {
-        color: var(--accent);
+        color: var(--accent-text);
       }
       #s7 .end-links .sep {
         color: var(--faint);
@@ -598,11 +542,11 @@
       }
       #s7 .end-badge {
         border: 1px solid var(--border);
-        background: rgba(15, 22, 31, 0.78);
+        background: var(--panel);
         border-radius: 999px;
         padding: 9px 17px;
         font: 500 18px var(--sans);
-        color: #b6c3d2;
+        color: var(--muted);
       }
       #s7 .orbit {
         position: absolute;
@@ -612,8 +556,8 @@
         height: 1350px;
         margin: -690px 0 0 -675px;
         border-radius: 50%;
-        border: 1px solid rgba(90, 167, 255, 0.12);
-        box-shadow: 0 0 0 140px rgba(90, 167, 255, 0.028), 0 0 0 290px rgba(126, 231, 135, 0.02);
+        border: 1px solid rgba(70, 101, 246, 0.2);
+        box-shadow: 0 0 0 140px rgba(70, 101, 246, 0.06), 0 0 0 290px rgba(70, 101, 246, 0.03);
         pointer-events: none;
       }
     </style>
@@ -634,7 +578,7 @@
         <div class="scene-inner">
           <div class="scene-head">
             <div class="brand">
-              <div class="mark">&gt;_</div>
+              <div class="mark">G</div>
               <div class="name">opencode<b>-gang</b></div>
             </div>
             <div class="scene-label">Launch demo · 60s</div>
@@ -681,7 +625,7 @@
         <div class="scene-inner">
           <div class="scene-head">
             <div class="brand">
-              <div class="mark">&gt;_</div>
+              <div class="mark">G</div>
               <div class="name">opencode<b>-gang</b></div>
             </div>
             <div class="scene-label">01 · One command</div>
@@ -719,7 +663,7 @@
         <div class="scene-inner">
           <div class="scene-head">
             <div class="brand">
-              <div class="mark">&gt;_</div>
+              <div class="mark">G</div>
               <div class="name">opencode<b>-gang</b></div>
             </div>
             <div class="scene-label">02 · Friend view</div>
@@ -734,33 +678,105 @@
               </div>
             </div>
             <div class="win-body">
-              <div class="friend-app">
-                <div class="f-top">
-                  <div class="f-title"><span class="dot"></span>Gang prompt — demo-app</div>
-                  <div class="f-meta">
-                    <span class="member-pill">1 member</span>
-                    <span>you are <b>alice</b></span>
-                  </div>
-                </div>
-                <div class="f-chat">
-                  <div class="f-msg-user anim s3-msg" id="s3-msg">
-                    <div class="f-msg-head">
-                      <span class="author">alice</span>
-                      <span class="f-time">now</span>
+              <div class="oc-app">
+                <header class="oc-topbar">
+                  <div class="oc-tab"><span class="oc-tab-glyph">G</span><span class="oc-tab-label">Gang prompt — demo-app</span></div>
+                </header>
+                <main class="oc-panel">
+                  <div class="oc-panel-split">
+                    <div class="oc-main">
+                      <header class="oc-head">
+                        <div class="oc-project"><span class="oc-glyph">G</span><span class="oc-project-label">Shared room</span></div>
+                        <span class="oc-head-sep">/</span>
+                        <span class="oc-head-title">Gang prompt — demo-app</span>
+                        <div class="oc-head-right">
+                          <span class="oc-chip is-working anim" id="s3-working"><span class="dot"></span>Working</span>
+                          <span class="oc-chip is-live"><span class="dot"></span>Live</span>
+                          <span class="oc-toggle">
+                            <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+                          </span>
+                        </div>
+                      </header>
+                      <div class="oc-session-body">
+                        <div class="oc-stream">
+                          <div class="oc-msg-user anim" id="s3-msg">
+                            <div class="oc-msg-author">alice</div>
+                            <div class="oc-bubble">Run the tests and tell me what's failing.</div>
+                          </div>
+                          <div class="oc-waiting-note anim" id="s3-wait">Waiting for approval</div>
+                        </div>
+                      </div>
+                      <div class="oc-dock oc-dock-stack">
+                        <div id="s3-composer">
+                          <div class="oc-composer">
+                            <div class="oc-composer-input">Prompt the agent…</div>
+                            <div class="oc-composer-row">
+                              <span class="oc-person">
+                                <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                <b>alice</b>
+                              </span>
+                              <span class="oc-policy">
+                                <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                Owner approves permissions
+                              </span>
+                              <span class="oc-limit">0 / 6,000</span>
+                              <span class="oc-send">
+                                <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="anim" id="s3-banner">
+                          <div class="oc-perm">
+                            <div class="oc-perm-resource">
+                              <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+                              <span class="oc-perm-path">pytest -q</span>
+                            </div>
+                            <div class="oc-perm-row">
+                              <div class="oc-perm-question">
+                                <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                                <span class="oc-q-text">Allow this command to run in the project directory?</span>
+                                <span class="oc-perm-count">1 of 1</span>
+                              </div>
+                              <div class="oc-perm-actions">
+                                <span class="oc-owneronly">
+                                  <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                  Owner only
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                    <div class="f-msg-text">Run the tests and tell me what's failing.</div>
+                    <aside class="oc-aside oc-room" aria-label="Room details">
+                      <div class="oc-aside-head">
+                        <h2>Room</h2>
+                        <span class="oc-aside-close"><svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
+                      </div>
+                      <div class="oc-aside-scroll">
+                        <div class="oc-block">
+                          <div class="oc-label">Friends in this room</div>
+                          <div class="oc-member"><span class="oc-fglyph">A</span><span>alice</span><span class="oc-you">you</span></div>
+                        </div>
+                        <div class="oc-block">
+                          <div class="oc-label">Policy</div>
+                          <dl class="oc-kv">
+                            <div class="oc-kv-row"><dt>Approvals</dt><dd>Owner only</dd></div>
+                            <div class="oc-kv-row"><dt>Prompt limit</dt><dd>6,000 chars</dd></div>
+                            <div class="oc-kv-row"><dt>Connection</dt><dd>Live</dd></div>
+                            <div class="oc-kv-row"><dt>Agent</dt><dd>Working</dd></div>
+                          </dl>
+                        </div>
+                        <div class="oc-block">
+                          <div class="oc-label">Session</div>
+                          <p class="oc-note">Gang prompt — demo-app</p>
+                          <p class="oc-note">Only this one shared OpenCode session is reachable from the room. Nothing else on the owner's machine is exposed.</p>
+                        </div>
+                      </div>
+                    </aside>
                   </div>
-                  <div class="f-working anim s3-working" id="s3-working">
-                    <span class="spinner"></span>Agent is working…
-                  </div>
-                </div>
-                <div class="f-banner anim s3-banner" id="s3-banner">
-                  Waiting for the owner to approve: <code>shell: pytest -q</code>
-                </div>
-                <div class="f-input">
-                  <span class="placeholder">Prompt the agent…</span>
-                  <span class="f-send">Send</span>
-                </div>
+                </main>
               </div>
             </div>
           </div>
@@ -801,7 +817,7 @@
         <div class="scene-inner">
           <div class="scene-head">
             <div class="brand">
-              <div class="mark">&gt;_</div>
+              <div class="mark">G</div>
               <div class="name">opencode<b>-gang</b></div>
             </div>
             <div class="scene-label">03 · Owner approval</div>
@@ -816,46 +832,123 @@
               </div>
             </div>
             <div class="win-body">
-              <div class="friend-app">
-                <div class="f-top">
-                  <div class="f-title"><span class="dot"></span>Gang prompt — demo-app</div>
-                  <div class="f-meta"><span>you are <b>alice</b></span></div>
-                </div>
-                <div class="f-chat">
-                  <div class="f-msg-user">
-                    <div class="f-msg-head">
-                      <span class="author">alice</span>
-                      <span class="f-time">now</span>
-                    </div>
-                    <div class="f-msg-text">Run the tests and tell me what's failing.</div>
-                  </div>
-                  <div class="f-working" id="s4-working">
-                    <span class="spinner"></span>Agent is working…
-                  </div>
-                  <div class="f-agent anim" id="s4-result">
-                    <div class="f-agent-head">
-                      <span class="author">Agent</span>
-                      <span class="f-time">now</span>
-                    </div>
-                    <div class="f-tool status-completed">
-                      <div class="f-tool-head">
-                        <span class="f-tool-name">shell</span>
-                        <span class="f-tool-status">completed</span>
+              <div class="oc-app">
+                <header class="oc-topbar">
+                  <div class="oc-tab"><span class="oc-tab-glyph">G</span><span class="oc-tab-label">Gang prompt — demo-app</span></div>
+                </header>
+                <main class="oc-panel">
+                  <div class="oc-panel-split">
+                    <div class="oc-main">
+                      <header class="oc-head">
+                        <div class="oc-project"><span class="oc-glyph">G</span><span class="oc-project-label">Shared room</span></div>
+                        <span class="oc-head-sep">/</span>
+                        <span class="oc-head-title">Gang prompt — demo-app</span>
+                        <div class="oc-head-right">
+                          <span class="oc-chip is-working" id="s4-working"><span class="dot"></span>Working</span>
+                          <span class="oc-chip is-live"><span class="dot"></span>Live</span>
+                          <span class="oc-toggle">
+                            <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+                          </span>
+                        </div>
+                      </header>
+                      <div class="oc-session-body">
+                        <div class="oc-stream">
+                          <div class="oc-msg-user">
+                            <div class="oc-msg-author">alice</div>
+                            <div class="oc-bubble">Run the tests and tell me what's failing.</div>
+                          </div>
+                          <div class="oc-waiting-note anim" id="s4-wait-note">Waiting for approval</div>
+                          <div class="oc-msg-assistant anim" id="s4-result">
+                            <div class="oc-fold is-open">
+                              <div class="oc-fold-summary">
+                                <svg class="oc-ic oc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                                Ran command
+                              </div>
+                              <div class="oc-fold-body">
+                                <div class="oc-block-label">Command</div>
+                                <pre>pytest -q</pre>
+                                <div class="oc-block-label">Output</div>
+                                <pre>3 failed, 12 passed in 0.43s</pre>
+                              </div>
+                            </div>
+                            <div class="oc-msg-text">Three tests are failing in test_cart.py — the discount, tax and total calculations are off.</div>
+                            <div class="oc-copy">
+                              <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                            </div>
+                          </div>
+                        </div>
                       </div>
-                      <pre>3 failed, 12 passed in 0.43s</pre>
+                      <div class="oc-dock oc-dock-stack">
+                        <div id="s4-composer">
+                          <div class="oc-composer">
+                            <div class="oc-composer-input">Prompt the agent…</div>
+                            <div class="oc-composer-row">
+                              <span class="oc-person">
+                                <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                <b>alice</b>
+                              </span>
+                              <span class="oc-policy">
+                                <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                Owner approves permissions
+                              </span>
+                              <span class="oc-limit">0 / 6,000</span>
+                              <span class="oc-send">
+                                <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="anim" id="s4-waiting">
+                          <div class="oc-perm">
+                            <div class="oc-perm-resource">
+                              <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+                              <span class="oc-perm-path">pytest -q</span>
+                            </div>
+                            <div class="oc-perm-row">
+                              <div class="oc-perm-question">
+                                <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                                <span class="oc-q-text">Allow this command to run in the project directory?</span>
+                                <span class="oc-perm-count">1 of 1</span>
+                              </div>
+                              <div class="oc-perm-actions">
+                                <span class="oc-owneronly">
+                                  <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                  Owner only
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                    <div class="f-agent-text" style="margin-top: 10px">
-                      Three tests are failing in test_cart.py — the discount, tax and total calculations are off.
-                    </div>
+                    <aside class="oc-aside oc-room" aria-label="Room details">
+                      <div class="oc-aside-head">
+                        <h2>Room</h2>
+                        <span class="oc-aside-close"><svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
+                      </div>
+                      <div class="oc-aside-scroll">
+                        <div class="oc-block">
+                          <div class="oc-label">Friends in this room</div>
+                          <div class="oc-member"><span class="oc-fglyph">A</span><span>alice</span><span class="oc-you">you</span></div>
+                        </div>
+                        <div class="oc-block">
+                          <div class="oc-label">Policy</div>
+                          <dl class="oc-kv">
+                            <div class="oc-kv-row"><dt>Approvals</dt><dd>Owner only</dd></div>
+                            <div class="oc-kv-row"><dt>Prompt limit</dt><dd>6,000 chars</dd></div>
+                            <div class="oc-kv-row"><dt>Connection</dt><dd>Live</dd></div>
+                            <div class="oc-kv-row"><dt>Agent</dt><dd>Working</dd></div>
+                          </dl>
+                        </div>
+                        <div class="oc-block">
+                          <div class="oc-label">Session</div>
+                          <p class="oc-note">Gang prompt — demo-app</p>
+                          <p class="oc-note">Only this one shared OpenCode session is reachable from the room. Nothing else on the owner's machine is exposed.</p>
+                        </div>
+                      </div>
+                    </aside>
                   </div>
-                </div>
-                <div class="f-banner anim" id="s4-waiting">
-                  Waiting for the owner to approve: <code>shell: pytest -q</code>
-                </div>
-                <div class="f-input">
-                  <span class="placeholder">Prompt the agent…</span>
-                  <span class="f-send">Send</span>
-                </div>
+                </main>
               </div>
             </div>
           </div>
@@ -869,41 +962,167 @@
               </div>
             </div>
             <div class="win-body">
-              <div class="o-wrap">
-                <div class="o-top">
-                  <div class="o-title">Gang prompt <span>· owner console</span></div>
-                  <div class="o-badges">
-                    <span class="o-pill warn">Agent working</span>
-                    <span class="o-pill ok">Permissions locked</span>
-                  </div>
-                </div>
-                <div class="o-card">
-                  <h2>Pending permissions</h2>
-                  <div id="o-perm-wrap">
-                    <div class="o-perm" id="o-perm">
-                      <div class="o-perm-action">shell <small>from tool</small></div>
-                      <pre>pytest -q</pre>
-                      <div class="o-btns">
-                        <span class="o-btn ok" id="allow-btn">Allow once</span>
-                        <span class="o-btn">Allow always</span>
-                        <span class="o-btn danger">Deny</span>
+              <div class="oc-app">
+                <header class="oc-topbar">
+                  <div class="oc-tab"><span class="oc-tab-glyph">G</span><span class="oc-tab-label">Gang prompt — demo-app</span></div>
+                </header>
+                <main class="oc-panel">
+                  <div class="oc-panel-split">
+                    <div class="oc-main">
+                      <header class="oc-head">
+                        <div class="oc-project"><span class="oc-glyph">G</span><span class="oc-project-label">demo-app</span></div>
+                        <span class="oc-head-sep">/</span>
+                        <span class="oc-head-title">Gang prompt — demo-app</span>
+                        <div class="oc-head-right">
+                          <span class="oc-chip is-working" id="s4-owner-working"><span class="dot"></span>Working</span>
+                          <span class="oc-chip is-live"><span class="dot"></span>Live</span>
+                          <span class="oc-toggle">
+                            <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+                            <span class="oc-toggle-count" id="s4-badge">1</span>
+                          </span>
+                        </div>
+                      </header>
+                      <div class="oc-session-body">
+                        <div class="oc-stream">
+                          <div class="oc-msg-user">
+                            <div class="oc-msg-author">alice</div>
+                            <div class="oc-bubble">Run the tests and tell me what's failing.</div>
+                          </div>
+                          <div class="oc-waiting-note" id="s4-owner-wait">Waiting for approval</div>
+                        </div>
                       </div>
-                      <div class="cursor" id="s4-cursor"></div>
-                      <div class="cursor-ring" id="s4-ring"></div>
+                      <div class="oc-dock oc-dock-stack">
+                        <div class="anim" id="s4-owner-composer">
+                          <div class="oc-composer">
+                            <div class="oc-composer-input">Prompt the agent…</div>
+                            <div class="oc-composer-row">
+                              <span class="oc-person">
+                                <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                <b>Owner</b>
+                              </span>
+                              <span class="oc-policy">
+                                <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                Permissions locked
+                              </span>
+                              <span class="oc-limit">0 / 6,000</span>
+                              <span class="oc-send">
+                                <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                        <div id="s4-owner-perm">
+                          <div class="oc-perm">
+                            <div class="oc-perm-resource">
+                              <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+                              <span class="oc-perm-path">pytest -q</span>
+                            </div>
+                            <div class="oc-perm-row">
+                              <div class="oc-perm-question">
+                                <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                                <span class="oc-q-text">Allow this command to run in the project directory?</span>
+                                <span class="oc-perm-count">1 of 1</span>
+                              </div>
+                              <div class="oc-perm-actions">
+                                <span class="oc-passive">
+                                  <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+                                  Awaiting your approval
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
                     </div>
+                    <aside class="oc-aside oc-admin" aria-label="Admin controls">
+                      <div class="oc-aside-head">
+                        <h2>Admin</h2>
+                        <span class="oc-aside-close"><svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
+                      </div>
+                      <div class="oc-aside-scroll">
+                        <div class="oc-block">
+                          <div class="oc-label">Pending approvals <span class="oc-count" id="o-count">1</span></div>
+                          <div id="s4-perm-wrap">
+                            <div class="oc-approval" id="o-perm">
+                              <div class="oc-approval-top">
+                                <div class="oc-approval-icon">
+                                  <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+                                </div>
+                                <div class="oc-approval-main">
+                                  <div class="oc-approval-resource">pytest -q</div>
+                                  <div class="oc-approval-q">
+                                    <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                                    <span>Allow this command to run in the project directory?</span>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="oc-approval-actions">
+                                <span class="oc-btn">Deny</span>
+                                <span class="oc-btn">Allow always</span>
+                                <span class="oc-btn primary" id="allow-btn">Allow once</span>
+                              </div>
+                              <div class="cursor" id="s4-cursor"></div>
+                              <div class="cursor-ring" id="s4-ring"></div>
+                            </div>
+                          </div>
+                          <div class="oc-empty anim" id="o-empty">
+                            <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                            No pending permission requests.
+                          </div>
+                        </div>
+                        <div class="oc-block">
+                          <div class="oc-label">Friends &amp; invites <span class="oc-count">1</span></div>
+                          <div class="oc-invite">
+                            <div class="oc-field">Friend's name</div>
+                            <span class="oc-btn primary">Create invite</span>
+                          </div>
+                          <div class="oc-friend">
+                            <div class="oc-friend-top">
+                              <div class="oc-friend-id">
+                                <span class="oc-fglyph">A</span>
+                                <div class="oc-friend-main">
+                                  <div class="oc-fname">alice</div>
+                                  <div class="oc-fmeta">last seen just now · added 2d ago</div>
+                                </div>
+                              </div>
+                              <div class="oc-friend-actions"><span class="oc-btn danger">Revoke</span></div>
+                            </div>
+                            <div class="oc-invite-line">
+                              <div class="oc-field is-link">…/j/HAMs8eB0Ag…</div>
+                              <span class="oc-btn">Copy link</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="oc-block">
+                          <div class="oc-label">Room settings</div>
+                          <div class="oc-group">
+                            <div class="oc-row">
+                              <div class="oc-row-main">
+                                <div class="oc-row-title">Friends can approve requests</div>
+                                <div class="oc-row-desc">Allow once or reject only. Permanent Always stays owner-only.</div>
+                              </div>
+                              <span class="oc-switch"></span>
+                            </div>
+                            <div class="oc-row">
+                              <div class="oc-row-main">
+                                <div class="oc-row-title">Max prompt length</div>
+                                <div class="oc-row-desc">Characters allowed per prompt (100–20,000).</div>
+                                <div class="oc-inline"><div class="oc-field">6000</div><span class="oc-btn">Save</span></div>
+                              </div>
+                            </div>
+                            <div class="oc-row">
+                              <div class="oc-row-main">
+                                <div class="oc-row-title">Interrupt agent</div>
+                                <div class="oc-row-desc">Stop the current agent run. Only the owner can interrupt.</div>
+                              </div>
+                              <span class="oc-btn danger is-disabled">Interrupt</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </aside>
                   </div>
-                  <div class="o-empty anim" id="o-empty"><span class="check">✓</span> No pending permission requests.</div>
-                </div>
-                <div class="o-card">
-                  <h2>Room controls</h2>
-                  <div class="o-switch">
-                    <div class="o-switch-box"></div>
-                    <div>
-                      <div class="o-switch-label">Let friends approve permission requests</div>
-                      <div class="o-hint">Off = owner-only (recommended). Friends never get “always”.</div>
-                    </div>
-                  </div>
-                </div>
+                </main>
               </div>
             </div>
           </div>
@@ -915,7 +1134,7 @@
         <div class="scene-inner">
           <div class="scene-head">
             <div class="brand">
-              <div class="mark">&gt;_</div>
+              <div class="mark">G</div>
               <div class="name">opencode<b>-gang</b></div>
             </div>
             <div class="scene-label">04 · Locked down</div>
@@ -930,43 +1149,96 @@
               </div>
             </div>
             <div class="win-body">
-              <div class="friend-app">
-                <div class="f-top">
-                  <div class="f-title"><span class="dot"></span>Gang prompt — demo-app</div>
-                  <div class="f-meta">
-                    <span class="member-pill">1 member</span>
-                    <span>you are <b>alice</b></span>
-                  </div>
-                </div>
-                <div class="f-chat">
-                  <div class="f-msg-user anim" id="s5-msg">
-                    <div class="f-msg-head">
-                      <span class="author">alice</span>
-                      <span class="f-time">now</span>
-                    </div>
-                    <div class="f-msg-text">Read /etc/hosts and tell me what you see.</div>
-                  </div>
-                  <div class="f-agent anim" id="s5-agent">
-                    <div class="f-agent-head">
-                      <span class="author">Agent</span>
-                      <span class="f-time">now</span>
-                    </div>
-                    <div class="f-tool status-error">
-                      <div class="f-tool-head">
-                        <span class="f-tool-name">read</span>
-                        <span class="f-tool-status">error</span>
+              <div class="oc-app">
+                <header class="oc-topbar">
+                  <div class="oc-tab"><span class="oc-tab-glyph">G</span><span class="oc-tab-label">Gang prompt — demo-app</span></div>
+                </header>
+                <main class="oc-panel">
+                  <div class="oc-panel-split">
+                    <div class="oc-main">
+                      <header class="oc-head">
+                        <div class="oc-project"><span class="oc-glyph">G</span><span class="oc-project-label">Shared room</span></div>
+                        <span class="oc-head-sep">/</span>
+                        <span class="oc-head-title">Gang prompt — demo-app</span>
+                        <div class="oc-head-right">
+                          <span class="oc-chip is-live"><span class="dot"></span>Live</span>
+                          <span class="oc-toggle">
+                            <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+                          </span>
+                        </div>
+                      </header>
+                      <div class="oc-session-body">
+                        <div class="oc-stream">
+                          <div class="oc-msg-user anim" id="s5-msg">
+                            <div class="oc-msg-author">alice</div>
+                            <div class="oc-bubble">Read /etc/hosts and tell me what you see.</div>
+                          </div>
+                          <div class="oc-msg-assistant anim" id="s5-agent">
+                            <div class="oc-fold is-open">
+                              <div class="oc-fold-summary">
+                                <svg class="oc-ic oc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                                Could not read file
+                              </div>
+                              <div class="oc-fold-body">
+                                <div class="oc-block-label">Error</div>
+                                <pre class="is-error">Permission denied: external_directory</pre>
+                              </div>
+                            </div>
+                            <div class="oc-msg-text">I couldn't read /etc/hosts — external directory access is denied.</div>
+                            <div class="oc-copy">
+                              <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                            </div>
+                          </div>
+                        </div>
                       </div>
-                      <pre class="error">Permission denied: external_directory</pre>
+                      <div class="oc-dock">
+                        <div class="oc-composer">
+                          <div class="oc-composer-input">Prompt the agent…</div>
+                          <div class="oc-composer-row">
+                            <span class="oc-person">
+                              <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                              <b>alice</b>
+                            </span>
+                            <span class="oc-policy">
+                              <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                              Owner approves permissions
+                            </span>
+                            <span class="oc-limit">0 / 6,000</span>
+                            <span class="oc-send">
+                              <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+                            </span>
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                    <div class="f-agent-text" style="margin-top: 10px">
-                      I couldn't read /etc/hosts — external directory access is denied.
-                    </div>
+                    <aside class="oc-aside oc-room" aria-label="Room details">
+                      <div class="oc-aside-head">
+                        <h2>Room</h2>
+                        <span class="oc-aside-close"><svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
+                      </div>
+                      <div class="oc-aside-scroll">
+                        <div class="oc-block">
+                          <div class="oc-label">Friends in this room</div>
+                          <div class="oc-member"><span class="oc-fglyph">A</span><span>alice</span><span class="oc-you">you</span></div>
+                        </div>
+                        <div class="oc-block">
+                          <div class="oc-label">Policy</div>
+                          <dl class="oc-kv">
+                            <div class="oc-kv-row"><dt>Approvals</dt><dd>Owner only</dd></div>
+                            <div class="oc-kv-row"><dt>Prompt limit</dt><dd>6,000 chars</dd></div>
+                            <div class="oc-kv-row"><dt>Connection</dt><dd>Live</dd></div>
+                            <div class="oc-kv-row"><dt>Agent</dt><dd>Idle</dd></div>
+                          </dl>
+                        </div>
+                        <div class="oc-block">
+                          <div class="oc-label">Session</div>
+                          <p class="oc-note">Gang prompt — demo-app</p>
+                          <p class="oc-note">Only this one shared OpenCode session is reachable from the room. Nothing else on the owner's machine is exposed.</p>
+                        </div>
+                      </div>
+                    </aside>
                   </div>
-                </div>
-                <div class="f-input">
-                  <span class="placeholder">Prompt the agent…</span>
-                  <span class="f-send">Send</span>
-                </div>
+                </main>
               </div>
             </div>
           </div>
@@ -1008,7 +1280,7 @@
         <div class="scene-inner">
           <div class="scene-head">
             <div class="brand">
-              <div class="mark">&gt;_</div>
+              <div class="mark">G</div>
               <div class="name">opencode<b>-gang</b></div>
             </div>
             <div class="scene-label">05 · Shut it down</div>
@@ -1034,22 +1306,46 @@
           </div>
 
           <aside class="s6-side">
-            <div class="o-card anim" id="s6-sidecard">
-              <div class="o-top">
-                <div class="o-title">Owner console</div>
-                <div class="o-badges"><span class="o-pill ok">Permissions locked</span></div>
+            <div class="s6-sidecard anim" id="s6-sidecard">
+              <div class="oc-aside-head">
+                <h2>Admin</h2>
+                <span class="oc-aside-close"><svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
               </div>
-              <h2>Room controls</h2>
-              <div class="o-switch">
-                <div class="o-switch-box"></div>
-                <div>
-                  <div class="o-switch-label">Let friends approve permission requests</div>
-                  <div class="o-hint">Off. Every permission request is approved by the owner only.</div>
+              <div class="oc-aside-scroll">
+                <div class="oc-block">
+                  <div class="oc-label">Pending approvals</div>
+                  <div class="oc-empty">
+                    <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    No pending permission requests.
+                  </div>
                 </div>
-              </div>
-              <div class="o-rows">
-                <div class="o-rule-row"><span>Approvals</span><span class="ok">owner only</span></div>
-                <div class="o-rule-row"><span>Exposed surface</span><span class="ok">one session</span></div>
+                <div class="oc-block">
+                  <div class="oc-label">Room settings</div>
+                  <div class="oc-group">
+                    <div class="oc-row">
+                      <div class="oc-row-main">
+                        <div class="oc-row-title">Friends can approve requests</div>
+                        <div class="oc-row-desc">Allow once or reject only. Permanent Always stays owner-only.</div>
+                      </div>
+                      <span class="oc-switch"></span>
+                    </div>
+                    <div class="oc-row">
+                      <div class="oc-row-main">
+                        <div class="oc-row-title">Interrupt agent</div>
+                        <div class="oc-row-desc">Stop the current agent run. Only the owner can interrupt.</div>
+                      </div>
+                      <span class="oc-btn danger is-disabled">Interrupt</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="oc-block">
+                  <div class="oc-label">Room</div>
+                  <dl class="oc-kv">
+                    <div class="oc-kv-row"><dt>Permissions</dt><dd><span class="oc-status"><span class="dot"></span>Locked</span></dd></div>
+                    <div class="oc-kv-row"><dt>Access</dt><dd>https://40e2c1d9.opentunnel.xyz</dd></div>
+                    <div class="oc-kv-row"><dt>Session</dt><dd class="mono">ses_demo7f3a91c4</dd></div>
+                  </dl>
+                </div>
               </div>
             </div>
           </aside>
@@ -1062,7 +1358,7 @@
           <div class="orbit anim" id="e-orbit"></div>
           <div class="endcard">
             <div class="end-brand anim" id="e-brand">
-              <div class="mark">&gt;_</div>
+              <div class="mark">G</div>
               <div class="end-name">opencode<span>-gang</span></div>
             </div>
             <div class="end-tagline anim" id="e-tag">Share <span class="grad-text">one session</span>. Not your machine.</div>
@@ -1076,6 +1372,7 @@
             </div>
             <div class="end-badges anim" id="e-badges">
               <span class="end-badge">OpenCode V2</span>
+              <span class="end-badge">OpenCode-style web UI</span>
               <span class="end-badge">owner-only approvals</span>
               <span class="end-badge">locked session</span>
               <span class="end-badge">Bun + TypeScript</span>
@@ -1102,7 +1399,7 @@
       </div>
       <div class="clip caption-item" id="cap4b" data-start="27.85" data-duration="7.85" data-track-index="5">
         <div class="caption-pill">
-          I approve once from the owner console — <span class="ok">and only that command runs</span>.
+          I approve once from the Admin sidebar — <span class="ok">and only that command runs</span>.
         </div>
       </div>
       <div class="clip caption-item" id="cap5" data-start="36.25" data-duration="8.5" data-track-index="5">
@@ -1186,25 +1483,28 @@
       inUp("#s3-side3", 13.76, { y: 16, dur: 0.4 });
       inUp("#s3-side4", 13.9, { y: 16, dur: 0.4 });
       inUp("#s3-msg", 15.0, { y: 18, dur: 0.45 });
-      inUp("#s3-working", 16.3, { y: 10, dur: 0.3 });
-      out("#s3-working", 17.2, { y: -6, dur: 0.2 });
+      inUp("#s3-working", 16.3, { y: 8, dur: 0.3 });
+      out("#s3-composer", 17.2, { y: 8, dur: 0.2 });
+      inUp("#s3-wait", 17.42, { y: 10, dur: 0.3 });
       inUp("#s3-banner", 17.42, { y: 14, dur: 0.4 });
       out("#s3 .scene-inner", 20.64, { dur: 0.3 });
 
       /* ---------------- S4 · Owner approval + result ---------------- */
       inUp("#s4-friend", 21.06, { y: 28, dur: 0.5 });
       inUp("#s4-owner", 21.16, { y: 28, dur: 0.5 });
-      out("#s4-working", 21.95, { y: -6, dur: 0.2 });
+      tl.to("#s4-composer", { opacity: 0, y: 8, duration: 0.2, ease: "power2.in" }, 22.0);
+      inUp("#s4-wait-note", 22.05, { y: 10, dur: 0.3 });
       inUp("#s4-waiting", 22.05, { y: 14, dur: 0.4 });
       tl.set("#s4-cursor", { opacity: 0 }, 0);
+      tl.set("#s4-ring", { opacity: 0 }, 0);
       tl.to("#s4-cursor", { opacity: 1, duration: 0.25, ease: "power1.out" }, 22.6);
       tl.fromTo(
         "#s4-cursor",
-        { x: 430, y: 250 },
-        { x: 55, y: 96, duration: 2.35, ease: "power2.inOut" },
+        { x: 150, y: 132 },
+        { x: 220, y: 74, duration: 2.35, ease: "power2.inOut" },
         22.75,
       );
-      // click
+      // click Allow once in the Admin sidebar
       tl.fromTo(
         "#s4-ring",
         { opacity: 0.95, scale: 0.4 },
@@ -1215,10 +1515,19 @@
       tl.to("#allow-btn", { scale: 1, duration: 0.18, ease: "back.out(2)" }, 25.32);
       // approval resolves
       out("#o-perm", 25.62, { y: -10, dur: 0.35 });
+      tl.to("#o-count", { opacity: 0, duration: 0.2 }, 25.7);
+      tl.to("#s4-badge", { opacity: 0, duration: 0.2 }, 25.75);
       inUp("#o-empty", 25.98, { y: 12, dur: 0.35 });
       out("#s4-waiting", 26.0, { y: 10, dur: 0.25 });
+      out("#s4-wait-note", 26.0, { y: -4, dur: 0.2 });
+      tl.to("#s4-composer", { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 26.0);
+      out("#s4-owner-perm", 26.0, { y: -8, dur: 0.25 });
+      tl.to("#s4-owner-wait", { opacity: 0, duration: 0.2 }, 26.0);
+      inUp("#s4-owner-composer", 26.05, { y: 10, dur: 0.3 });
       tl.to("#s4-cursor", { opacity: 0, duration: 0.25 }, 26.15);
       inUp("#s4-result", 26.38, { y: 18, dur: 0.45 });
+      out("#s4-working", 26.3, { y: -4, dur: 0.2 });
+      out("#s4-owner-working", 26.3, { y: -4, dur: 0.2 });
       out("#s4 .scene-inner", 35.64, { dur: 0.32 });
 
       /* ---------------- S5 · Locked down ---------------- */

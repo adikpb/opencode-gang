@@ -20,7 +20,7 @@
       #root .brand .mark {
         width: 30px;
         height: 30px;
-        border-radius: 9px;
+        border-radius: 7px;
         font-size: 14px;
       }
       #root .brand .name {
@@ -28,7 +28,7 @@
       }
       #root .scene-label {
         font-size: 11px;
-        letter-spacing: 0.16em;
+        letter-spacing: 0.14em;
       }
 
       .l-progress {
@@ -37,7 +37,7 @@
         top: 0;
         height: 3px;
         width: 0;
-        background: linear-gradient(90deg, #5aa7ff, #7ee787);
+        background: linear-gradient(90deg, #4665f6, #8fa2ff);
         z-index: 90;
       }
       .l-caption {
@@ -50,23 +50,23 @@
         z-index: 40;
       }
       .l-caption .inner {
-        background: rgba(7, 12, 19, 0.9);
-        border: 1px solid rgba(84, 114, 156, 0.4);
+        background: rgba(22, 22, 22, 0.96);
+        border: 1px solid #343434;
         border-radius: 11px;
         padding: 9px 18px;
         font: 500 19px/1.35 var(--sans);
         letter-spacing: -0.01em;
-        color: #f1f5fb;
+        color: var(--text);
         max-width: 1120px;
         text-align: center;
-        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
       }
       .l-caption .inner b {
-        color: var(--accent);
-        font-weight: 650;
+        color: var(--accent-text);
+        font-weight: 600;
       }
       .l-caption .inner .ok {
-        color: var(--accent-2);
+        color: var(--ok);
       }
       .l-caption .inner .bad {
         color: var(--bad);
@@ -79,10 +79,10 @@
         top: 92px;
         font: 800 58px/1.02 var(--sans);
         letter-spacing: -0.045em;
-        color: #f4f8fd;
+        color: var(--text);
       }
       #l1 .l1-title span {
-        color: var(--accent-2);
+        color: var(--accent-text);
       }
       #l1 .l1-sub {
         position: absolute;
@@ -90,7 +90,7 @@
         top: 164px;
         font: 500 28px/1.2 var(--sans);
         letter-spacing: -0.02em;
-        color: #c8d4e3;
+        color: #c4c4c4;
       }
       #l1 .l1-term {
         position: absolute;
@@ -135,23 +135,22 @@
         padding: 7px 13px;
         border-radius: 999px;
         border: 1px solid var(--border);
-        background: rgba(13, 20, 29, 0.86);
-        color: #c3cfdd;
+        background: var(--panel);
+        color: var(--muted);
         font: 500 15px var(--sans);
         white-space: nowrap;
       }
       .l-chip .dot {
         width: 7px;
         height: 7px;
-        background: var(--accent-2);
+        background: var(--accent-text);
       }
 
       /* ---------- l2 approval split ---------- */
       #l2 .l2-win {
         position: absolute;
-        top: 112px;
-        width: 592px;
-        height: 500px;
+        top: 94px;
+        height: 538px;
       }
       #l2 .l2-win .win-bar {
         height: 34px;
@@ -170,163 +169,32 @@
         border-radius: 6px;
       }
       #l2 .l2-win .win-body {
-        height: 466px;
+        height: 504px;
       }
       #l2 .l2-friend {
-        left: 36px;
+        left: 18px;
+        width: 520px;
       }
       #l2 .l2-owner {
-        left: 652px;
+        left: 552px;
+        width: 710px;
       }
-      #l2 .l2-friend .f-top {
-        padding: 8px 13px;
-      }
-      #l2 .l2-friend .f-title {
+      #l2 .l2-friend .oc-app {
         font-size: 15px;
-        gap: 7px;
       }
-      #l2 .l2-friend .f-title .dot {
-        width: 7px;
-        height: 7px;
+      #l2 .l2-owner .oc-app {
+        font-size: 14px;
       }
-      #l2 .l2-friend .f-meta {
-        font-size: 11.5px;
+      #l2 .l2-owner .oc-aside.oc-admin {
+        flex-basis: 18em;
+        width: 18em;
       }
-      #l2 .l2-friend .f-meta .member-pill {
-        display: none;
+      #l2 .l2-owner .oc-approval-actions .oc-btn {
+        font-size: 0.72em;
+        padding: 0 0.52em;
       }
-      #l2 .l2-friend .f-chat {
-        padding: 12px 14px 8px;
-        gap: 8px;
-      }
-      #l2 .l2-friend .f-msg-user {
-        padding: 8px 11px 9px;
-        max-width: 92%;
-      }
-      #l2 .l2-friend .f-msg-head {
-        font-size: 11.5px;
-        margin-bottom: 1px;
-      }
-      #l2 .l2-friend .f-time {
-        font-size: 10px;
-      }
-      #l2 .l2-friend .f-msg-text {
-        font-size: 16.5px;
-        line-height: 1.4;
-      }
-      #l2 .l2-friend .f-working {
-        font-size: 12px;
-      }
-      #l2 .l2-friend .f-agent-head {
-        font-size: 11.5px;
-      }
-      #l2 .l2-friend .f-tool-head {
-        padding: 5px 9px;
-        font-size: 10.5px;
-      }
-      #l2 .l2-friend .f-tool-name {
-        font-size: 11.5px;
-      }
-      #l2 .l2-friend .f-tool-status {
-        font-size: 10px;
-      }
-      #l2 .l2-friend .f-tool pre {
-        padding: 6px 9px;
-        font-size: 11.5px;
-      }
-      #l2 .l2-friend .f-agent-text {
-        font-size: 13px;
-        line-height: 1.4;
-      }
-      #l2 .l2-friend .f-banner {
-        margin: 0 12px 8px;
-        padding: 7px 10px;
-        font-size: 12px;
-        border-radius: 9px;
-      }
-      #l2 .l2-friend .f-banner code {
-        font-size: 11.5px;
-      }
-      #l2 .l2-friend .f-input {
-        margin: 0 12px 10px;
-        padding: 7px 9px;
-        font-size: 11.5px;
-        border-radius: 9px;
-      }
-      #l2 .l2-friend .f-send {
-        font-size: 10.5px;
-        padding: 4px 9px;
-      }
-      #l2 .l2-owner .o-wrap {
-        padding: 9px 12px 11px;
-      }
-      #l2 .l2-owner .o-top {
-        padding-bottom: 7px;
-        margin-bottom: 8px;
-      }
-      #l2 .l2-owner .o-title {
-        font-size: 13.5px;
-      }
-      #l2 .l2-owner .o-pill {
-        font-size: 9.5px;
-        padding: 2px 7px;
-      }
-      #l2 .l2-owner .o-card {
-        padding: 9px 10px 10px;
-        border-radius: 11px;
-      }
-      #l2 .l2-owner .o-card + .o-card {
-        margin-top: 8px;
-      }
-      #l2 .l2-owner .o-card h2 {
-        font-size: 10px;
-        margin-bottom: 7px;
-        letter-spacing: 0.09em;
-      }
-      #l2 .l2-owner .o-perm {
-        padding: 8px 10px 10px;
-        border-radius: 9px;
-      }
-      #l2 .l2-owner .o-perm-action {
-        font-size: 13.5px;
-        margin-bottom: 5px;
-      }
-      #l2 .l2-owner .o-perm-action small {
-        font-size: 10px;
-      }
-      #l2 .l2-owner .o-perm pre {
-        font-size: 12.5px;
-        padding: 6px 8px;
-        margin-bottom: 8px;
-      }
-      #l2 .l2-owner .o-btns {
-        gap: 6px;
-      }
-      #l2 .l2-owner .o-btn {
-        font-size: 11.5px;
-        padding: 5px 9px;
-        border-radius: 7px;
-      }
-      #l2 .l2-owner .o-empty {
-        font-size: 11.5px;
-        padding: 13px 6px 11px;
-      }
-      #l2 .l2-owner .o-switch {
-        gap: 8px;
-      }
-      #l2 .l2-owner .o-switch-box {
-        width: 26px;
-        height: 15px;
-      }
-      #l2 .l2-owner .o-switch-box::after {
-        width: 11px;
-        height: 11px;
-      }
-      #l2 .l2-owner .o-switch-label {
-        font-size: 11.5px;
-      }
-      #l2 .l2-owner .o-hint {
-        font-size: 9.5px;
+      #l2 .l2-owner .oc-aside-scroll {
+        gap: 0.9em;
       }
 
       /* ---------- l3 denied & rules ---------- */
@@ -337,7 +205,7 @@
         top: 84px;
         font: 780 40px/1.1 var(--sans);
         letter-spacing: -0.035em;
-        color: #f4f8fd;
+        color: var(--text);
       }
       #l3 .l3-title span {
         color: var(--bad);
@@ -348,9 +216,9 @@
         top: 162px;
         width: 640px;
         padding: 16px 18px 15px;
-        border-radius: 14px;
-        border: 1px solid #5a2a26;
-        background: linear-gradient(160deg, #1b1214 0%, #120f12 100%);
+        border-radius: 12px;
+        border: 1px solid rgba(238, 122, 114, 0.38);
+        background: var(--panel);
       }
       #l3 .l3-denied-head {
         display: flex;
@@ -360,10 +228,10 @@
       }
       #l3 .l3-denied-head .name {
         font: 600 16px var(--mono);
-        color: #f4f8fd;
+        color: var(--text);
       }
       #l3 .l3-denied-head .status {
-        border: 1px solid #5a2a26;
+        border: 1px solid rgba(238, 122, 114, 0.4);
         color: var(--bad);
         border-radius: 999px;
         padding: 1px 8px;
@@ -378,9 +246,9 @@
         margin: 0 0 9px;
         padding: 9px 11px;
         border-radius: 8px;
-        background: rgba(0, 0, 0, 0.28);
-        font: 500 16px/1.4 var(--mono);
-        color: #ffb4ad;
+        background: var(--raised);
+        font: 400 16px/1.4 var(--mono);
+        color: var(--bad);
         white-space: pre-wrap;
       }
       #l3 .l3-denied .note {
@@ -393,13 +261,13 @@
         top: 162px;
         width: 488px;
         border: 1px solid var(--border);
-        background: rgba(15, 22, 31, 0.88);
-        border-radius: 14px;
+        background: var(--panel);
+        border-radius: 12px;
         padding: 13px 14px 11px;
       }
       #l3 .l3-rules-title {
-        font: 650 11px var(--mono);
-        letter-spacing: 0.15em;
+        font: 600 11px var(--mono);
+        letter-spacing: 0.14em;
         text-transform: uppercase;
         color: var(--bad);
         margin-bottom: 9px;
@@ -413,32 +281,32 @@
         margin-bottom: 6px;
         border: 1px solid var(--border-soft);
         border-radius: 8px;
-        background: var(--panel-2);
+        background: var(--raised);
       }
       #l3 .l3-rule:last-child {
         margin-bottom: 0;
       }
       #l3 .l3-rule code {
-        font: 500 14px var(--mono);
-        color: #dbe5f0;
+        font: 400 14px var(--mono);
+        color: var(--text);
       }
       #l3 .l3-rule .rule-tag {
         flex: none;
         border-radius: 999px;
         padding: 1px 8px;
-        font: 650 10px var(--mono);
+        font: 600 10px var(--mono);
         letter-spacing: 0.05em;
         text-transform: uppercase;
       }
       #l3 .rule-tag.deny {
         color: var(--bad);
-        border: 1px solid #5a2a26;
-        background: #1f1211;
+        border: 1px solid rgba(238, 122, 114, 0.4);
+        background: rgba(238, 122, 114, 0.1);
       }
       #l3 .rule-tag.ask {
         color: var(--warn);
-        border: 1px solid #5a4715;
-        background: #1c170c;
+        border: 1px solid rgba(227, 179, 65, 0.4);
+        background: rgba(227, 179, 65, 0.1);
       }
       #l3 .l3-foot {
         position: absolute;
@@ -462,8 +330,8 @@
         height: 980px;
         margin: -520px 0 0 -490px;
         border-radius: 50%;
-        border: 1px solid rgba(90, 167, 255, 0.12);
-        box-shadow: 0 0 0 90px rgba(90, 167, 255, 0.028), 0 0 0 190px rgba(126, 231, 135, 0.018);
+        border: 1px solid rgba(70, 101, 246, 0.2);
+        box-shadow: 0 0 0 90px rgba(70, 101, 246, 0.05), 0 0 0 190px rgba(70, 101, 246, 0.025);
       }
       #l4 .l4-end {
         position: absolute;
@@ -484,50 +352,42 @@
       #l4 .l4-brand .mark {
         width: 58px;
         height: 58px;
-        border-radius: 16px;
-        background: linear-gradient(140deg, #5aa7ff 0%, #7ee787 100%);
-        color: #06101a;
-        display: grid;
-        place-items: center;
-        font: 800 24px var(--mono);
-        letter-spacing: -0.08em;
-        box-shadow: 0 14px 36px rgba(90, 167, 255, 0.26);
+        border-radius: 14px;
+        font-size: 24px;
       }
       #l4 .l4-name {
-        font: 700 54px var(--mono);
-        letter-spacing: -0.06em;
+        font: 700 54px var(--sans);
+        letter-spacing: -0.04em;
         color: var(--text);
       }
       #l4 .l4-name span {
-        color: var(--accent-2);
+        color: var(--muted);
+        font-weight: 500;
       }
       #l4 .l4-tag {
         font: 780 36px/1.12 var(--sans);
         letter-spacing: -0.04em;
-        color: #f4f8fd;
+        color: var(--text);
         margin-bottom: 20px;
       }
       #l4 .l4-tag span {
-        background: linear-gradient(95deg, #9bd0ff 0%, #7ee787 58%, #f5d48a 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
+        color: var(--accent-text);
       }
       #l4 .l4-cmd {
         display: inline-flex;
         align-items: center;
         gap: 10px;
         padding: 13px 20px;
-        border-radius: 12px;
-        border: 1px solid #2f4259;
-        background: rgba(10, 16, 23, 0.94);
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--panel);
         font: 600 23px var(--mono);
-        letter-spacing: -0.03em;
-        color: #f1f6fc;
+        letter-spacing: -0.02em;
+        color: var(--text);
         box-shadow: 0 18px 50px rgba(0, 0, 0, 0.42);
       }
       #l4 .l4-cmd .dollar {
-        color: var(--accent-2);
+        color: var(--accent-text);
         font-weight: 700;
       }
       #l4 .l4-links {
@@ -536,7 +396,7 @@
         color: var(--muted);
       }
       #l4 .l4-links .link {
-        color: var(--accent);
+        color: var(--accent-text);
       }
     </style>
   </head>
@@ -556,7 +416,7 @@
         <div class="scene-inner" style="padding: 0">
           <div class="scene-head">
             <div class="brand">
-              <div class="mark">&gt;_</div>
+              <div class="mark">G</div>
               <div class="name">opencode<b>-gang</b></div>
             </div>
             <div class="scene-label">Share one session</div>
@@ -592,7 +452,7 @@
         <div class="scene-inner" style="padding: 0">
           <div class="scene-head">
             <div class="brand">
-              <div class="mark">&gt;_</div>
+              <div class="mark">G</div>
               <div class="name">opencode<b>-gang</b></div>
             </div>
             <div class="scene-label">Owner approval</div>
@@ -607,46 +467,97 @@
               </div>
             </div>
             <div class="win-body">
-              <div class="friend-app">
-                <div class="f-top">
-                  <div class="f-title"><span class="dot"></span>Gang prompt — demo-app</div>
-                  <div class="f-meta"><span>you are <b>alice</b></span></div>
-                </div>
-                <div class="f-chat">
-                  <div class="f-msg-user anim" id="l2-msg">
-                    <div class="f-msg-head">
-                      <span class="author">alice</span>
-                      <span class="f-time">now</span>
-                    </div>
-                    <div class="f-msg-text">Run the tests and tell me what's failing.</div>
-                  </div>
-                  <div class="f-working anim" id="l2-working">
-                    <span class="spinner"></span>Agent is working…
-                  </div>
-                  <div class="f-agent anim" id="l2-result">
-                    <div class="f-agent-head">
-                      <span class="author">Agent</span>
-                      <span class="f-time">now</span>
-                    </div>
-                    <div class="f-tool status-completed">
-                      <div class="f-tool-head">
-                        <span class="f-tool-name">shell</span>
-                        <span class="f-tool-status">completed</span>
+              <div class="oc-app">
+                <header class="oc-topbar">
+                  <div class="oc-tab"><span class="oc-tab-glyph">G</span><span class="oc-tab-label">Gang prompt — demo-app</span></div>
+                </header>
+                <main class="oc-panel">
+                  <div class="oc-panel-split">
+                    <div class="oc-main">
+                      <header class="oc-head">
+                        <div class="oc-project"><span class="oc-glyph">G</span><span class="oc-project-label">Shared room</span></div>
+                        <span class="oc-head-sep">/</span>
+                        <span class="oc-head-title">Gang prompt — demo-app</span>
+                        <div class="oc-head-right">
+                          <span class="oc-chip is-working anim" id="l2-working"><span class="dot"></span>Working</span>
+                          <span class="oc-chip is-live"><span class="dot"></span>Live</span>
+                          <span class="oc-toggle">
+                            <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+                          </span>
+                        </div>
+                      </header>
+                      <div class="oc-session-body">
+                        <div class="oc-stream">
+                          <div class="oc-msg-user anim" id="l2-msg">
+                            <div class="oc-msg-author">alice</div>
+                            <div class="oc-bubble">Run the tests and tell me what's failing.</div>
+                          </div>
+                          <div class="oc-waiting-note anim" id="l2-wait-note">Waiting for approval</div>
+                          <div class="oc-msg-assistant anim" id="l2-result">
+                            <div class="oc-fold is-open">
+                              <div class="oc-fold-summary">
+                                <svg class="oc-ic oc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                                Ran command
+                              </div>
+                              <div class="oc-fold-body">
+                                <div class="oc-block-label">Command</div>
+                                <pre>pytest -q</pre>
+                                <div class="oc-block-label">Output</div>
+                                <pre>3 failed, 12 passed in 0.43s</pre>
+                              </div>
+                            </div>
+                            <div class="oc-msg-text">Discount, tax and total are off in test_cart.py.</div>
+                            <div class="oc-copy">
+                              <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                            </div>
+                          </div>
+                        </div>
                       </div>
-                      <pre>3 failed, 12 passed in 0.43s</pre>
-                    </div>
-                    <div class="f-agent-text" style="margin-top: 6px">
-                      Discount, tax and total are off in test_cart.py.
+                      <div class="oc-dock oc-dock-stack">
+                        <div id="l2-composer">
+                          <div class="oc-composer">
+                            <div class="oc-composer-input">Prompt the agent…</div>
+                            <div class="oc-composer-row">
+                              <span class="oc-person">
+                                <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                <b>alice</b>
+                              </span>
+                              <span class="oc-policy">
+                                <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                Owner approves permissions
+                              </span>
+                              <span class="oc-limit">0 / 6,000</span>
+                              <span class="oc-send">
+                                <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="anim" id="l2-waiting">
+                          <div class="oc-perm">
+                            <div class="oc-perm-resource">
+                              <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+                              <span class="oc-perm-path">pytest -q</span>
+                            </div>
+                            <div class="oc-perm-row">
+                              <div class="oc-perm-question">
+                                <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                                <span class="oc-q-text">Allow this command to run in the project directory?</span>
+                                <span class="oc-perm-count">1 of 1</span>
+                              </div>
+                              <div class="oc-perm-actions">
+                                <span class="oc-owneronly">
+                                  <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                  Owner only
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                </div>
-                <div class="f-banner anim" id="l2-waiting">
-                  Waiting for the owner to approve: <code>shell: pytest -q</code>
-                </div>
-                <div class="f-input">
-                  <span class="placeholder">Prompt the agent…</span>
-                  <span class="f-send">Send</span>
-                </div>
+                </main>
               </div>
             </div>
           </div>
@@ -660,41 +571,141 @@
               </div>
             </div>
             <div class="win-body">
-              <div class="o-wrap">
-                <div class="o-top">
-                  <div class="o-title">Gang prompt <span>· owner console</span></div>
-                  <div class="o-badges">
-                    <span class="o-pill warn">Agent working</span>
-                    <span class="o-pill ok">Permissions locked</span>
-                  </div>
-                </div>
-                <div class="o-card">
-                  <h2>Pending permissions</h2>
-                  <div>
-                    <div class="o-perm" id="l2-perm">
-                      <div class="o-perm-action">shell <small>from tool</small></div>
-                      <pre>pytest -q</pre>
-                      <div class="o-btns">
-                        <span class="o-btn ok" id="l2-allow-btn">Allow once</span>
-                        <span class="o-btn">Allow always</span>
-                        <span class="o-btn danger">Deny</span>
+              <div class="oc-app">
+                <header class="oc-topbar">
+                  <div class="oc-tab"><span class="oc-tab-glyph">G</span><span class="oc-tab-label">Gang prompt — demo-app</span></div>
+                </header>
+                <main class="oc-panel">
+                  <div class="oc-panel-split">
+                    <div class="oc-main">
+                      <header class="oc-head">
+                        <div class="oc-project"><span class="oc-glyph">G</span><span class="oc-project-label">demo-app</span></div>
+                        <span class="oc-head-sep">/</span>
+                        <span class="oc-head-title">Gang prompt — demo-app</span>
+                        <div class="oc-head-right">
+                          <span class="oc-chip is-working" id="l2-owner-working"><span class="dot"></span>Working</span>
+                          <span class="oc-chip is-live"><span class="dot"></span>Live</span>
+                          <span class="oc-toggle">
+                            <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+                            <span class="oc-toggle-count" id="l2-badge">1</span>
+                          </span>
+                        </div>
+                      </header>
+                      <div class="oc-session-body">
+                        <div class="oc-stream">
+                          <div class="oc-msg-user">
+                            <div class="oc-msg-author">alice</div>
+                            <div class="oc-bubble">Run the tests and tell me what's failing.</div>
+                          </div>
+                          <div class="oc-waiting-note" id="l2-owner-wait">Waiting for approval</div>
+                        </div>
                       </div>
-                      <div class="cursor" id="l2-cursor"></div>
-                      <div class="cursor-ring" id="l2-ring"></div>
+                      <div class="oc-dock oc-dock-stack">
+                        <div class="anim" id="l2-owner-composer">
+                          <div class="oc-composer">
+                            <div class="oc-composer-input">Prompt the agent…</div>
+                            <div class="oc-composer-row">
+                              <span class="oc-person">
+                                <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                <b>Owner</b>
+                              </span>
+                              <span class="oc-policy">
+                                <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                Permissions locked
+                              </span>
+                              <span class="oc-limit">0 / 6,000</span>
+                              <span class="oc-send">
+                                <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                        <div id="l2-owner-perm">
+                          <div class="oc-perm">
+                            <div class="oc-perm-resource">
+                              <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+                              <span class="oc-perm-path">pytest -q</span>
+                            </div>
+                            <div class="oc-perm-row">
+                              <div class="oc-perm-question">
+                                <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                                <span class="oc-q-text">Allow this command to run in the project directory?</span>
+                                <span class="oc-perm-count">1 of 1</span>
+                              </div>
+                              <div class="oc-perm-actions">
+                                <span class="oc-passive">
+                                  <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+                                  Awaiting your approval
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
                     </div>
+                    <aside class="oc-aside oc-admin" aria-label="Admin controls">
+                      <div class="oc-aside-head">
+                        <h2>Admin</h2>
+                        <span class="oc-aside-close"><svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
+                      </div>
+                      <div class="oc-aside-scroll">
+                        <div class="oc-block">
+                          <div class="oc-label">Pending approvals <span class="oc-count" id="l2-count">1</span></div>
+                          <div>
+                            <div class="oc-approval" id="l2-perm">
+                              <div class="oc-approval-top">
+                                <div class="oc-approval-icon">
+                                  <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+                                </div>
+                                <div class="oc-approval-main">
+                                  <div class="oc-approval-resource">pytest -q</div>
+                                  <div class="oc-approval-q">
+                                    <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                                    <span>Allow this command to run in the project directory?</span>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="oc-approval-actions">
+                                <span class="oc-btn">Deny</span>
+                                <span class="oc-btn">Allow always</span>
+                                <span class="oc-btn primary" id="l2-allow-btn">Allow once</span>
+                              </div>
+                              <div class="cursor" id="l2-cursor"></div>
+                              <div class="cursor-ring" id="l2-ring"></div>
+                            </div>
+                          </div>
+                          <div class="oc-empty anim" id="l2-empty">
+                            <svg class="oc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                            No pending permission requests.
+                          </div>
+                        </div>
+                        <div class="oc-block">
+                          <div class="oc-label">Friends &amp; invites <span class="oc-count">1</span></div>
+                          <div class="oc-invite">
+                            <div class="oc-field">Friend's name</div>
+                            <span class="oc-btn primary">Create invite</span>
+                          </div>
+                          <div class="oc-friend">
+                            <div class="oc-friend-top">
+                              <div class="oc-friend-id">
+                                <span class="oc-fglyph">A</span>
+                                <div class="oc-friend-main">
+                                  <div class="oc-fname">alice</div>
+                                  <div class="oc-fmeta">last seen just now</div>
+                                </div>
+                              </div>
+                              <div class="oc-friend-actions"><span class="oc-btn danger">Revoke</span></div>
+                            </div>
+                            <div class="oc-invite-line">
+                              <div class="oc-field is-link">…/j/HAMs8eB0Ag…</div>
+                              <span class="oc-btn">Copy link</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </aside>
                   </div>
-                  <div class="o-empty anim" id="l2-empty"><span class="check">✓</span> No pending permission requests.</div>
-                </div>
-                <div class="o-card">
-                  <h2>Room controls</h2>
-                  <div class="o-switch">
-                    <div class="o-switch-box"></div>
-                    <div>
-                      <div class="o-switch-label">Let friends approve permission requests</div>
-                      <div class="o-hint">Off = owner-only. Friends never get “always”.</div>
-                    </div>
-                  </div>
-                </div>
+                </main>
               </div>
             </div>
           </div>
@@ -710,7 +721,7 @@
         <div class="scene-inner" style="padding: 0">
           <div class="scene-head">
             <div class="brand">
-              <div class="mark">&gt;_</div>
+              <div class="mark">G</div>
               <div class="name">opencode<b>-gang</b></div>
             </div>
             <div class="scene-label">Locked rules</div>
@@ -747,7 +758,7 @@
           <div class="l4-orbit anim" id="l4-orbit"></div>
           <div class="l4-end">
             <div class="l4-brand anim" id="l4-brand">
-              <div class="mark">&gt;_</div>
+              <div class="mark">G</div>
               <div class="l4-name">opencode<span>-gang</span></div>
             </div>
             <div class="l4-tag anim" id="l4-tag">Share <span>one session</span>. Not your machine.</div>
@@ -808,20 +819,31 @@
       inUp("#l2-owner", 3.1, { y: 18, dur: 0.34 });
       inUp("#l2-msg", 3.24, { y: 10, dur: 0.24 });
       inUp("#l2-working", 3.38, { y: 6, dur: 0.2 });
-      out("#l2-working", 4.16, { y: -4, dur: 0.14 });
+      tl.to("#l2-composer", { opacity: 0, y: 6, duration: 0.08, ease: "power2.in" }, 4.14);
+      inUp("#l2-wait-note", 4.22, { y: 8, dur: 0.2 });
       inUp("#l2-waiting", 4.22, { y: 8, dur: 0.22 });
       tl.set("#l2-cursor", { opacity: 0 }, 0);
       tl.set("#l2-ring", { opacity: 0 }, 0);
       tl.to("#l2-cursor", { opacity: 1, duration: 0.16 }, 3.72);
-      tl.fromTo("#l2-cursor", { x: 380, y: 190 }, { x: 46, y: 72, duration: 1.02, ease: "power2.inOut" }, 3.78);
+      tl.fromTo("#l2-cursor", { x: 95, y: 120 }, { x: 173, y: 66, duration: 1.02, ease: "power2.inOut" }, 3.78);
+      // click Allow once in the Admin sidebar
       tl.fromTo("#l2-ring", { opacity: 0.95, scale: 0.4 }, { opacity: 0, scale: 1.9, duration: 0.5, ease: "power2.out" }, 4.84);
       tl.to("#l2-allow-btn", { scale: 0.92, duration: 0.08, ease: "power2.in" }, 4.84);
       tl.to("#l2-allow-btn", { scale: 1, duration: 0.12, ease: "back.out(2)" }, 4.94);
       out("#l2-perm", 5.14, { y: -6, dur: 0.24 });
+      tl.to("#l2-count", { opacity: 0, duration: 0.14 }, 5.18);
+      tl.to("#l2-badge", { opacity: 0, duration: 0.14 }, 5.2);
       inUp("#l2-empty", 5.38, { y: 8, dur: 0.24 });
-      out("#l2-waiting", 5.38, { y: 6, dur: 0.16 });
+      out("#l2-waiting", 5.26, { y: 6, dur: 0.12 });
+      out("#l2-wait-note", 5.26, { y: -4, dur: 0.1 });
+      tl.to("#l2-composer", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 5.4);
+      out("#l2-owner-perm", 5.28, { y: -6, dur: 0.1 });
+      tl.to("#l2-owner-wait", { opacity: 0, duration: 0.1 }, 5.28);
+      inUp("#l2-owner-composer", 5.42, { y: 6, dur: 0.22 });
       tl.to("#l2-cursor", { opacity: 0, duration: 0.16 }, 5.46);
       inUp("#l2-result", 5.56, { y: 10, dur: 0.28 });
+      out("#l2-working", 5.5, { y: -4, dur: 0.14 });
+      out("#l2-owner-working", 5.5, { y: -4, dur: 0.14 });
       out("#l2 .scene-inner", 6.76, { dur: 0.2 });
 
       /* ---- l3 hard-denied ---- */

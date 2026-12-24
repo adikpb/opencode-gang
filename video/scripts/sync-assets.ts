@@ -5,7 +5,7 @@
  *
  * Run via `bun run sync:assets`; render/snapshot scripts call it automatically.
  */
-import { cpSync, mkdirSync } from "node:fs";
+import { cpSync, mkdirSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -14,6 +14,7 @@ const source = join(root, "assets");
 
 for (const cut of ["vertical", "loop"]) {
   const target = join(root, "cuts", cut, "assets");
+  rmSync(target, { recursive: true, force: true });
   mkdirSync(target, { recursive: true });
   cpSync(source, target, { recursive: true });
   console.log(`synced assets → cuts/${cut}/assets`);

@@ -24,7 +24,7 @@ video with a count-in or click.
 | 6.1–12.7s | 01 · One command | "One command locks a session, opens a tunnel, and mints Alice an invite." |
 | 13.2–20.6s | 02 · Friend view | "Alice opens the link. No server password. No SSH. No setup. Just this one room." |
 | 21.2–27.5s | 03 · Owner approval (waiting) | "When the agent wants to run a shell command, it waits for me. Alice can't approve it." |
-| 28.0–35.5s | 03 · Owner approval (approved) | "I allow it once, and only that command runs. The tests come back — three failing — and the agent explains why." |
+| 28.0–35.5s | 03 · Owner approval (approved) | "I allow it once from the Admin sidebar, and only that command runs. The tests come back — three failing — and the agent explains why." |
 | 36.2–44.5s | 04 · Locked down | "Ask it to read outside the project? Hard-denied. The lock lives on the session itself — friends can't override it." |
 | 45.2–51.6s | 05 · Shut it down | "Approvals stay owner-only. One command — gang down — stops the gateway and tunnel, and keeps the room." |
 | 52.2–59.2s | End card | "Share one session. Not your machine. opencode-gang — open source, MIT, on GitHub and npm." |
