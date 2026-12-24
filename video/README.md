@@ -5,14 +5,17 @@ seekable GSAP timelines rendered locally to MP4 with [HyperFrames](https://hyper
 When the CLI copy, UI, lock rules or command names change, edit the matching scene and
 re-render instead of re-cutting footage by hand.
 
-## Outputs (checked in)
+## Outputs (generated locally)
 
-| File | Cut | Specs | Use |
+`out/` is a gitignored build folder: the renders are reproducible from this source, so the
+media files are **not committed**. Run the render scripts to produce:
+
+| Output path | Cut | Specs | Use |
 | --- | --- | --- | --- |
-| [`out/hero.mp4`](out/hero.mp4) | 60s hero launch film | 1920×1080 · 30 fps · H.264 | main launch video (friends + wider audience) |
-| [`out/vertical.mp4`](out/vertical.mp4) | 30s vertical cut | 1080×1920 · 30 fps · H.264 | Reels / Shorts / TikTok |
-| [`out/loop.mp4`](out/loop.mp4) | 12s silent loop | 1280×720 · 30 fps · H.264 | README / website embed, looping player |
-| [`out/loop.gif`](out/loop.gif) | 12s silent loop | 1280×720 · 15 fps · GIF | inline README preview |
+| `out/hero.mp4` | 60s hero launch film | 1920×1080 · 30 fps · H.264 | main launch video (friends + wider audience) |
+| `out/vertical.mp4` | 30s vertical cut | 1080×1920 · 30 fps · H.264 | Reels / Shorts / TikTok |
+| `out/loop.mp4` | 12s silent loop | 1280×720 · 30 fps · H.264 | README / website embed, looping player |
+| `out/loop.gif` | 12s silent loop | 1280×720 · 15 fps · GIF | inline README preview |
 
 All outputs are currently **silent**. Voiceover (and any music/SFX) is intentionally the last
 step, once the visuals are locked — see [Voiceover (do last)](#voiceover-do-last).
@@ -81,7 +84,7 @@ You can also call the CLI directly, e.g. `npx --yes hyperframes@0.10.69 render -
 | `cuts/<name>/assets/` | synced asset copies required for standalone single-file snapshot/render |
 | `voiceover/script.md` | timed narration + delivery notes for the final voice pass |
 | `AGENTS.md` | short conventions for AI coding agents editing this folder |
-| `out/` | rendered deliverables (checked in) |
+| `out/` | rendered deliverables — generated locally, gitignored (not committed) |
 | `.hyperframes/` | local render artifacts/state — ignored by git |
 
 ## How it works
@@ -127,7 +130,8 @@ owner approval + result, 22.5–26 hard-denied + rules, 26–30 end card. The lo
   3. Owner console copy / lock rules → owner window scenes + rule cards (hero 4–6,
      vertical 4–5, loop 2–3).
 - Then run `bun run check` and the relevant `snapshot:*` commands, look at the frames,
-  and run `bun run render:all`. Commit sources and regenerated `out/` files together.
+  and run `bun run render:all`. Outputs land in gitignored `out/`; commit only the source,
+  assets, scripts and docs (never the rendered media).
 - If you changed `assets/base.css` (or fonts/vendor files), run `bun run sync:assets`
   before snapshotting/rendering cuts so `cuts/*/assets/` match the source of truth (the
   render/snapshot scripts also call it automatically). Commit the refreshed copies.

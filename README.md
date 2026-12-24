@@ -291,18 +291,16 @@ This is the simple version on purpose. Options when you need more:
 
 ## Launch video
 
-The launch videos live in this repo as source, not just as an exported file. They are built
+The launch videos live in this repo as source, not as committed media. They are built
 with [HyperFrames](https://hyperframes.heygen.com): HTML + CSS + seekable GSAP timelines that
 render locally to MP4, so copy, UI and lock-rule changes can be reflected by editing the
 scenes and re-rendering.
 
-![opencode-gang launch loop](video/out/loop.gif)
-
-| Cut | File | Specs |
+| Cut | Generated output (gitignored) | Specs |
 | --- | --- | --- |
-| 60s hero launch film (16:9) | [`video/out/hero.mp4`](video/out/hero.mp4) | 1920×1080 · 30 fps |
-| 30s vertical cut (9:16) | [`video/out/vertical.mp4`](video/out/vertical.mp4) | 1080×1920 · 30 fps |
-| 12s README loop | [`video/out/loop.mp4`](video/out/loop.mp4) · [`loop.gif`](video/out/loop.gif) | 1280×720 · 30 fps / 15 fps |
+| 60s hero launch film (16:9) | `video/out/hero.mp4` | 1920×1080 · 30 fps |
+| 30s vertical cut (9:16) | `video/out/vertical.mp4` | 1080×1920 · 30 fps |
+| 12s README loop | `video/out/loop.mp4` · `video/out/loop.gif` | 1280×720 · 30 fps / 15 fps GIF |
 
 Reproduce or update (needs Node 22.19+, FFmpeg and Bun for the wrappers):
 
@@ -313,8 +311,9 @@ bun run video:all         # hero + vertical + loop MP4 + loop GIF
 bun run video:snapshots   # key-frame PNG/contact sheets for visual review
 ```
 
-Everything is silent for now: voiceover is intentionally the last step, once the visuals are
-approved. Timed narration and delivery notes are in
+Renders land in `video/out/`, which is gitignored — only the compositions, assets, scripts
+and docs are committed. Everything is silent for now: voiceover is intentionally the last
+step, once the visuals are approved. Timed narration and delivery notes are in
 [`video/voiceover/script.md`](video/voiceover/script.md); scene map, update checklist and
 audio integration are in [`video/README.md`](video/README.md).
 

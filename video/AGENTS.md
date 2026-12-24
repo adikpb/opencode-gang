@@ -12,7 +12,7 @@ repo so they can be re-rendered after product/copy changes instead of drifting o
 - `assets/vendor/gsap.min.js` — GSAP 3.15.0 (license header included)
 - `scripts/sync-assets.ts` — copies `assets/` into both cut folders
 - `voiceover/script.md` — timed narration script for the final voice pass
-- `out/` — rendered deliverables (checked in)
+- `out/` — rendered deliverables, generated locally (gitignored; not committed)
 
 **Layout rule:** HyperFrames allows exactly one root-level `index.html` with a
 `data-composition-id`. The vertical/loop cuts therefore live in `cuts/<name>/index.html`
