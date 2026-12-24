@@ -114,35 +114,65 @@ returns 409 and `gang status` flags it.
 
 ## Requirements
 
-- Bun (tested with 1.4.5)
-- A running OpenCode V2 server (the background service is fine; `gang init` reads
+- Bun (tested with 1.4.5) — required at runtime even when you launch via `npx`
+- A running OpenCode V2 server (the background service is fine; the CLI reads
   `~/.local/state/opencode/service.json`, or pass `--server` / set `GANG_OPENCODE_URL` and
   `GANG_OPENCODE_PASSWORD`)
 - Optional: `opentunnel` CLI for public HTTPS access (`brew install anomalyco/tap/opentunnel`)
 
-## Install
+## For users: bunx or npx (no clone needed)
 
-From npm (Bun required at runtime):
+The CLI is published on npm as
+[`opencode-gang`](https://www.npmjs.com/package/opencode-gang). **Bun must be installed and
+on your `PATH`** — the package's bin is TypeScript with `#!/usr/bin/env bun`, so it runs on
+Bun even when launched through `npx`. OpenCode V2 should be running locally; the CLI finds
+your background service automatically.
+
+Run it without cloning or installing anything globally:
 
 ```sh
-bun install -g opencode-gang     # puts `gang` on PATH
-# or run without installing:
-bunx opencode-gang help
+# with Bun's runner
+bunx opencode-gang share
+bunx opencode-gang share --tunnel --friend alice --friend bob
+bunx opencode-gang share --session ses_...     # adopt an existing session
+bunx opencode-gang status
+bunx opencode-gang down
+
+# or with npm's runner (Bun is still required at runtime)
+npx -y opencode-gang share
+npx -y opencode-gang@latest share --tunnel --friend alice
+npx -y opencode-gang help
 ```
 
-From source:
+Every example in this README works through `bunx opencode-gang <command>` or
+`npx -y opencode-gang <command>` — just replace `gang`.
+
+Prefer a permanent `gang` command on your PATH?
+
+```sh
+bun install -g opencode-gang      # or: npm install -g opencode-gang
+gang share --tunnel --friend alice
+```
+
+> If Bun isn't installed yet: `curl -fsSL https://bun.sh/install | bash` or
+> `brew install bun`. Without Bun on `PATH`, `npx opencode-gang` exits with a
+> "bun: not found" error.
+
+## Install from source (for development)
 
 ```sh
 git clone https://github.com/adikpb/opencode-gang.git
 cd opencode-gang
 bun install          # dev dependencies only (typescript, @types/bun)
-bun link             # puts `gang` on PATH via ~/.bun/bin (or use ./gang)
+bun link             # optional: puts `gang` on PATH via ~/.bun/bin (or use ./gang)
 ```
 
 ## Quick start
 
 One command does the whole room setup — create (or adopt) the session, lock it, start the
-gateway, optionally turn on the public tunnel, and mint invite links:
+gateway, optionally turn on the public tunnel, and mint invite links. The examples below
+use `gang`; without a global install, replace it with `bunx opencode-gang` or
+`npx -y opencode-gang`:
 
 ```sh
 # Share the current project in a fresh locked session (local gateway on 127.0.0.1:8787)
